@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.Language
@@ -21,6 +22,9 @@ import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Sync
+import androidx.compose.material.icons.rounded.SystemUpdate
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -36,13 +40,22 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.BuildConfig
+import com.example.core.PlayUpdateState
 import com.example.data.model.SiteLanguage
 import com.example.data.model.WebsiteSourceMode
+import com.example.ui.components.toPersianDigits
+import com.example.ui.theme.CleanEnergyGreen
+import com.example.ui.theme.GridCyan
 import com.example.ui.viewmodel.PortfolioUiState
 
 @Composable
 fun SettingsScreen(
     uiState: PortfolioUiState,
+    playUpdateState: PlayUpdateState,
+    onCheckPlayUpdate: () -> Unit,
+    onInstallDownloadedUpdate: () -> Unit,
+    onOpenGeminiTab: () -> Unit,
     onSetSourceMode: (WebsiteSourceMode) -> Unit,
     onSetLanguage: (SiteLanguage) -> Unit,
     onSetDarkMode: (Boolean) -> Unit,
@@ -63,11 +76,120 @@ fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {
-            Text(
-                text = if (isEnglish) "Settings" else "تنظیمات وب‌سایت و اپلیکیشن",
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = if (isEnglish) "Settings" else "تنظیمات وب‌سایت و اپلیکیشن",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold
+                )
+                Surface(
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    shape = RoundedCornerShape(8.dp)
+                ) {
+                    Text(
+                        text = if (isEnglish) "v${BuildConfig.VERSION_NAME}" else "نسخه ${BuildConfig.VERSION_NAME.toPersianDigits()}",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                    )
+                }
+            }
+        }
+
+        // Google Play Lightweight In-App Updates
+        item {
+            Surface(
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Rounded.SystemUpdate, contentDescription = null, tint = GridCyan)
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = if (isEnglish) "Google Play In-App Updates (Flexible)" else "سیستم آپدیت کم‌حجم گوگل‌پلی",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    Text(
+                        text = formatPlayUpdateStatus(playUpdateState, isEnglish),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    if (playUpdateState is PlayUpdateState.DownloadedReadyToInstall) {
+                        Button(
+                            onClick = onInstallDownloadedUpdate,
+                            colors = ButtonDefaults.buttonColors(containerColor = GridCyan),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(if (isEnglish) "Install & Restart App" else "نصب آپدیت و راه‌اندازی مجدد", fontWeight = FontWeight.Bold)
+                        }
+                    } else {
+                        OutlinedButton(
+                            onClick = onCheckPlayUpdate,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("settings_check_update_btn")
+                        ) {
+                            Text(if (isEnglish) "Check for Updates on Google Play" else "بررسی آپدیت گوگل‌پلی")
+                        }
+                    }
+                }
+            }
+        }
+
+        // Gemini AI & Firebase Status (No Google Sign-In)
+        item {
+            Surface(
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Rounded.AutoAwesome, contentDescription = null, tint = CleanEnergyGreen)
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = if (isEnglish) "Gemini API & Firebase AI Logic" else "سرویس Gemini AI و Firebase (بدون لاگین)",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    Text(
+                        text = if (isEnglish)
+                            "Active via Firebase App Check attestation (gemini-4-hydrogen + gemini-3.5-flash-lite failover). No Google Sign-In required."
+                        else
+                            "متصل به Firebase AI Logic و App Check (مدل‌های gemini-4-hydrogen و پشتیبان gemini-3.5-flash-lite) بدون نیاز به ورود اجباری حساب گوگل.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    OutlinedButton(
+                        onClick = onOpenGeminiTab,
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("settings_open_gemini_btn")
+                    ) {
+                        Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(if (isEnglish) "Open Gemini AI Assistant" else "باز کردن دستیار هوشمند جمنای")
+                    }
+                }
+            }
         }
 
         // Website Source Mode
@@ -82,7 +204,7 @@ fun SettingsScreen(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text(
-                        text = if (isEnglish) "Website Source Mode" else "منبع اجرای وب‌سایت",
+                        text = if (isEnglish) "Website Source Mode" else "منبع اجرای صفحات وب‌سایت",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )

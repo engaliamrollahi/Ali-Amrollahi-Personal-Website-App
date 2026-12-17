@@ -22,6 +22,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
@@ -31,6 +32,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -52,7 +54,8 @@ import com.example.ui.viewmodel.PortfolioUiState
 @Composable
 fun GuideScreen(
     uiState: PortfolioUiState,
-    onOpenWebsiteTab: () -> Unit,
+    onOpenHomeTab: () -> Unit,
+    onOpenGeminiTab: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val isEnglish = uiState.settings.language == SiteLanguage.EN
@@ -84,16 +87,16 @@ fun GuideScreen(
                         Icon(Icons.Rounded.AutoStories, contentDescription = null, tint = SolarAmber)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = if (isEnglish) "App & Website Guide (v6.0)" else "راهنمای استفاده از اپلیکیشن و وب‌سایت (نسخه ۶.۰)",
+                            text = if (isEnglish) "App & Website Guide (v7.0)" else "راهنمای اپلیکیشن و وب‌سایت (نسخه ۷.۰)",
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold
                         )
                     }
                     Text(
                         text = if (isEnglish)
-                            "Standalone HTML/CSS/JS files reside in root /website/ for browsers & GitHub Pages, automatically synced into Android so both previews stay identical."
+                            "All website tabs (Home, About, Projects, Skills, Contact) are now native app tabs, powered by Gemini AI (no Google Sign-In), Google Play Flexible Updates, and synchronized /website/ files."
                         else
-                            "فایل‌های وب‌سایت به‌صورت مستقل در پوشه website/ در ریشه پروژه قرار دارند و هم‌زمان توسط Gradle به برنامه اندروید متصل می‌شوند تا سایت مرورگر و برنامه همیشه یکسان باشند.",
+                            "در نسخه ۷.۰ تمام بخش‌های سایت (خانه، درباره من، پروژه‌ها، مهارت‌ها و تماس) به تب‌های اصلی برنامه منتقل شده‌اند و با دستیار جمنای (بدون ورود گوگل) و آپدیت کم‌حجم گوگل‌پلی همراه هستند.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -108,17 +111,32 @@ fun GuideScreen(
                             modifier = Modifier.padding(10.dp)
                         )
                     }
-                    Button(
-                        onClick = onOpenWebsiteTab,
-                        colors = ButtonDefaults.buttonColors(containerColor = SolarAmber),
-                        shape = RoundedCornerShape(12.dp)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Icon(Icons.Rounded.Language, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = if (isEnglish) "Open Embedded Website" else "مشاهده وب‌سایت اصلی",
-                            fontWeight = FontWeight.Bold
-                        )
+                        Button(
+                            onClick = onOpenHomeTab,
+                            colors = ButtonDefaults.buttonColors(containerColor = SolarAmber),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.Rounded.Language, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = if (isEnglish) "Home Page" else "صفحه اصلی",
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                        OutlinedButton(
+                            onClick = onOpenGeminiTab,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(if (isEnglish) "Gemini AI" else "دستیار جمنای")
+                        }
                     }
                 }
             }

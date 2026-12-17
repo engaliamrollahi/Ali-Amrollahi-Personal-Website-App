@@ -1,5 +1,6 @@
 package com.example.ui.viewmodel
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -12,7 +13,12 @@ import com.example.data.model.SiteLanguage
 import com.example.data.model.SkillDomain
 import com.example.data.model.WebsitePage
 import com.example.data.model.WebsiteSourceMode
+import com.example.data.repository.AiChatMessage
+import com.example.data.repository.GeminiAiRepository
 import com.example.data.repository.PortfolioRepository
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -24,11 +30,21 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+private const val TAG = "PortfolioViewModel"
+
 sealed interface RepoLoadState {
     data object Idle : RepoLoadState
     data object Loading : RepoLoadState
     data class Success(val repos: List<GitHubRepo>) : RepoLoadState
     data class Error(val message: String) : RepoLoadState
+}
+
+sealed interface AiUiState {
+    data object Idle : AiUiState
+    data object Loading : AiUiState
+    data class Streaming(val text: String) : AiUiState
+    data class Success(val text: String) : AiUiState
+    data class Error(val message: String) : AiUiState
 }
 
 data class PortfolioUiState(
@@ -38,25 +54,34 @@ data class PortfolioUiState(
     val reloadNonce: Int = 0,
     val researchProjects: List<ResearchProject> = emptyList(),
     val skillDomains: List<SkillDomain> = emptyList(),
+    val skillKeywords: List<String> = emptyList(),
     val guideSections: List<GuideSection> = emptyList(),
-    val repoLoadState: RepoLoadState = RepoLoadState.Idle
+    val repoLoadState: RepoLoadState = RepoLoadState.Idle,
+    val aiMessages: List<AiChatMessage> = emptyList(),
+    val aiUiState: AiUiState = AiUiState.Idle
 ) {
+    fun urlForPage(page: WebsitePage): String = when (settings.sourceMode) {
+        WebsiteSourceMode.LOCAL_GITHUB_SOURCE -> page.assetPath
+        WebsiteSourceMode.LIVE_GITHUB_PAGES -> page.liveUrl
+    }
+
     val activeUrl: String
-        get() = when (settings.sourceMode) {
-            WebsiteSourceMode.LOCAL_GITHUB_SOURCE -> activePage.assetPath
-            WebsiteSourceMode.LIVE_GITHUB_PAGES -> activePage.liveUrl
-        }
+        get() = urlForPage(activePage)
 }
 
 class PortfolioViewModel(
     private val repository: PortfolioRepository,
-    private val preferences: UserPreferencesRepository
+    private val preferences: UserPreferencesRepository,
+    private val geminiAiRepository: GeminiAiRepository
 ) : ViewModel() {
 
     private val activePage = MutableStateFlow(WebsitePage.HOME)
     private val webProgress = MutableStateFlow(100)
     private val reloadNonce = MutableStateFlow(0)
     private val repoLoadState = MutableStateFlow<RepoLoadState>(RepoLoadState.Idle)
+    private val aiMessages = MutableStateFlow<List<AiChatMessage>>(emptyList())
+    private val aiUiState = MutableStateFlow<AiUiState>(AiUiState.Idle)
+    private var aiJob: Job? = null
 
     private val _events = MutableSharedFlow<String>()
     val events: SharedFlow<String> = _events.asSharedFlow()
@@ -75,8 +100,20 @@ class PortfolioViewModel(
         activePage,
         webProgress,
         reloadNonce,
-        repoLoadState
-    ) { settings, page, progress, nonce, repos ->
+        repoLoadState,
+        aiMessages,
+        aiUiState
+    ) { values ->
+        val settings = values[0] as AppSettings
+        val page = values[1] as WebsitePage
+        val progress = values[2] as Int
+        val nonce = values[3] as Int
+        @Suppress("UNCHECKED_CAST")
+        val repos = values[4] as RepoLoadState
+        @Suppress("UNCHECKED_CAST")
+        val messages = values[5] as List<AiChatMessage>
+        val aiState = values[6] as AiUiState
+
         PortfolioUiState(
             settings = settings,
             activePage = page,
@@ -84,8 +121,11 @@ class PortfolioViewModel(
             reloadNonce = nonce,
             researchProjects = repository.researchProjects,
             skillDomains = repository.skillDomains,
+            skillKeywords = repository.skillKeywords,
             guideSections = repository.guideSections,
-            repoLoadState = repos
+            repoLoadState = repos,
+            aiMessages = messages,
+            aiUiState = aiState
         )
     }.stateIn(
         scope = viewModelScope,
@@ -93,6 +133,7 @@ class PortfolioViewModel(
         initialValue = PortfolioUiState(
             researchProjects = repository.researchProjects,
             skillDomains = repository.skillDomains,
+            skillKeywords = repository.skillKeywords,
             guideSections = repository.guideSections
         )
     )
@@ -102,9 +143,9 @@ class PortfolioViewModel(
         reloadNonce.value += 1
     }
 
-    fun syncPageFromUrl(url: String) {
+    fun resolvePageFromUrl(url: String): WebsitePage? {
         val cleanUrl = url.substringBefore('#').substringBefore('?').trimEnd('/')
-        val matched = when {
+        return when {
             cleanUrl.endsWith("pages/about.html") -> WebsitePage.ABOUT
             cleanUrl.endsWith("pages/projects.html") -> WebsitePage.PROJECTS
             cleanUrl.endsWith("pages/skills.html") -> WebsitePage.SKILLS
@@ -112,6 +153,10 @@ class PortfolioViewModel(
             cleanUrl.endsWith("index.html") || cleanUrl == "https://engaliamrollahi.github.io" -> WebsitePage.HOME
             else -> null
         }
+    }
+
+    fun syncPageFromUrl(url: String) {
+        val matched = resolvePageFromUrl(url)
         if (matched != null && activePage.value != matched) {
             activePage.value = matched
         }
@@ -143,6 +188,69 @@ class PortfolioViewModel(
                 onFailure = { RepoLoadState.Error(it.message ?: "خطا در ارتباط با GitHub") }
             )
         }
+    }
+
+    // Gemini AI Logic (No Google Sign-In required)
+    fun askGemini(promptText: String) {
+        val trimmed = promptText.trim()
+        if (trimmed.isEmpty()) return
+
+        aiJob?.cancel()
+        val lang = uiState.value.settings.language
+        val priorHistory = aiMessages.value
+        val userMsg = AiChatMessage(
+            id = "u_${System.currentTimeMillis()}",
+            isUser = true,
+            text = trimmed
+        )
+        aiMessages.value = priorHistory + userMsg
+        aiUiState.value = AiUiState.Loading
+
+        aiJob = viewModelScope.launch {
+            try {
+                var finalReply = ""
+                geminiAiRepository.streamReply(
+                    history = priorHistory,
+                    userPrompt = trimmed,
+                    preferredLanguage = lang
+                ).collect { partial ->
+                    finalReply = partial
+                    aiUiState.value = AiUiState.Streaming(partial)
+                }
+                if (finalReply.isNotBlank()) {
+                    val botMsg = AiChatMessage(
+                        id = "m_${System.currentTimeMillis()}",
+                        isUser = false,
+                        text = finalReply
+                    )
+                    aiMessages.value = aiMessages.value + botMsg
+                    aiUiState.value = AiUiState.Success(finalReply)
+                } else {
+                    aiUiState.value = AiUiState.Error(
+                        if (lang == SiteLanguage.FA) "پاسخی دریافت نشد." else "Empty response from Gemini."
+                    )
+                }
+            } catch (e: TimeoutCancellationException) {
+                Log.e(TAG, "Gemini generation timed out", e)
+                aiUiState.value = AiUiState.Error(
+                    if (lang == SiteLanguage.FA) "زمان پاسخ‌گویی به پایان رسید؛ لطفاً دوباره تلاش کنید."
+                    else "Request timed out. Please try again."
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Gemini generation failed", e)
+                aiUiState.value = AiUiState.Error(
+                    e.localizedMessage ?: if (lang == SiteLanguage.FA) "خطا در ارتباط با Gemini AI." else "Gemini AI error."
+                )
+            }
+        }
+    }
+
+    fun clearAiConversation() {
+        aiJob?.cancel()
+        aiMessages.value = emptyList()
+        aiUiState.value = AiUiState.Idle
     }
 
     // Settings mutations
@@ -180,11 +288,12 @@ class PortfolioViewModel(
 
     class Factory(
         private val repository: PortfolioRepository,
-        private val preferences: UserPreferencesRepository
+        private val preferences: UserPreferencesRepository,
+        private val geminiAiRepository: GeminiAiRepository
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return PortfolioViewModel(repository, preferences) as T
+            return PortfolioViewModel(repository, preferences, geminiAiRepository) as T
         }
     }
 }

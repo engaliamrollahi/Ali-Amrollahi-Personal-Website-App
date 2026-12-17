@@ -76,58 +76,88 @@ class PortfolioRepository {
         )
     )
 
+    val skillKeywords: List<String> = listOf(
+        "Power Systems",
+        "Photovoltaic Systems",
+        "Grid Stability",
+        "Adaptive Control",
+        "Technical Reporting",
+        "MATLAB / Simulink"
+    )
+
     val guideSections: List<GuideSection> = listOf(
         GuideSection(
             id = "gd1",
-            badgeFa = "اجرای آفلاین و آنلاین",
-            badgeEn = "Offline & Live",
-            titleFa = "ساختار دوگانه وب‌سایت و اپلیکیشن (نسخه ۶.۰)",
-            titleEn = "Unified Standalone Website & Android Structure (v6.0)",
-            summaryFa = "کدهای وب‌سایت (HTML, CSS, JS) به‌صورت مستقل در پوشه website/ در ریشه پروژه نگهداری می‌شوند تا هم در مرورگر و گیت‌هاب پیج اجرا شوند و هم در اندروید همگام‌سازی خودکار داشته باشند.",
-            summaryEn = "Website files (HTML, CSS, JS) live independently in the root website/ folder for direct browser/GitHub Pages hosting while Gradle syncs them automatically into Android.",
+            badgeFa = "ناوبری یکپارچه (نسخه ۷.۰)",
+            badgeEn = "App Navigation (v7.0)",
+            titleFa = "انتقال تب‌های سایت به تب‌های اصلی برنامه",
+            titleEn = "Website Pages Elevated to Native App Tabs",
+            summaryFa = "در نسخه ۷.۰، تمام بخش‌های سایت شامل خانه، درباره من، پروژه‌ها، مهارت‌ها و تماس به تب‌های بومی اپلیکیشن منتقل شده‌اند و صفحه اصلی بدون تب‌های تکراری نمایش داده می‌شود.",
+            summaryEn = "In v7.0, Home, About, Projects, Skills, and Contact are elevated directly into Android app tabs while keeping the homepage ultra-clean.",
             stepsFa = listOf(
-                "پوشه website/ در ریشه پروژه دقیقاً شامل index.html، README.md، assets/ و pages/ است و مستقیم در مرورگر قابل اجراست.",
-                "در هنگام بیلد اندروید، تسک syncWebsiteAssets تمام تغییرات پوشه website/ را خودکار به assets/website/ کپی می‌کند.",
-                "هر تغییر جدید هم‌زمان در کدهای HTML/CSS/JS وب‌سایت و کدهای Kotlin/Compose اپلیکیشن اعمال می‌شود تا ظاهر هر دو کاملاً یکسان بماند."
+                "از نوار پایین برنامه می‌توانید مستقیم بین تب‌های «خانه»، «درباره من»، «پروژه‌ها»، «مهارت‌ها» و «تماس» جابه‌جا شوید.",
+                "در تب «خانه»، با لمس هر کارت یا دکمه در صفحه اصلی سایت، اپلیکیشن به‌صورت خودکار وارد تب بومی متناظر می‌شود.",
+                "تب‌های «جمنای»، «راهنما» و «تنظیمات» نیز در نوار بالای برنامه همیشه با یک لمس در دسترس هستند."
             ),
             stepsEn = listOf(
-                "The root website/ folder mirrors the GitHub repo (index.html, README.md, assets/, pages/) and opens directly in any browser.",
-                "During Android builds, Gradle task syncWebsiteAssets automatically copies website/ into Android assets/website/.",
-                "Updates are applied simultaneously to both HTML/CSS/JS and Kotlin/Compose so visual appearance stays 100% consistent."
+                "Switch directly among Home, About, Projects, Skills, and Contact from the bottom navigation bar.",
+                "Tapping any card on the Home web view automatically navigates to its corresponding native app tab.",
+                "Gemini AI, Guide, and Settings are pinned in the top bar for instant one-tap access."
             )
         ),
         GuideSection(
             id = "gd2",
-            badgeFa = "دوزبانه و پوسته",
-            badgeEn = "Bilingual & Theme",
-            titleFa = "همگام‌سازی زبان (فارسی / انگلیسی) و تم تاریک",
-            titleEn = "Synchronized FA/EN Language & Dark/Light Theme",
-            summaryFa = "اپلیکیشن و وب‌سایت داخلی هر دو از حالت تاریک مهندسی (#071426) و حالت روشن به همراه تغییر زبان فوری پشتیبانی می‌کنند.",
-            summaryEn = "Both the native Android shell and embedded website support the signature #071426 dark theme, light theme, and instant FA/EN switching.",
+            badgeFa = "هوش مصنوعی بدون لاگین",
+            badgeEn = "Gemini AI (No Login)",
+            titleFa = "دستیار هوشمند جمنای با Firebase AI Logic",
+            titleEn = "Gemini AI Assistant via Firebase AI Logic",
+            summaryFa = "ارتباط مستقیم با مدل‌های Gemini از طریق Firebase App Check انجام می‌شود و نیازی به ورود اجباری حساب گوگل یا وارد کردن دستی کلید API ندارد.",
+            summaryEn = "Direct streaming access to Gemini models secured by Firebase App Check—no mandatory Google Sign-In or exposed API key.",
             stepsFa = listOf(
-                "از تب «تنظیمات» می‌توانید زبان کل برنامه و وب‌سایت را بین فارسی (RTL) و انگلیسی (LTR) جابه‌جا کنید.",
-                "با تغییر تم در تنظیمات، هم رابط کاربری اندروید و هم صفحات HTML سایت داخلی به‌صورت خودکار هماهنگ می‌شوند."
+                "از نوار بالایی دکمه «جمنای» را بزنید تا دستیار هوشمند مهندسی برق و پرتفولیو باز شود.",
+                "سوال خود را به فارسی یا انگلیسی درباره سیستم‌های قدرت، نیروگاه‌های خورشیدی یا پروژه‌ها بپرسید.",
+                "در صورت شلوغی یا تاخیر سرور، سیستم به‌صورت خودکار به مدل سریع پشتیبان سوئیچ می‌کند."
             ),
             stepsEn = listOf(
-                "Switch between Persian (RTL) and English (LTR) in Settings to update both native screens and the embedded website.",
-                "Toggling Dark/Light theme automatically synchronizes the Android Material 3 shell and the embedded CSS theme."
+                "Tap Gemini in the top bar to open the bilingual Power Systems & Portfolio assistant.",
+                "Ask questions in Persian or English about Ali Amrollahi's research, solar plants, or GitHub work.",
+                "Automatic failover switches smoothly to the fast lite model on transient timeouts."
             )
         ),
         GuideSection(
             id = "gd3",
-            badgeFa = "گیت‌هاب زنده",
-            badgeEn = "Live GitHub",
-            titleFa = "دریافت زنده مخزن‌های عمومی GitHub",
-            titleEn = "Live GitHub Repositories Sync",
-            summaryFa = "تب «پروژه‌ها» علاوه بر معرفی پژوهش‌های دکتری و نیروگاه خورشیدی، مخزن‌های عمومی شما را از GitHub API دریافت می‌کند.",
-            summaryEn = "The Projects tab displays your doctoral/solar research areas and syncs your public repositories directly from the GitHub API.",
+            badgeFa = "آپدیت گوگل‌پلی",
+            badgeEn = "Play Updates",
+            titleFa = "سیستم به‌روزرسانی کم‌حجم گوگل‌پلی (Flexible Update)",
+            titleEn = "Lightweight Google Play In-App Updates",
+            summaryFa = "اپلیکیشن از ماژول سبک Google Play App Update با حالت Flexible پشتیبانی می‌کند تا دانلود نسخه‌های جدید در پس‌زمینه و بدون مزاحمت انجام شود.",
+            summaryEn = "Uses the lightweight Google Play Core Flexible Update flow so new versions download quietly in the background.",
             stepsFa = listOf(
-                "با زدن دکمه بروزرسانی در تب پروژه‌ها، لیست مخازن عمومی حساب engaliamrollahi در لحظه دریافت می‌شود.",
-                "با لمس هر مخزن، صفحه پروژه در مرورگر یا گیت‌هاب باز می‌شود."
+                "هنگام اجرای برنامه، وضعیت نسخه جدید به‌صورت خودکار از گوگل‌پلی استعلام می‌شود.",
+                "همچنین از تب «تنظیمات» یا «درباره من» می‌توانید هر زمان دکمه بررسی آپدیت را بزنید.",
+                "پس از دانلود در پس‌زمینه، یک پیام برای نصب فوری و راه‌اندازی مجدد نمایش داده می‌شود."
             ),
             stepsEn = listOf(
-                "Tap Refresh in the Projects tab to fetch live public repositories for engaliamrollahi.",
-                "Tap any repository card to open its full GitHub page."
+                "On startup, the app checks Google Play for newer releases using Flexible Update.",
+                "You can also trigger a manual check anytime from Settings or About.",
+                "Once downloaded in background, tap the prompt to install and restart seamlessly."
+            )
+        ),
+        GuideSection(
+            id = "gd4",
+            badgeFa = "ساختار دوگانه وب و اندروید",
+            badgeEn = "Dual Web + Android",
+            titleFa = "همگام‌سازی هم‌زمان پوشه website/ و برنامه",
+            titleEn = "Synchronized /website/ & Android Build",
+            summaryFa = "فایل‌های HTML، CSS و JS در پوشه website/ در ریشه پروژه نگه‌داری می‌شوند و Gradle آن‌ها را پیش از هر بیلد با اپلیکیشن همگام می‌کند.",
+            summaryEn = "Standalone HTML/CSS/JS live in root /website/ and Gradle's syncWebsiteAssets task syncs them before every Android build.",
+            stepsFa = listOf(
+                "پوشه website/ مستقیماً در مرورگر و GitHub Pages قابل اجراست.",
+                "هر تغییر در ظاهر و بخش‌های برنامه به‌صورت هم‌زمان در وب‌سایت و اپلیکیشن اعمال می‌شود."
+            ),
+            stepsEn = listOf(
+                "The /website/ folder deploys directly to browsers or GitHub Pages.",
+                "Every update keeps the standalone web site and Android app visually consistent."
             )
         )
     )

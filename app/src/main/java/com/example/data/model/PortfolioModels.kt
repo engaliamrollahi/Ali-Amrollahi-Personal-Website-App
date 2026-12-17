@@ -9,31 +9,31 @@ enum class WebsitePage(
     HOME(
         titleFa = "خانه",
         titleEn = "Home",
-        assetPath = "file:///android_asset/website/index.html",
+        assetPath = "file:///android_asset/website/index.html?app=1",
         liveUrl = "https://engaliamrollahi.github.io/index.html"
     ),
     ABOUT(
         titleFa = "درباره من",
         titleEn = "About",
-        assetPath = "file:///android_asset/website/pages/about.html",
+        assetPath = "file:///android_asset/website/pages/about.html?app=1",
         liveUrl = "https://engaliamrollahi.github.io/pages/about.html"
     ),
     PROJECTS(
         titleFa = "پروژه‌ها",
         titleEn = "Projects",
-        assetPath = "file:///android_asset/website/pages/projects.html",
+        assetPath = "file:///android_asset/website/pages/projects.html?app=1",
         liveUrl = "https://engaliamrollahi.github.io/pages/projects.html"
     ),
     SKILLS(
         titleFa = "مهارت‌ها",
         titleEn = "Skills",
-        assetPath = "file:///android_asset/website/pages/skills.html",
+        assetPath = "file:///android_asset/website/pages/skills.html?app=1",
         liveUrl = "https://engaliamrollahi.github.io/pages/skills.html"
     ),
     CONTACT(
         titleFa = "تماس",
         titleEn = "Contact",
-        assetPath = "file:///android_asset/website/pages/contact.html",
+        assetPath = "file:///android_asset/website/pages/contact.html?app=1",
         liveUrl = "https://engaliamrollahi.github.io/pages/contact.html"
     )
 }

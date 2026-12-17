@@ -1,9 +1,12 @@
 <resources>
     <string name="app_name">علی امراللهی</string>
     <string name="app_subtitle">مهندس برق · سیستم‌های قدرت و انرژی خورشیدی</string>
-    <string name="tab_website">وب‌سایت</string>
+    <string name="tab_home">خانه</string>
+    <string name="tab_about">درباره من</string>
     <string name="tab_projects">پروژه‌ها</string>
+    <string name="tab_skills">مهارت‌ها</string>
+    <string name="tab_contact">تماس</string>
+    <string name="tab_gemini">جمنای</string>
     <string name="tab_guide">راهنما</string>
     <string name="tab_settings">تنظیمات</string>
-    <string name="tab_about">درباره من</string>
 </resources>
