@@ -6,6 +6,11 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.data.local.AppSettings
 import com.example.data.local.UserPreferencesRepository
+import com.example.data.model.AcademicProjectItem
+import com.example.data.model.EducationItem
+import com.example.data.model.ExperienceItem
+import com.example.data.model.FeaturedGitHubProject
+import com.example.data.model.FieldVisualItem
 import com.example.data.model.GitHubRepo
 import com.example.data.model.GuideSection
 import com.example.data.model.ResearchProject
@@ -52,7 +57,12 @@ data class PortfolioUiState(
     val activePage: WebsitePage = WebsitePage.HOME,
     val webLoadingProgress: Int = 100,
     val reloadNonce: Int = 0,
+    val educationItems: List<EducationItem> = emptyList(),
+    val experienceItems: List<ExperienceItem> = emptyList(),
     val researchProjects: List<ResearchProject> = emptyList(),
+    val featuredGitHubProjects: List<FeaturedGitHubProject> = emptyList(),
+    val academicProjects: List<AcademicProjectItem> = emptyList(),
+    val fieldVisualItems: List<FieldVisualItem> = emptyList(),
     val skillDomains: List<SkillDomain> = emptyList(),
     val skillKeywords: List<String> = emptyList(),
     val guideSections: List<GuideSection> = emptyList(),
@@ -119,7 +129,12 @@ class PortfolioViewModel(
             activePage = page,
             webLoadingProgress = progress,
             reloadNonce = nonce,
+            educationItems = repository.educationItems,
+            experienceItems = repository.experienceItems,
             researchProjects = repository.researchProjects,
+            featuredGitHubProjects = repository.featuredGitHubProjects,
+            academicProjects = repository.academicProjects,
+            fieldVisualItems = repository.fieldVisualItems,
             skillDomains = repository.skillDomains,
             skillKeywords = repository.skillKeywords,
             guideSections = repository.guideSections,
@@ -131,7 +146,12 @@ class PortfolioViewModel(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
         initialValue = PortfolioUiState(
+            educationItems = repository.educationItems,
+            experienceItems = repository.experienceItems,
             researchProjects = repository.researchProjects,
+            featuredGitHubProjects = repository.featuredGitHubProjects,
+            academicProjects = repository.academicProjects,
+            fieldVisualItems = repository.fieldVisualItems,
             skillDomains = repository.skillDomains,
             skillKeywords = repository.skillKeywords,
             guideSections = repository.guideSections
@@ -144,21 +164,20 @@ class PortfolioViewModel(
     }
 
     fun resolvePageFromUrl(url: String): WebsitePage? {
+        val fragment = url.substringAfter('#', "")
         val cleanUrl = url.substringBefore('#').substringBefore('?').trimEnd('/')
-        return when {
-            cleanUrl.endsWith("pages/about.html") -> WebsitePage.ABOUT
-            cleanUrl.endsWith("pages/projects.html") -> WebsitePage.PROJECTS
-            cleanUrl.endsWith("pages/skills.html") -> WebsitePage.SKILLS
-            cleanUrl.endsWith("pages/contact.html") -> WebsitePage.CONTACT
-            cleanUrl.endsWith("index.html") || cleanUrl == "https://engaliamrollahi.github.io" -> WebsitePage.HOME
+        val fromFragment = when (fragment) {
+            "profile", "education", "experience" -> WebsitePage.ABOUT
+            "projects", "research", "academic-projects" -> WebsitePage.PROJECTS
+            "skills", "field-gallery" -> WebsitePage.SKILLS
+            "contact" -> WebsitePage.CONTACT
+            "home" -> WebsitePage.HOME
             else -> null
         }
-    }
-
-    fun syncPageFromUrl(url: String) {
-        val matched = resolvePageFromUrl(url)
-        if (matched != null && activePage.value != matched) {
-            activePage.value = matched
+        if (fromFragment != null) return fromFragment
+        return when {
+            cleanUrl.endsWith("index.html") || cleanUrl == "https://engaliamrollahi.github.io" -> WebsitePage.HOME
+            else -> null
         }
     }
 

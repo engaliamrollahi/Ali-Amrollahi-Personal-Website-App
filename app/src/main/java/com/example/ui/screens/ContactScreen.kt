@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.MailOutline
 import androidx.compose.material.icons.rounded.Shield
@@ -79,7 +80,7 @@ fun ContactScreen(
                 selected = showWebVersion,
                 onClick = { showWebVersion = true },
                 leadingIcon = { Icon(Icons.Rounded.Language, contentDescription = null, modifier = Modifier.size(16.dp)) },
-                label = { Text(if (isEnglish) "HTML Page (contact.html)" else "صفحه وب (contact.html)") },
+                label = { Text(if (isEnglish) "Web Section (#contact)" else "بخش وب (#contact)") },
                 modifier = Modifier.testTag("contact_web_chip")
             )
         }
@@ -126,16 +127,16 @@ fun ContactScreen(
                                 Icon(Icons.Rounded.MailOutline, contentDescription = null, tint = SolarAmber)
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = if (isEnglish) "Let's Connect for Technical Discussion" else "تماس حرفه‌ای و گفت‌وگوی فنی",
+                                    text = if (isEnglish) "Connect on Electrical Engineering & Energy" else "برای همکاری و گفت‌وگو درباره مهندسی برق و انرژی",
                                     style = MaterialTheme.typography.titleLarge,
                                     fontWeight = FontWeight.Bold
                                 )
                             }
                             Text(
                                 text = if (isEnglish)
-                                    "For academic exchange, research collaboration, or discussions about electrical engineering and renewable energy, use the public links below."
+                                    "See full repositories, background details, and online CV links below."
                                 else
-                                    "برای تبادل نظر علمی، همکاری پژوهشی یا گفت‌وگو درباره مهندسی برق، سیستم‌های قدرت و انرژی‌های تجدیدپذیر می‌توانید از راه‌های ارتباطی عمومی زیر استفاده کنید.",
+                                    "پروژه‌ها، سوابق حرفه‌ای و رزومه کامل آنلاین را در نمایه‌های زیر ببینید.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -152,7 +153,7 @@ fun ContactScreen(
                     ) {
                         Column(
                             modifier = Modifier.padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(Icons.Rounded.Code, contentDescription = null, tint = GridCyan)
@@ -165,9 +166,9 @@ fun ContactScreen(
                             }
                             Text(
                                 text = if (isEnglish)
-                                    "Explore public repositories, technical documentation, and website source files."
+                                    "Explore public repositories, technical documentation, and the full online CV Builder resume."
                                 else
-                                    "برای مشاهده مخزن‌های کد، مستندات فنی و پیگیری پروژه‌های عمومی در گیت‌هاب.",
+                                    "مشاهده مخزن‌های کد، مستندات فنی و رزومه آنلاین کامل در پروفایل‌های رسمی.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -179,7 +180,18 @@ fun ContactScreen(
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
-                                Text(if (isEnglish) "Open GitHub Profile ↗" else "مشاهده پروفایل GitHub ↗", fontWeight = FontWeight.Bold)
+                                Text(if (isEnglish) "GitHub Profile ↗" else "نمایه GitHub ↗", fontWeight = FontWeight.Bold)
+                            }
+                            OutlinedButton(
+                                onClick = {
+                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://cvbuilder.me/resume/fa/634fe4d8-b482-4466-a8d0-229762e5b4d3")))
+                                },
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Icon(Icons.Rounded.Description, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(if (isEnglish) "Full Online Resume ↗" else "رزومه کامل آنلاین ↗")
                             }
                         }
                     }

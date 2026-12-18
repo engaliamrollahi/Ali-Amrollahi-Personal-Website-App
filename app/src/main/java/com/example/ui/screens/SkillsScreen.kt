@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.ElectricBolt
+import androidx.compose.material.icons.rounded.Engineering
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.PrecisionManufacturing
 import androidx.compose.material.icons.rounded.WbSunny
@@ -72,14 +73,14 @@ fun SkillsScreen(
             FilterChip(
                 selected = !showWebVersion,
                 onClick = { showWebVersion = false },
-                label = { Text(if (isEnglish) "Native Skills View" else "نمای بومی مهارت‌ها") },
+                label = { Text(if (isEnglish) "Native Skills & Fields" else "نمای بومی مهارت‌ها و حوزه‌ها") },
                 modifier = Modifier.testTag("skills_native_chip")
             )
             FilterChip(
                 selected = showWebVersion,
                 onClick = { showWebVersion = true },
                 leadingIcon = { Icon(Icons.Rounded.Language, contentDescription = null, modifier = Modifier.size(16.dp)) },
-                label = { Text(if (isEnglish) "HTML Page (skills.html)" else "صفحه وب (skills.html)") },
+                label = { Text(if (isEnglish) "Web Section (#skills)" else "بخش وب (#skills)") },
                 modifier = Modifier.testTag("skills_web_chip")
             )
         }
@@ -126,16 +127,16 @@ fun SkillsScreen(
                                 Icon(Icons.Rounded.PrecisionManufacturing, contentDescription = null, tint = GridCyan)
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = if (isEnglish) "Technical Focus & Working Tools" else "مهارت‌ها و حوزه‌های تخصصی",
+                                    text = if (isEnglish) "Technical Skills & Operational Fields" else "مهارت‌های فنی و حوزه‌های فعالیت",
                                     style = MaterialTheme.typography.titleLarge,
                                     fontWeight = FontWeight.Bold
                                 )
                             }
                             Text(
                                 text = if (isEnglish)
-                                    "Rather than invented proficiency percentages, these areas reflect practical engineering work and PhD research in power systems."
+                                    "Practical experience in 10 MW solar PV operations, combined-cycle plants, instrumentation & calibration, and PhD power-grid stability research."
                                 else
-                                    "به‌جای درصدهای ساختگی، این بخش حوزه‌های واقعی مرتبط با تجربه حرفه‌ای و مسیر پژوهش دکتری را مشخص می‌کند.",
+                                    "توانمندی‌های عملی در بهره‌برداری نیروگاه خورشیدی ۱۰ مگاواتی، نیروگاه سیکل ترکیبی، ابزار دقیق و کالیبراسیون و پژوهش دکتری سیستم‌های قدرت.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -185,6 +186,53 @@ fun SkillsScreen(
                             Text(
                                 text = if (isEnglish) skill.descriptionEn else skill.descriptionFa,
                                 style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+
+                // 07 / FIELD VISUALS (5 domains from index.html)
+                item {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(top = 6.dp)
+                    ) {
+                        Icon(Icons.Rounded.Engineering, contentDescription = null, tint = SolarAmber)
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = if (isEnglish) "From Power Plant Equipment to Laboratory" else "از تجهیزات نیروگاهی تا آزمایشگاه",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+
+                items(uiState.fieldVisualItems, key = { it.id }) { field ->
+                    Surface(
+                        shape = RoundedCornerShape(16.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(
+                                text = field.kicker,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = GridCyan,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = if (isEnglish) field.titleEn else field.titleFa,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = if (isEnglish) field.descriptionEn else field.descriptionFa,
+                                style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }

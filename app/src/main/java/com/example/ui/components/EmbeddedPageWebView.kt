@@ -3,7 +3,6 @@ package com.example.ui.components
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.graphics.Bitmap
-import android.net.Uri
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
@@ -19,7 +18,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.viewinterop.AndroidView
 import com.example.data.model.SiteLanguage
@@ -28,21 +26,24 @@ import com.example.data.model.WebsitePage
 fun buildSiteSyncScript(theme: String, lang: String): String = """
     (function() {
         try {
-            localStorage.setItem('site-theme', '$theme');
-            localStorage.setItem('site-language', '$lang');
             document.body.classList.add('app-embed');
-            document.body.classList.toggle('light', '$theme' === 'light');
-            var icon = document.getElementById('themeIcon');
-            if (icon) icon.textContent = '$theme' === 'dark' ? '☾' : '☀';
-            document.documentElement.lang = '$lang';
-            document.documentElement.dir = '$lang' === 'fa' ? 'rtl' : 'ltr';
-            document.querySelectorAll('[data-fa][data-en]').forEach(function(e) {
-                e.textContent = e.dataset['$lang'];
-            });
-            var flag = document.getElementById('flag');
-            if (flag) flag.textContent = '$lang' === 'fa' ? '🇮🇷' : '🇺🇸';
-            var lbl = document.getElementById('langLabel');
-            if (lbl) lbl.textContent = '$lang' === 'fa' ? 'EN' : 'فا';
+            var wantLight = ('$theme' === 'light');
+            var wantEn = ('$lang' === 'en');
+            if (typeof window.__appSync === 'function') {
+                window.__appSync(wantLight, wantEn);
+            } else {
+                var isCurrentlyLight = document.body.classList.contains('light');
+                if (isCurrentlyLight !== wantLight) {
+                    var themeBtn = document.getElementById('theme');
+                    if (themeBtn) themeBtn.click();
+                    else document.body.classList.toggle('light', wantLight);
+                }
+                var isCurrentlyEn = (document.documentElement.lang === 'en');
+                if (isCurrentlyEn !== wantEn) {
+                    var langBtn = document.getElementById('language');
+                    if (langBtn) langBtn.click();
+                }
+            }
         } catch (err) {}
     })();
 """.trimIndent()
@@ -60,7 +61,6 @@ fun EmbeddedPageWebView(
     onWebViewReady: ((WebView) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
     var canGoBack by remember { mutableStateOf(false) }
 
@@ -113,6 +113,13 @@ fun EmbeddedPageWebView(
                             if (enableJavaScript) {
                                 view?.evaluateJavascript(buildSiteSyncScript(themeArg, langArg), null)
                             }
+                            val anchor = targetUrl.substringAfter('#', "")
+                            if (anchor.isNotEmpty() && anchor != "home") {
+                                view?.evaluateJavascript(
+                                    "document.getElementById('$anchor')?.scrollIntoView({behavior:'instant'});",
+                                    null
+                                )
+                            }
                         }
 
                         override fun shouldOverrideUrlLoading(
@@ -121,32 +128,26 @@ fun EmbeddedPageWebView(
                         ): Boolean {
                             val target = request?.url ?: return false
                             val urlStr = target.toString()
-                            val clean = urlStr.substringBefore('#').substringBefore('?').trimEnd('/')
-
-                            val matchedPage = when {
-                                clean.endsWith("pages/about.html") -> WebsitePage.ABOUT
-                                clean.endsWith("pages/projects.html") -> WebsitePage.PROJECTS
-                                clean.endsWith("pages/skills.html") -> WebsitePage.SKILLS
-                                clean.endsWith("pages/contact.html") -> WebsitePage.CONTACT
-                                clean.endsWith("index.html") || clean == "https://engaliamrollahi.github.io" -> WebsitePage.HOME
-                                else -> null
-                            }
-
-                            if (matchedPage != null && onAppTabRedirect != null) {
-                                onAppTabRedirect(matchedPage)
-                                return true
-                            }
-
                             val isInternal = urlStr.startsWith("file:///android_asset/website/") ||
                                 target.host?.contains("engaliamrollahi.github.io") == true
-                            return if (isInternal) {
-                                false
-                            } else {
-                                runCatching {
-                                    ctx.startActivity(Intent(Intent.ACTION_VIEW, target))
+
+                            if (isInternal) {
+                                val fragment = target.fragment
+                                if (!fragment.isNullOrEmpty() && fragment != "home") {
+                                    // Smoothly scroll inside the active WebView when clicking section links
+                                    view?.evaluateJavascript(
+                                        "document.getElementById('$fragment')?.scrollIntoView({behavior:'smooth'});",
+                                        null
+                                    )
+                                    return true
                                 }
-                                true
+                                return false
                             }
+
+                            runCatching {
+                                ctx.startActivity(Intent(Intent.ACTION_VIEW, target))
+                            }
+                            return true
                         }
                     }
 

@@ -72,15 +72,15 @@ fun GeminiAssistantScreen(
     val suggestedPrompts = remember(isEnglish) {
         if (isEnglish) {
             listOf(
-                "Summarize Ali Amrollahi's PhD research focus",
-                "Explain active/reactive power control in solar PV plants",
-                "What tools and engineering skills are featured here?"
+                "Summarize Ali Amrollahi's 10 MW solar O&M experience",
+                "Explain his PhD adaptive P/Q control research at University of Yazd",
+                "Which Android & engineering projects are featured on GitHub?"
             )
         } else {
             listOf(
-                "درباره پژوهش دکتری علی امراللهی توضیح بده",
-                "کنترل توان اکتیو و راکتیو در نیروگاه خورشیدی چیست؟",
-                "مهارت‌ها و ابزارهای فنی مهندس امراللهی کدامند؟"
+                "تجربه بهره‌برداری نیروگاه خورشیدی ۱۰ مگاواتی چادرملو چیست؟",
+                "پژوهش دکتری کنترل تطبیقی توان اکتیو و راکتیو را توضیح بده",
+                "کدام اپلیکیشن‌ها و پروژه‌های گیت‌هاب در رزومه معرفی شده‌اند؟"
             )
         }
     }

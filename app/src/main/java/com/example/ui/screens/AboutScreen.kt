@@ -18,15 +18,20 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.ElectricBolt
 import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.PrecisionManufacturing
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.WbSunny
+import androidx.compose.material.icons.rounded.WorkOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -60,6 +65,8 @@ import com.example.data.model.WebsitePage
 import com.example.ui.components.EmbeddedPageWebView
 import com.example.ui.components.toPersianDigits
 import com.example.ui.components.toPersianNumber
+import com.example.ui.theme.AccentPurple
+import com.example.ui.theme.CleanEnergyGreen
 import com.example.ui.theme.GridCyan
 import com.example.ui.theme.SolarAmber
 import com.example.ui.viewmodel.PortfolioUiState
@@ -88,14 +95,14 @@ fun AboutScreen(
             FilterChip(
                 selected = !showWebVersion,
                 onClick = { showWebVersion = false },
-                label = { Text(if (isEnglish) "Native About & App Info" else "نمای بومی درباره من") },
+                label = { Text(if (isEnglish) "Native Resume & Profile" else "نمای بومی معرفی و سوابق") },
                 modifier = Modifier.testTag("about_native_chip")
             )
             FilterChip(
                 selected = showWebVersion,
                 onClick = { showWebVersion = true },
                 leadingIcon = { Icon(Icons.Rounded.Language, contentDescription = null, modifier = Modifier.size(16.dp)) },
-                label = { Text(if (isEnglish) "HTML Page (about.html)" else "صفحه وب (about.html)") },
+                label = { Text(if (isEnglish) "Web Section (#profile)" else "بخش وب (#profile)") },
                 modifier = Modifier.testTag("about_web_chip")
             )
         }
@@ -121,7 +128,7 @@ fun AboutScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                // Profile Header Card
+                // Hero Profile Card matching index.html hero + portrait
                 item {
                     Surface(
                         shape = RoundedCornerShape(22.dp),
@@ -133,7 +140,7 @@ fun AboutScreen(
                                 .fillMaxWidth()
                                 .background(
                                     Brush.verticalGradient(
-                                        listOf(SolarAmber.copy(alpha = 0.16f), Color.Transparent)
+                                        listOf(SolarAmber.copy(alpha = 0.16f), AccentPurple.copy(alpha = 0.08f), Color.Transparent)
                                     )
                                 )
                                 .padding(20.dp),
@@ -141,12 +148,12 @@ fun AboutScreen(
                         ) {
                             Image(
                                 painter = painterResource(id = R.drawable.img_ali_avatar),
-                                contentDescription = if (isEnglish) "Ali Amrollahi" else "علی امراللهی",
+                                contentDescription = if (isEnglish) "Ali Amrollahi Portrait" else "تصویر علی امراللهی",
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier
-                                    .size(92.dp)
+                                    .size(104.dp)
                                     .clip(CircleShape)
-                                    .border(2.5.dp, SolarAmber, CircleShape)
+                                    .border(2.5.dp, GridCyan, CircleShape)
                             )
                             Spacer(modifier = Modifier.height(12.dp))
                             Text(
@@ -156,9 +163,9 @@ fun AboutScreen(
                             )
                             Text(
                                 text = if (isEnglish)
-                                    "Electrical Engineer · PhD Student in Power Systems"
+                                    "Electrical Engineer & PhD Student in Power Systems"
                                 else
-                                    "مهندس برق · دانشجوی دکتری سیستم‌های قدرت (دانشگاه یزد)",
+                                    "مهندس برق و دانشجوی دکتری مهندسی برق ـ گرایش قدرت",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = GridCyan
                             )
@@ -182,34 +189,34 @@ fun AboutScreen(
                     }
                 }
 
-                // Highlights Row
+                // Quick Stats (10 MW, 202 Inverters, PhD) from index.html
                 item {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         MetricBox(
-                            icon = Icons.Rounded.School,
-                            title = if (isEnglish) "Academic" else "تحصیلات",
-                            value = if (isEnglish) "PhD Power" else "دکتری قدرت",
-                            modifier = Modifier.weight(1f)
-                        )
-                        MetricBox(
                             icon = Icons.Rounded.WbSunny,
-                            title = if (isEnglish) "Energy" else "انرژی پاک",
-                            value = if (isEnglish) "Solar PV" else "نیروگاه خورشیدی",
+                            title = if (isEnglish) "10 MW" else "۱۰ مگاوات",
+                            value = if (isEnglish) "Plant Capacity" else "ظرفیت نیروگاه",
                             modifier = Modifier.weight(1f)
                         )
                         MetricBox(
-                            icon = Icons.Rounded.ElectricBolt,
-                            title = if (isEnglish) "Research" else "پژوهش",
-                            value = if (isEnglish) "Grid Stability" else "پایداری شبکه",
+                            icon = Icons.Rounded.PrecisionManufacturing,
+                            title = if (isEnglish) "202" else "۲۰۲",
+                            value = if (isEnglish) "Inverters" else "اینورتر فعال",
+                            modifier = Modifier.weight(1f)
+                        )
+                        MetricBox(
+                            icon = Icons.Rounded.School,
+                            title = "PhD",
+                            value = if (isEnglish) "Power Research" else "پژوهش قدرت",
                             modifier = Modifier.weight(1f)
                         )
                     }
                 }
 
-                // Biography & Approach + Version 7.0 Release Notes
+                // 01 / PROFILE Overview + Info Table
                 item {
                     Surface(
                         shape = RoundedCornerShape(18.dp),
@@ -221,29 +228,199 @@ fun AboutScreen(
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Text(
-                                text = if (isEnglish) "Electrical Engineering with a Practical Perspective" else "مهندسی برق با نگاه کاربردی",
+                                text = if (isEnglish) "From Industrial Operations to Grid Research" else "از بهره‌برداری صنعتی تا پژوهش شبکه",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
                                 text = if (isEnglish)
-                                    "I'm Ali Amrollahi, a PhD student in Electrical Engineering (Power Systems) at the University of Yazd. My interests connect power systems, solar plants, equipment monitoring, active/reactive power control, and voltage/frequency stability."
+                                    "My work connects electrical engineering, solar power plant operations, and power systems research. Monitoring equipment, troubleshooting, investigating inverter communication issues, and preparing technical reports have provided practical insight into plant performance."
                                 else
-                                    "من علی امراللهی هستم؛ دانشجوی دکتری مهندسی برق، گرایش قدرت در دانشگاه یزد. مسیر حرفه‌ای و پژوهشی من بر ارتباط میان سیستم‌های قدرت، نیروگاه‌های خورشیدی، پایش تجهیزات، کنترل توان اکتیو و راکتیو و پایداری ولتاژ و فرکانس متمرکز است.",
+                                    "زمینه فعالیت من در نقطه اتصال مهندسی برق، بهره‌برداری نیروگاه خورشیدی و پژوهش در سیستم‌های قدرت قرار دارد. تجربه پایش تجهیزات، بررسی خطاها، پیگیری مشکلات ارتباطی اینورترها و تهیه گزارش‌های فنی، دیدی عملیاتی نسبت به عملکرد نیروگاه ایجاد کرده است.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                             Text(
-                                text = if (isEnglish) "Version 7.0 Release Notes" else "تغییرات نسخه ۷.۰ (بیلد ۷)",
+                                text = if (isEnglish) "Overview" else "اطلاعات کلی",
                                 style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
+                                color = GridCyan
                             )
+                            InfoLine(if (isEnglish) "Full Name" else "نام و نام خانوادگی", if (isEnglish) "Ali Amrollahi" else "علی امراللهی")
+                            InfoLine(if (isEnglish) "Field of Study" else "حوزه تحصیلی", if (isEnglish) "Electrical Engineering — Power Systems" else "مهندسی برق ـ قدرت")
+                            InfoLine(if (isEnglish) "Academic Status" else "وضعیت تحصیلی", if (isEnglish) "PhD Student" else "دانشجوی دکتری")
+                            InfoLine(if (isEnglish) "University" else "دانشگاه", if (isEnglish) "University of Yazd" else "دانشگاه یزد")
+                            InfoLine(if (isEnglish) "Professional Field" else "حوزه حرفه‌ای", if (isEnglish) "Solar Power Plant Operations" else "بهره‌برداری نیروگاه خورشیدی")
+                        }
+                    }
+                }
+
+                // 02 / EDUCATION
+                item {
+                    Surface(
+                        shape = RoundedCornerShape(18.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(Icons.Rounded.School, contentDescription = null, tint = GridCyan)
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = if (isEnglish) "Academic Journey" else "مسیر آموزشی و تحصیلات",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                            uiState.educationItems.forEachIndexed { idx, edu ->
+                                if (idx > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = if (isEnglish) "${edu.degreeEn} · ${edu.fieldEn}" else "${edu.degreeFa} · ${edu.fieldFa}",
+                                            style = MaterialTheme.typography.titleSmall,
+                                            fontWeight = FontWeight.SemiBold
+                                        )
+                                        Text(
+                                            text = if (isEnglish) "${edu.universityEn} (${edu.periodEn})" else "${edu.universityFa} (${edu.periodFa})",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                    Surface(
+                                        color = if (edu.isActive) GridCyan.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant,
+                                        shape = RoundedCornerShape(99.dp),
+                                        border = BorderStroke(1.dp, if (edu.isActive) GridCyan else MaterialTheme.colorScheme.outlineVariant)
+                                    ) {
+                                        Text(
+                                            text = if (isEnglish) edu.statusEn else edu.statusFa,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = if (edu.isActive) GridCyan else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // 03 / EXPERIENCE Header
+                item {
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+                        Icon(Icons.Rounded.WorkOutline, contentDescription = null, tint = SolarAmber)
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = if (isEnglish) "Industrial Operations Experience" else "سوابق کاری در محیط واقعی صنعت",
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+
+                items(uiState.experienceItems, key = { it.id }) { exp ->
+                    Surface(
+                        shape = RoundedCornerShape(18.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.Top
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = if (isEnglish) exp.titleEn else exp.titleFa,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        text = if (isEnglish) exp.orgSubtitleEn else exp.orgSubtitleFa,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = GridCyan
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Surface(
+                                    color = MaterialTheme.colorScheme.secondaryContainer,
+                                    shape = RoundedCornerShape(99.dp)
+                                ) {
+                                    Text(
+                                        text = if (isEnglish) exp.badgeEn else exp.badgeFa,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                    )
+                                }
+                            }
+                            Text(
+                                text = if (isEnglish) exp.summaryEn else exp.summaryFa,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                            val tasks = if (isEnglish) exp.tasksEn else exp.tasksFa
+                            tasks.forEach { task ->
+                                Row(verticalAlignment = Alignment.Top) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.CheckCircle,
+                                        contentDescription = null,
+                                        tint = CleanEnergyGreen,
+                                        modifier = Modifier
+                                            .padding(top = 2.dp)
+                                            .size(14.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text(
+                                        text = task,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Version 8.0 Release Notes
+                item {
+                    Surface(
+                        shape = RoundedCornerShape(18.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(Icons.Rounded.ElectricBolt, contentDescription = null, tint = SolarAmber)
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = if (isEnglish) "Version 8.0 Release Notes" else "تغییرات نسخه ۸.۰ (بیلد ۸)",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
                             Text(
                                 text = if (isEnglish)
-                                    "• Redesigned personal website monogram icon (AA) matching the #071426 portfolio palette\n• Elevated About, Projects, Skills, and Contact into native App Tabs while streamlining the Home webpage\n• Integrated Gemini API via Firebase AI Logic with App Check & zero mandatory Google Sign-In\n• Added lightweight Google Play Flexible In-App Updates\n• Synced standalone /website/ HTML/CSS/JS and updated About, Settings, Guide & Readme"
+                                    "• Updated app launcher & top-bar brand icon to match website favicon.svg (#0B1C32 chevron)\n• Synced full updated EngAliAmrollahi.github.io single-page resume source into /website/ and native Compose views\n• Added real portrait image, 10 MW / 202 inverters specs, Education table, Chadormalu Industrial Experience, 11 GitHub projects, Field Visuals & Academic projects\n• Updated WebView bilingual/theme sync bridge for the new script.js engine\n• Preserved Gemini AI (no mandatory Google Sign-In) and Play Flexible In-App Updates"
                                 else
-                                    "• طراحی آیکون اختصاصی وب‌سایت شخصی (مونوگرام AA) هماهنگ با رنگ‌سازمانی #071426\n• انتقال تب‌های سایت (درباره من، پروژه‌ها، مهارت‌ها و تماس) به تب‌های اصلی اپلیکیشن و حذف تب‌های تکراری از صفحه اصلی\n• افزودن سرویس Gemini API و Firebase AI Logic با دستیار هوشمند بدون نیاز به ورود اجباری گوگل\n• پیاده‌سازی سیستم آپدیت کم‌حجم Google Play (Flexible In-App Update)\n• همگام‌سازی کامل با پوشه website/ و بروزرسانی تب‌های راهنما، تنظیمات، درباره من و Readme.MD",
+                                    "• تغییر آیکون اپلیکیشن و نشان نوار بالا دقیقاً مطابق لوگوی سایت (favicon.svg)\n• همگام‌سازی کامل با سورس جدید تک‌صفحه‌ای مخزن گیت‌هاب (index.html، style.css، script.js و تصاویر جدید)\n• افزودن عکس واقعی، آمار ۱۰ مگاوات / ۲۰۲ اینورتر، جدول تحصیلات، سوابق چادرملو، ۱۱ پروژه گیت‌هاب، حوزه‌های فعالیت و پروژه‌های دانشگاهی\n• بروزرسانی پل جاوااسکریپت WebView برای هماهنگی دقیق زبان و پوسته با script.js جدید\n• حفظ سرویس جمنای AI بدون لاگین اجباری و سیستم آپدیت کم‌حجم گوگل‌پلی + بروزرسانی تب‌ها و Readme.MD",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -300,7 +477,7 @@ fun AboutScreen(
                     }
                 }
 
-                // Direct Links
+                // Direct Links (Website, CV Builder, GitHub Source)
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Button(
@@ -321,6 +498,18 @@ fun AboutScreen(
 
                         OutlinedButton(
                             onClick = {
+                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://cvbuilder.me/resume/fa/634fe4d8-b482-4466-a8d0-229762e5b4d3")))
+                            },
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(Icons.Rounded.Description, contentDescription = null)
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(if (isEnglish) "Full Online Resume (CV Builder) ↗" else "رزومه کامل آنلاین (CV Builder) ↗")
+                        }
+
+                        OutlinedButton(
+                            onClick = {
                                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/engaliamrollahi/EngAliAmrollahi.github.io")))
                             },
                             shape = RoundedCornerShape(14.dp),
@@ -334,6 +523,27 @@ fun AboutScreen(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun InfoLine(label: String, value: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 2.dp),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Text(
+            text = value,
+            style = MaterialTheme.typography.bodySmall,
+            fontWeight = FontWeight.Bold
+        )
     }
 }
 
@@ -380,8 +590,8 @@ private fun MetricBox(
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Icon(icon, contentDescription = null, tint = SolarAmber, modifier = Modifier.size(22.dp))
-            Text(title, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(value, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = GridCyan)
+            Text(value, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

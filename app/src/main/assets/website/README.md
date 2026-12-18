@@ -1,11 +1,16 @@
-# Ali Amrollahi — Personal Portfolio
+# وب‌سایت شخصی علی امراللهی
 
-Responsive Persian/English portfolio for GitHub Pages, using static HTML, CSS, and JavaScript only.
+رزومه و نمونه‌کارهای مهندسی برق، سیستم‌های قدرت، نیروگاه‌های خورشیدی و سیکل ترکیبی، پژوهش دانشگاهی و پروژه‌های نرم‌افزاری.
 
-- `index.html`: home page
-- `pages/`: About, Projects, Skills, Contact
-- `assets/css/style.css`: responsive visual design and animations
-- `assets/js/script.js`: language/theme toggle and live public GitHub repository list
-- Preserve the original portrait at `assets/images/ali-portrait.jpg`
+## انتشار در GitHub Pages
+1. محتویات ZIP را در ریشه مخزن `engaliamrollahi.github.io` استخراج کنید.
+2. تغییرات را روی شاخه `main` بارگذاری کنید.
+3. در تنظیمات GitHub Pages، شاخه `main` و پوشه ریشه را انتخاب کنید.
 
-No PHP, personal contact details, or unsupported skill percentages are used. The public repository cards use GitHub's public API and fall back to the profile link if unavailable.
+## ساختار فایل‌ها
+- `index.html` — صفحه اصلی و رزومه
+- `assets/css/style.css` — طراحی واکنش‌گرا، انیمیشن‌ها و تم روشن/تاریک
+- `assets/js/script.js` — منوی موبایل، تغییر زبان و پوسته، افکت‌های حرکتی
+- `assets/images/` — آیکون‌ها و تصویرسازی‌های محلی
+
+پیش‌نمایش کارت‌های GitHub از سرویس Open Graph خود GitHub بارگیری می‌شود؛ برای دیدن آن‌ها اتصال اینترنت لازم است.

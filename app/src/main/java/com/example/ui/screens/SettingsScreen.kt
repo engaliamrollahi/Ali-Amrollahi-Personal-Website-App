@@ -210,9 +210,9 @@ fun SettingsScreen(
                     )
                     Text(
                         text = if (isEnglish)
-                            "Choose between the synced standalone /website/ bundle (works offline) or live GitHub Pages."
+                            "Choose between the updated offline /website/ resume bundle (single-page index.html) or live GitHub Pages."
                         else
-                            "انتخاب بین نسخه همگام‌شده از پوشه مستقل website/ (اجرای آفلاین) یا نسخه آنلاین GitHub Pages.",
+                            "انتخاب بین نسخه جدید آفلاین در پوشه website/ (رزومه تک‌صفحه‌ای و تصاویر محلی) یا نسخه زنده GitHub Pages.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -297,7 +297,7 @@ fun SettingsScreen(
                     ToggleItem(
                         icon = Icons.Rounded.DarkMode,
                         title = if (isEnglish) "Power Navy Dark Mode (#071426)" else "تم تاریک سایت (#071426)",
-                        subtitle = if (isEnglish) "Synced directly with site-theme in GitHub script.js" else "همگام‌سازی مستقیم با کلید site-theme در اسکریپت اصلی سایت",
+                        subtitle = if (isEnglish) "Synced live with website body.light & TreeWalker script.js" else "همگام‌سازی آنی با پوسته و مترجم جدید سایت (script.js)",
                         checked = s.darkMode,
                         onCheckedChange = onSetDarkMode
                     )

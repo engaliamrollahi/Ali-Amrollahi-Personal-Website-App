@@ -9,32 +9,32 @@ enum class WebsitePage(
     HOME(
         titleFa = "خانه",
         titleEn = "Home",
-        assetPath = "file:///android_asset/website/index.html?app=1",
-        liveUrl = "https://engaliamrollahi.github.io/index.html"
+        assetPath = "file:///android_asset/website/index.html?app=1#home",
+        liveUrl = "https://engaliamrollahi.github.io/#home"
     ),
     ABOUT(
-        titleFa = "درباره من",
+        titleFa = "معرفی و سوابق",
         titleEn = "About",
-        assetPath = "file:///android_asset/website/pages/about.html?app=1",
-        liveUrl = "https://engaliamrollahi.github.io/pages/about.html"
+        assetPath = "file:///android_asset/website/index.html?app=1#profile",
+        liveUrl = "https://engaliamrollahi.github.io/#profile"
     ),
     PROJECTS(
         titleFa = "پروژه‌ها",
         titleEn = "Projects",
-        assetPath = "file:///android_asset/website/pages/projects.html?app=1",
-        liveUrl = "https://engaliamrollahi.github.io/pages/projects.html"
+        assetPath = "file:///android_asset/website/index.html?app=1#projects",
+        liveUrl = "https://engaliamrollahi.github.io/#projects"
     ),
     SKILLS(
         titleFa = "مهارت‌ها",
         titleEn = "Skills",
-        assetPath = "file:///android_asset/website/pages/skills.html?app=1",
-        liveUrl = "https://engaliamrollahi.github.io/pages/skills.html"
+        assetPath = "file:///android_asset/website/index.html?app=1#skills",
+        liveUrl = "https://engaliamrollahi.github.io/#skills"
     ),
     CONTACT(
         titleFa = "تماس",
         titleEn = "Contact",
-        assetPath = "file:///android_asset/website/pages/contact.html?app=1",
-        liveUrl = "https://engaliamrollahi.github.io/pages/contact.html"
+        assetPath = "file:///android_asset/website/index.html?app=1#contact",
+        liveUrl = "https://engaliamrollahi.github.io/#contact"
     )
 }
 
@@ -57,6 +57,63 @@ data class GitHubRepo(
     val stars: Int,
     val forks: Int,
     val updatedAt: String
+)
+
+data class EducationItem(
+    val id: String,
+    val degreeFa: String,
+    val degreeEn: String,
+    val fieldFa: String,
+    val fieldEn: String,
+    val universityFa: String,
+    val universityEn: String,
+    val periodFa: String,
+    val periodEn: String,
+    val statusFa: String,
+    val statusEn: String,
+    val isActive: Boolean
+)
+
+data class ExperienceItem(
+    val id: String,
+    val titleFa: String,
+    val titleEn: String,
+    val orgSubtitleFa: String,
+    val orgSubtitleEn: String,
+    val badgeFa: String,
+    val badgeEn: String,
+    val summaryFa: String,
+    val summaryEn: String,
+    val tasksFa: List<String>,
+    val tasksEn: List<String>
+)
+
+data class FeaturedGitHubProject(
+    val id: String,
+    val titleFa: String,
+    val titleEn: String,
+    val descriptionFa: String,
+    val descriptionEn: String,
+    val repoUrl: String
+)
+
+data class AcademicProjectItem(
+    val id: String,
+    val kindFa: String,
+    val kindEn: String,
+    val titleFa: String,
+    val titleEn: String,
+    val descriptionFa: String,
+    val descriptionEn: String
+)
+
+data class FieldVisualItem(
+    val id: String,
+    val kicker: String,
+    val titleFa: String,
+    val titleEn: String,
+    val descriptionFa: String,
+    val descriptionEn: String
 )
 
 data class ResearchProject(

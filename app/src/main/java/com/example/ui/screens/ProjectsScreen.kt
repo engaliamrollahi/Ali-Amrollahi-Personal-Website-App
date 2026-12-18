@@ -20,10 +20,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material3.AssistChip
@@ -88,7 +89,7 @@ fun ProjectsScreen(
                 selected = showWebVersion,
                 onClick = { showWebVersion = true },
                 leadingIcon = { Icon(Icons.Rounded.Language, contentDescription = null, modifier = Modifier.size(16.dp)) },
-                label = { Text(if (isEnglish) "HTML Page (projects.html)" else "صفحه وب (projects.html)") },
+                label = { Text(if (isEnglish) "Web Section (#projects)" else "بخش وب (#projects)") },
                 modifier = Modifier.testTag("projects_web_chip")
             )
         }
@@ -135,16 +136,16 @@ fun ProjectsScreen(
                                 Icon(Icons.Rounded.WbSunny, contentDescription = null, tint = SolarAmber)
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = if (isEnglish) "Research & Engineering Projects" else "پروژه‌ها، پژوهش و مخزن‌های گیت‌هاب",
+                                    text = if (isEnglish) "Research, GitHub & Academic Projects" else "پژوهش، پروژه‌های نرم‌افزاری و دانشگاهی",
                                     style = MaterialTheme.typography.titleLarge,
                                     fontWeight = FontWeight.Bold
                                 )
                             }
                             Text(
                                 text = if (isEnglish)
-                                    "Power systems stability, solar PV plant operations, and live public repositories from GitHub."
+                                    "PhD stability research, 11 featured software projects on GitHub, 4 academic builds, and live GitHub repository sync."
                                 else
-                                    "حوزه‌های پژوهش دکتری در سیستم‌های قدرت، بهره‌برداری نیروگاه‌های خورشیدی و مخزن‌های عمومی زنده از GitHub.",
+                                    "پژوهش دکتری در پایداری شبکه، ۱۱ پروژه نرم‌افزاری در GitHub، ۴ پروژه دانشگاهی و دریافت زنده مخزن‌های عمومی.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -152,7 +153,7 @@ fun ProjectsScreen(
                     }
                 }
 
-                // Research Projects
+                // 04 / RESEARCH Projects
                 items(uiState.researchProjects, key = { it.id }) { project ->
                     Card(
                         shape = RoundedCornerShape(18.dp),
@@ -200,6 +201,111 @@ fun ProjectsScreen(
                     }
                 }
 
+                // 05 / FEATURED GITHUB PROJECTS (11 curated cards from index.html)
+                item {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(top = 6.dp)
+                    ) {
+                        Icon(Icons.Rounded.Code, contentDescription = null, tint = GridCyan)
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = if (isEnglish) "Featured Software Projects on GitHub" else "پروژه‌های منتخب در GitHub",
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+
+                items(uiState.featuredGitHubProjects, key = { it.id }) { proj ->
+                    Card(
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        onClick = {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(proj.repoUrl)))
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = if (isEnglish) proj.titleEn else proj.titleFa,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = SolarAmber,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp),
+                                    tint = GridCyan
+                                )
+                            }
+                            Text(
+                                text = if (isEnglish) proj.descriptionEn else proj.descriptionFa,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+
+                // 08 / ACADEMIC PROJECTS (4 cards from index.html)
+                item {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(top = 6.dp)
+                    ) {
+                        Icon(Icons.Rounded.School, contentDescription = null, tint = SolarAmber)
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = if (isEnglish) "Academic & Technical Projects" else "پروژه‌های دانشگاهی و فنی",
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+
+                items(uiState.academicProjects, key = { it.id }) { ac ->
+                    Surface(
+                        shape = RoundedCornerShape(16.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = if (isEnglish) ac.kindEn else ac.kindFa,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = GridCyan,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = if (isEnglish) ac.titleEn else ac.titleFa,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = if (isEnglish) ac.descriptionEn else ac.descriptionFa,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+
                 // Live GitHub Public Repositories
                 item {
                     Row(
@@ -213,8 +319,8 @@ fun ProjectsScreen(
                             Icon(Icons.Rounded.Code, contentDescription = null, tint = SolarAmber)
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = if (isEnglish) "Live GitHub Repositories" else "مخزن‌های عمومی در GitHub",
-                                style = MaterialTheme.typography.titleLarge,
+                                text = if (isEnglish) "Live GitHub API Sync" else "همگام‌سازی زنده مخزن‌های GitHub",
+                                style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -308,7 +414,7 @@ fun ProjectsScreen(
                                             color = GridCyan
                                         )
                                         Icon(
-                                            imageVector = Icons.Rounded.OpenInNew,
+                                            imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
                                             contentDescription = null,
                                             modifier = Modifier.size(18.dp),
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant

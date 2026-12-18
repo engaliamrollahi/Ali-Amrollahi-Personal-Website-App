@@ -87,16 +87,16 @@ fun GuideScreen(
                         Icon(Icons.Rounded.AutoStories, contentDescription = null, tint = SolarAmber)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = if (isEnglish) "App & Website Guide (v7.0)" else "راهنمای اپلیکیشن و وب‌سایت (نسخه ۷.۰)",
+                            text = if (isEnglish) "App & Website Guide (v8.0)" else "راهنمای اپلیکیشن و وب‌سایت (نسخه ۸.۰)",
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold
                         )
                     }
                     Text(
                         text = if (isEnglish)
-                            "All website tabs (Home, About, Projects, Skills, Contact) are now native app tabs, powered by Gemini AI (no Google Sign-In), Google Play Flexible Updates, and synchronized /website/ files."
+                            "v8.0 syncs the updated EngAliAmrollahi.github.io single-page resume source (with favicon.svg logo, portrait photography, 10 MW / 202 inverters specs, Education & Experience, 11 GitHub & 4 Academic projects), Gemini AI (no login), and Google Play Flexible Updates."
                         else
-                            "در نسخه ۷.۰ تمام بخش‌های سایت (خانه، درباره من، پروژه‌ها، مهارت‌ها و تماس) به تب‌های اصلی برنامه منتقل شده‌اند و با دستیار جمنای (بدون ورود گوگل) و آپدیت کم‌حجم گوگل‌پلی همراه هستند.",
+                            "در نسخه ۸.۰ سورس جدید تک‌صفحه‌ای سایت همراه با لوگوی رسمی favicon.svg، عکس واقعی، آمار نیروگاه ۱۰ مگاوات / ۲۰۲ اینورتر، جدول تحصیلات، سوابق صنعتی چادرملو، ۱۱ پروژه گیت‌هاب و ۴ پروژه دانشگاهی به همراه دستیار جمنای و آپدیت کم‌حجم گوگل‌پلی همگام‌سازی شده است.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -106,7 +106,7 @@ fun GuideScreen(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
-                            text = "website/\n├── index.html\n├── README.md\n├── assets/{css/style.css, js/script.js, image/icon/sun.svg}\n└── pages/{about, projects, skills, contact}.html",
+                            text = "website/\n├── index.html\n├── README.md\n└── assets/\n    ├── css/style.css\n    ├── js/script.js\n    └── images/{favicon.svg, ali-portrait.webp, ...}",
                             style = MaterialTheme.typography.labelSmall,
                             modifier = Modifier.padding(10.dp)
                         )
