@@ -23,30 +23,37 @@ import androidx.compose.ui.viewinterop.AndroidView
 import com.example.data.model.SiteLanguage
 import com.example.data.model.WebsitePage
 
-fun buildSiteSyncScript(theme: String, lang: String): String = """
-    (function() {
-        try {
-            document.body.classList.add('app-embed');
-            var wantLight = ('$theme' === 'light');
-            var wantEn = ('$lang' === 'en');
-            if (typeof window.__appSync === 'function') {
-                window.__appSync(wantLight, wantEn);
-            } else {
-                var isCurrentlyLight = document.body.classList.contains('light');
-                if (isCurrentlyLight !== wantLight) {
-                    var themeBtn = document.getElementById('theme');
-                    if (themeBtn) themeBtn.click();
-                    else document.body.classList.toggle('light', wantLight);
+fun buildSiteSyncScript(
+    theme: String,
+    lang: String,
+    fontSizeSp: Int = 16,
+    headingScalePercent: Int = 100,
+    lineHeightRatio: Float = 1.85f,
+    highContrast: Boolean = false
+): String {
+    val lineHeightSetting = (lineHeightRatio * 10f).coerceIn(14f, 24f)
+    return """
+        (function() {
+            try {
+                document.documentElement.setAttribute('data-app-embed', '1');
+                var visual = {
+                    fontSize: $fontSizeSp,
+                    headingScale: $headingScalePercent,
+                    lineHeight: $lineHeightSetting,
+                    highContrast: $highContrast
+                };
+                if (typeof window.__appSync === 'function') {
+                    window.__appSync('$theme', '$lang', visual);
+                } else {
+                    document.documentElement.dataset.theme = '$theme';
+                    document.documentElement.lang = '$lang';
+                    document.documentElement.dir = ('$lang' === 'fa') ? 'rtl' : 'ltr';
+                    document.documentElement.classList.toggle('high-contrast', $highContrast);
                 }
-                var isCurrentlyEn = (document.documentElement.lang === 'en');
-                if (isCurrentlyEn !== wantEn) {
-                    var langBtn = document.getElementById('language');
-                    if (langBtn) langBtn.click();
-                }
-            }
-        } catch (err) {}
-    })();
-""".trimIndent()
+            } catch (err) {}
+        })();
+    """.trimIndent()
+}
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
@@ -56,6 +63,10 @@ fun EmbeddedPageWebView(
     useDarkTheme: Boolean,
     language: SiteLanguage,
     enableJavaScript: Boolean,
+    fontSizeSp: Int = 16,
+    headingScalePercent: Int = 100,
+    lineHeightRatio: Float = 1.85f,
+    highContrast: Boolean = false,
     onProgressChange: (Int) -> Unit,
     onAppTabRedirect: ((WebsitePage) -> Unit)? = null,
     onWebViewReady: ((WebView) -> Unit)? = null,
@@ -71,10 +82,13 @@ fun EmbeddedPageWebView(
     val themeArg = if (useDarkTheme) "dark" else "light"
     val langArg = language.code
 
-    LaunchedEffect(useDarkTheme, language, enableJavaScript) {
+    LaunchedEffect(useDarkTheme, language, enableJavaScript, fontSizeSp, headingScalePercent, lineHeightRatio, highContrast) {
         val view = webViewRef ?: return@LaunchedEffect
         if (enableJavaScript) {
-            view.evaluateJavascript(buildSiteSyncScript(themeArg, langArg), null)
+            view.evaluateJavascript(
+                buildSiteSyncScript(themeArg, langArg, fontSizeSp, headingScalePercent, lineHeightRatio, highContrast),
+                null
+            )
         }
     }
 
@@ -111,7 +125,17 @@ fun EmbeddedPageWebView(
                             canGoBack = view?.canGoBack() == true
                             onProgressChange(100)
                             if (enableJavaScript) {
-                                view?.evaluateJavascript(buildSiteSyncScript(themeArg, langArg), null)
+                                view?.evaluateJavascript(
+                                    buildSiteSyncScript(
+                                        themeArg,
+                                        langArg,
+                                        fontSizeSp,
+                                        headingScalePercent,
+                                        lineHeightRatio,
+                                        highContrast
+                                    ),
+                                    null
+                                )
                             }
                             val anchor = targetUrl.substringAfter('#', "")
                             if (anchor.isNotEmpty() && anchor != "home") {
@@ -134,7 +158,10 @@ fun EmbeddedPageWebView(
                             if (isInternal) {
                                 val fragment = target.fragment
                                 if (!fragment.isNullOrEmpty() && fragment != "home") {
-                                    // Smoothly scroll inside the active WebView when clicking section links
+                                    val mapped = WebsitePage.entries.firstOrNull { it.anchor == fragment }
+                                    if (mapped != null && onAppTabRedirect != null) {
+                                        onAppTabRedirect(mapped)
+                                    }
                                     view?.evaluateJavascript(
                                         "document.getElementById('$fragment')?.scrollIntoView({behavior:'smooth'});",
                                         null

@@ -1,11 +1,14 @@
 <resources>
     <string name="app_name">علی امراللهی</string>
-    <string name="app_subtitle">مهندس برق · سیستم‌های قدرت و انرژی خورشیدی</string>
-    <string name="tab_home">خانه</string>
-    <string name="tab_about">درباره من</string>
+    <string name="app_subtitle">مهندسی برق · انرژی · نرم‌افزار</string>
+    <string name="tab_profile">معرفی</string>
+    <string name="tab_education">تحصیلات</string>
+    <string name="tab_experience">سوابق</string>
     <string name="tab_projects">پروژه‌ها</string>
     <string name="tab_skills">مهارت‌ها</string>
-    <string name="tab_contact">تماس</string>
+    <string name="tab_research">پژوهش</string>
+    <string name="tab_publications">مقالات و تحقیقات</string>
+    <string name="tab_contact">ارتباط حرفه‌ای</string>
     <string name="tab_gemini">جمنای</string>
     <string name="tab_guide">راهنما</string>
     <string name="tab_settings">تنظیمات</string>

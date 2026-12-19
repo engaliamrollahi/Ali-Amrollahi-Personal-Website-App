@@ -5,6 +5,8 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.data.model.SiteLanguage
@@ -22,7 +24,13 @@ data class AppSettings(
     val language: SiteLanguage = SiteLanguage.FA,
     val enableJavaScript: Boolean = true,
     val autoSyncGitHubRepos: Boolean = true,
-    val reducedMotion: Boolean = false
+    val reducedMotion: Boolean = false,
+    // Website personalization controls (matching settingsDialog)
+    val fontSizeSp: Int = 16,
+    val headingScalePercent: Int = 100,
+    val lineHeightRatio: Float = 1.85f,
+    val highContrast: Boolean = false,
+    val notificationsRead: Boolean = false
 )
 
 class UserPreferencesRepository(private val context: Context) {
@@ -36,6 +44,11 @@ class UserPreferencesRepository(private val context: Context) {
         val ENABLE_JS = booleanPreferencesKey("enable_javascript")
         val AUTO_SYNC_REPOS = booleanPreferencesKey("auto_sync_github_repos")
         val REDUCED_MOTION = booleanPreferencesKey("reduced_motion")
+        val FONT_SIZE_SP = intPreferencesKey("font_size_sp")
+        val HEADING_SCALE = intPreferencesKey("heading_scale_percent")
+        val LINE_HEIGHT = floatPreferencesKey("line_height_ratio")
+        val HIGH_CONTRAST = booleanPreferencesKey("high_contrast")
+        val NOTIFICATIONS_READ = booleanPreferencesKey("notifications_read")
     }
 
     val settingsFlow: Flow<AppSettings> = context.dataStore.data.map { prefs ->
@@ -53,7 +66,12 @@ class UserPreferencesRepository(private val context: Context) {
             },
             enableJavaScript = prefs[Keys.ENABLE_JS] ?: true,
             autoSyncGitHubRepos = prefs[Keys.AUTO_SYNC_REPOS] ?: true,
-            reducedMotion = prefs[Keys.REDUCED_MOTION] ?: false
+            reducedMotion = prefs[Keys.REDUCED_MOTION] ?: false,
+            fontSizeSp = (prefs[Keys.FONT_SIZE_SP] ?: 16).coerceIn(12, 22),
+            headingScalePercent = (prefs[Keys.HEADING_SCALE] ?: 100).coerceIn(85, 125),
+            lineHeightRatio = (prefs[Keys.LINE_HEIGHT] ?: 1.85f).coerceIn(1.4f, 2.4f),
+            highContrast = prefs[Keys.HIGH_CONTRAST] ?: false,
+            notificationsRead = prefs[Keys.NOTIFICATIONS_READ] ?: false
         )
     }
 
@@ -90,6 +108,26 @@ class UserPreferencesRepository(private val context: Context) {
 
     suspend fun setReducedMotion(enabled: Boolean) {
         context.dataStore.edit { it[Keys.REDUCED_MOTION] = enabled }
+    }
+
+    suspend fun setFontSizeSp(size: Int) {
+        context.dataStore.edit { it[Keys.FONT_SIZE_SP] = size.coerceIn(12, 22) }
+    }
+
+    suspend fun setHeadingScalePercent(percent: Int) {
+        context.dataStore.edit { it[Keys.HEADING_SCALE] = percent.coerceIn(85, 125) }
+    }
+
+    suspend fun setLineHeightRatio(ratio: Float) {
+        context.dataStore.edit { it[Keys.LINE_HEIGHT] = ratio.coerceIn(1.4f, 2.4f) }
+    }
+
+    suspend fun setHighContrast(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.HIGH_CONTRAST] = enabled }
+    }
+
+    suspend fun setNotificationsRead(read: Boolean) {
+        context.dataStore.edit { it[Keys.NOTIFICATIONS_READ] = read }
     }
 
     suspend fun resetSettings() {

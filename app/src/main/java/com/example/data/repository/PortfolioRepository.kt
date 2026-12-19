@@ -7,7 +7,10 @@ import com.example.data.model.FeaturedGitHubProject
 import com.example.data.model.FieldVisualItem
 import com.example.data.model.GitHubRepo
 import com.example.data.model.GuideSection
+import com.example.data.model.PublicationItem
 import com.example.data.model.ResearchProject
+import com.example.data.model.ResearchStepItem
+import com.example.data.model.SiteNotification
 import com.example.data.model.SkillDomain
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -20,42 +23,45 @@ class PortfolioRepository {
     val educationItems: List<EducationItem> = listOf(
         EducationItem(
             id = "edu_phd",
-            degreeFa = "دکتری",
-            degreeEn = "PhD",
-            fieldFa = "مهندسی برق ـ سیستم‌های قدرت",
-            fieldEn = "Electrical Engineering — Power Systems",
+            symbol = "博士",
+            degreeFa = "دکتری مهندسی برق",
+            degreeEn = "PhD in Electrical Engineering",
+            fieldFa = "گرایش سیستم‌های قدرت",
+            fieldEn = "Power Systems",
             universityFa = "دانشگاه یزد",
             universityEn = "University of Yazd",
-            periodFa = "۱۴۰۵ تا کنون",
-            periodEn = "2026–Present",
+            periodFa = "۱۴۰۵ — اکنون",
+            periodEn = "2026 — Present",
             statusFa = "در حال تحصیل",
             statusEn = "In Progress",
             isActive = true
         ),
         EducationItem(
             id = "edu_msc",
-            degreeFa = "کارشناسی ارشد",
-            degreeEn = "M.Sc.",
-            fieldFa = "مهندسی برق ـ گرایش سیستم‌های قدرت",
-            fieldEn = "Electrical Engineering — Power Systems",
+            symbol = "MSc",
+            degreeFa = "کارشناسی ارشد مهندسی برق",
+            degreeEn = "MSc in Electrical Engineering",
+            fieldFa = "گرایش سیستم‌های قدرت",
+            fieldEn = "Power Systems",
             universityFa = "دانشگاه یزد",
             universityEn = "University of Yazd",
-            periodFa = "۱۴۰۳ تا ۱۴۰۵",
-            periodEn = "2024–2026",
+            periodFa = "۱۴۰۳ — ۱۴۰۵",
+            periodEn = "2024 — 2026",
             statusFa = "فارغ‌التحصیل",
             statusEn = "Graduated",
             isActive = false
         ),
         EducationItem(
             id = "edu_bsc",
-            degreeFa = "کارشناسی",
-            degreeEn = "B.Sc.",
-            fieldFa = "مهندسی برق ـ گرایش الکترونیک",
-            fieldEn = "Electrical Engineering — Electronics",
+            symbol = "BSc",
+            degreeFa = "کارشناسی مهندسی برق",
+            degreeEn = "BSc in Electrical Engineering",
+            fieldFa = "گرایش الکترونیک",
+            fieldEn = "Electronics",
             universityFa = "دانشگاه اردکان",
             universityEn = "Ardakan University",
-            periodFa = "—",
-            periodEn = "—",
+            periodFa = "۱۳۹۷ — ۱۴۰۲",
+            periodEn = "2018 — 2023",
             statusFa = "فارغ‌التحصیل",
             statusEn = "Graduated",
             isActive = false
@@ -65,183 +71,240 @@ class PortfolioRepository {
     val experienceItems: List<ExperienceItem> = listOf(
         ExperienceItem(
             id = "exp_solar",
-            titleFa = "بهره‌برداری و نگهداری نیروگاه خورشیدی امید چادرملو",
-            titleEn = "Omid Chadormalu Solar Power Plant O&M",
-            orgSubtitleFa = "نیروگاه خورشیدی مقیاس صنعتی (10 MW · 202 اینورتر) · استان یزد",
-            orgSubtitleEn = "Utility-scale PV Plant (10 MW · 202 Inverters) · Yazd Province",
-            badgeFa = "تجربه عملیاتی",
-            badgeEn = "Operations",
-            summaryFa = "فعالیت‌های مرتبط با پایش و عیب‌یابی تجهیزات نیروگاه خورشیدی و پیگیری رخدادهای عملیاتی.",
-            summaryEn = "Monitoring and troubleshooting solar power plant equipment and following up on operational events.",
+            kind = "solar",
+            symbol = "☀",
+            eyebrowFa = "نیروگاه خورشیدی",
+            eyebrowEn = "SOLAR POWER PLANT",
+            titleFa = "مدیریت و بهره‌برداری نیروگاه خورشیدی امید چادرملو",
+            titleEn = "Management & Operations — Omid Chadormalu Solar Plant",
+            badgeFa = "۱۰ مگاوات",
+            badgeEn = "10 MW",
+            summaryFa = "فعالیت در مدیریت نیروگاه، اتاق فرمان و کنترل و پیگیری وضعیت عملکرد تجهیزات و رخدادهای عملیاتی.",
+            summaryEn = "Working in solar plant management and the control room, tracking equipment performance and operational events.",
             tasksFa = listOf(
-                "پایش وضعیت اینورترها و سامانه مانیتورینگ",
-                "پیگیری اختلالات ارتباطی و شبکه تجهیزات",
-                "بررسی آلارم‌ها، خطاها و افت عملکرد تجهیزات",
-                "همکاری در تعمیرات پیشگیرانه و بازدیدهای فنی",
+                "پایش اینورترها و سامانه مانیتورینگ نیروگاه",
+                "عیب‌یابی اولیه ارتباطات و شبکه تجهیزات",
+                "بررسی آلارم‌ها، خطاها و افت عملکرد",
+                "هماهنگی بازدیدها و تعمیرات پیشگیرانه",
                 "پیگیری وضعیت ردیاب‌ها و حالت ایمن در شرایط باد",
-                "ثبت و تدوین گزارش‌های روزانه و فنی",
-                "بررسی تجهیزات شست‌وشوی پنل و جک‌های سرویس",
-                "بازرسی پنل‌ها و ثبت موارد مشکوک به ترک یا آسیب"
+                "بازرسی پنل‌ها و ثبت موارد مشکوک به ترک یا آسیب",
+                "تهیه گزارش‌های شیفت، روزانه و فنی"
             ),
             tasksEn = listOf(
                 "Monitoring inverters and the plant monitoring system",
-                "Troubleshooting equipment communications and networking",
-                "Investigating alarms, faults, and reduced equipment performance",
-                "Supporting preventive maintenance and technical inspections",
-                "Monitoring trackers and safe-position operation in windy conditions",
-                "Preparing daily and technical reports",
-                "Inspecting panel-washing equipment and service jacks",
-                "Inspecting panels and recording suspected cracks or damage"
+                "Initial troubleshooting of equipment communications and networks",
+                "Reviewing alarms, faults, and performance drops",
+                "Coordinating inspections and preventive maintenance",
+                "Tracking solar trackers and safe-position behavior in windy conditions",
+                "Inspecting panels and recording suspected cracks or damage",
+                "Preparing shift, daily, and technical reports"
             )
         ),
         ExperienceItem(
             id = "exp_ccpp",
+            kind = "cycle",
+            symbol = "⚙",
+            eyebrowFa = "نیروگاه حرارتی",
+            eyebrowEn = "THERMAL POWER GENERATION",
             titleFa = "نیروگاه سیکل ترکیبی چادرملو",
             titleEn = "Chadormalu Combined-Cycle Power Plant",
-            orgSubtitleFa = "بهره‌برداری نیروگاهی · توربین گاز، بویلر بازیاب حرارت و توربین بخار",
-            orgSubtitleEn = "Power Plant Operations · Gas Turbine, HRSG & Steam Turbine",
-            badgeFa = "تجربه نیروگاهی",
-            badgeEn = "Power Plant Experience",
-            summaryFa = "آشنایی و فعالیت در فضای عملیاتی نیروگاه سیکل ترکیبی و فرایندهای بهره‌برداری تجهیزات اصلی و کمکی.",
-            summaryEn = "Experience in a combined-cycle power plant environment and the operation of main and auxiliary systems.",
+            badgeFa = "بهره‌برداری",
+            badgeEn = "Operations",
+            summaryFa = "تجربه و آشنایی عملیاتی با فرایندهای بهره‌برداری نیروگاه سیکل ترکیبی و تجهیزات اصلی و کمکی.",
+            summaryEn = "Operational experience and familiarity with combined-cycle plant processes and main and auxiliary equipment.",
             tasksFa = listOf(
-                "آشنایی با مراحل راه‌اندازی، سنکرون‌کردن، بارگیری و توقف واحد",
-                "آشنایی با حفاظت‌ها، تریپ‌ها و پیگیری شرایط غیرعادی",
-                "شناخت سامانه‌های روغن‌کاری و تجهیزات کمکی",
-                "آشنایی با کنترل توربین، شیرهای گاورنر و پایش عملکرد واحد"
+                "فرایند راه‌اندازی، سنکرون، بارگیری و توقف واحد",
+                "پایش وضعیت‌های غیرعادی، حفاظت‌ها و تریپ‌ها",
+                "سامانه‌های روغن‌کاری و تجهیزات کمکی",
+                "کنترل توربین، شیرهای گاورنر و پایش عملکرد واحد"
             ),
             tasksEn = listOf(
-                "Familiarity with unit startup, synchronization, loading, and shutdown",
-                "Familiarity with protections, trips, and abnormal-condition follow-up",
-                "Knowledge of lubrication systems and auxiliary equipment",
-                "Familiarity with turbine control, governor valves, and unit performance monitoring"
+                "Unit start-up, synchronization, loading, and shutdown processes",
+                "Monitoring abnormal conditions, protections, and trips",
+                "Lubrication systems and auxiliary equipment",
+                "Turbine control, governor valves, and unit performance monitoring"
             )
         ),
         ExperienceItem(
             id = "exp_instr",
-            titleFa = "ابزار دقیق و کالیبراسیون",
-            titleEn = "Instrumentation & Calibration",
-            orgSubtitleFa = "واحد احیای مستقیم چادرملو و همکاری با شرکت شاخص صنعت کویر",
-            orgSubtitleEn = "Chadormalu DRI Unit & Shakhes Sanat Kavir Collaboration",
-            badgeFa = "فنی و صنعتی",
-            badgeEn = "Technical & Industrial",
-            summaryFa = "تجربه مرتبط با ابزار دقیق، کالیبراسیون، PLC و تجهیزات کنترلی در محیط صنعتی.",
-            summaryEn = "Industrial instrumentation, calibration, PLC automation, and process control field work.",
+            kind = "instrument",
+            symbol = "⌁",
+            eyebrowFa = "ابزار دقیق و اتوماسیون",
+            eyebrowEn = "INSTRUMENTATION & AUTOMATION",
+            titleFa = "ابزار دقیق، کالیبراسیون و پروژه‌های صنعتی",
+            titleEn = "Instrumentation, Calibration & Industrial Projects",
+            badgeFa = "فنی",
+            badgeEn = "Technical",
+            summaryFa = "تجربه پروژه‌ای مرتبط با ابزار دقیق و کالیبراسیون در محیط صنعتی، از جمله پروژه مرتبط با واحد احیای مستقیم چادرملو و همکاری مرتبط با شرکت شاخص صنعت کویر.",
+            summaryEn = "Project-related experience in instrumentation and calibration in industrial environments, including work associated with Chadormalu's direct-reduction plant and Shakhes Sanat Kavir.",
             tasksFa = listOf(
-                "ابزار دقیق و تجهیزات اندازه‌گیری",
-                "کالیبراسیون و پیگیری صحت اندازه‌گیری",
+                "تجهیزات اندازه‌گیری و ابزار دقیق",
+                "کالیبراسیون و بررسی صحت اندازه‌گیری",
                 "آشنایی با PLC و اتوماسیون صنعتی",
                 "سامانه‌های پنوماتیکی و تجهیزات کنترلی"
             ),
             tasksEn = listOf(
-                "Instrumentation and measurement devices",
-                "Calibration and measurement accuracy verification",
-                "PLC systems and industrial automation",
+                "Measurement equipment and instrumentation",
+                "Calibration and measurement accuracy checks",
+                "Familiarity with PLCs and industrial automation",
                 "Pneumatic systems and control equipment"
             )
-        )
-    )
-
-    val researchProjects: List<ResearchProject> = listOf(
-        ResearchProject(
-            id = "rp1",
-            titleFa = "اثر کنترل تطبیقی توان اکتیو و راکتیو نیروگاه خورشیدی در بهبود پایداری ولتاژ و فرکانس شبکه توزیع",
-            titleEn = "Adaptive Active and Reactive Power Control of Solar Plants to Improve Voltage and Frequency Stability in Distribution Networks",
-            summaryFa = "محورهای مورد بررسی: مدل‌سازی اتصال منابع فتوولتائیک، طراحی راهبرد کنترل تطبیقی P/Q، پاسخ ولتاژ و فرکانس، و ارزیابی پایداری پس از اعتبارسنجی مدل.",
-            summaryEn = "Doctoral research covering PV grid modeling, adaptive P/Q control strategy design, voltage and frequency response, and post-validation stability evaluation.",
-            categoryFa = "پژوهش دکتری · دانشگاه یزد",
-            categoryEn = "Doctoral Research · Yazd University",
-            tags = listOf("Adaptive Control", "Active / Reactive Power", "Voltage Stability", "MATLAB / Simulink")
         )
     )
 
     val featuredGitHubProjects: List<FeaturedGitHubProject> = listOf(
         FeaturedGitHubProject(
             id = "gh1",
+            iconKey = "chadormalu",
+            glyph = "⚙",
+            startHex = 0xFF0F766EL,
+            endHex = 0xFFA7F3D0L,
+            categoryFa = "اپلیکیشن اندروید",
+            categoryEn = "Android Application",
             titleFa = "سوپر اپلیکیشن چادرملو",
-            titleEn = "Chadormalu Mining & Industrial Super App",
-            descriptionFa = "اپلیکیشن اندرویدی مهندسی و آموزشی برای مجتمع‌های معدنی و صنعتی؛ شامل کتابخانه فنی، آموزش تجهیزات و ابزارهای هوشمند.",
-            descriptionEn = "An engineering and training Android app for mining and industrial operations with a technical library and smart tools.",
+            titleEn = "Chadormalu Super App",
+            descriptionFa = "اپلیکیشن مهندسی و آموزشی برای محیط‌های معدنی و صنعتی، تجهیزات و محتوای تخصصی.",
+            descriptionEn = "An engineering and learning app for mining and industrial environments, equipment, and technical content.",
             repoUrl = "https://github.com/engaliamrollahi/Chadormalu-Mining-and-Industrial-Company"
         ),
         FeaturedGitHubProject(
             id = "gh2",
+            iconKey = "war-chess",
+            glyph = "♟",
+            startHex = 0xFF8B5E3CL,
+            endHex = 0xFFE9CDA3L,
+            categoryFa = "بازی اندروید",
+            categoryEn = "Android Game",
             titleFa = "شطرنج جنگی",
             titleEn = "War Chess",
-            descriptionFa = "بازی استراتژیک اندرویدی با صفحه دوبعدی و سه‌بعدی، شخصی‌سازی ارتش‌ها و هوش مصنوعی.",
-            descriptionEn = "An Android strategy chess game featuring 2D and 3D boards, army customization, and AI.",
+            descriptionFa = "بازی استراتژیک شطرنج با حالت‌های دوبعدی و سه‌بعدی و شخصی‌سازی ارتش‌ها.",
+            descriptionEn = "A strategy chess game featuring 2D and 3D modes and customizable armies.",
             repoUrl = "https://github.com/engaliamrollahi/War-Chess"
         ),
         FeaturedGitHubProject(
             id = "gh3",
+            iconKey = "bashghahchi",
+            glyph = "✚",
+            startHex = 0xFFBE185DL,
+            endHex = 0xFFFBCFE8L,
+            categoryFa = "سلامت و تناسب اندام",
+            categoryEn = "Fitness & Wellness",
             titleFa = "باشگاه‌چی",
-            titleEn = "Bashgahchi",
-            descriptionFa = "دستیار هوشمند بدنسازی، تغذیه، برنامه تمرینی و پایش پیشرفت.",
-            descriptionEn = "An intelligent assistant for fitness, nutrition, workout planning, and progress tracking.",
+            titleEn = "Bashghahchi",
+            descriptionFa = "دستیار هوشمند تمرین، تغذیه، برنامه‌ریزی و پیگیری پیشرفت ورزشی.",
+            descriptionEn = "An intelligent assistant for workouts, nutrition, planning, and fitness progress.",
             repoUrl = "https://github.com/engaliamrollahi/Bashghahchi"
         ),
         FeaturedGitHubProject(
             id = "gh4",
+            iconKey = "moshaereh",
+            glyph = "✒",
+            startHex = 0xFF7C3AEDL,
+            endHex = 0xFFDDD6FEL,
+            categoryFa = "بازی واژگانی",
+            categoryEn = "Word & Poetry Game",
             titleFa = "مشاعره",
             titleEn = "Moshaereh",
-            descriptionFa = "بازی مشاعره فارسی با انتخاب شاعر، رقابت و امکانات هوشمند شعر.",
-            descriptionEn = "A Persian poetry game with poet selection, competitive play, and smart poetry features.",
+            descriptionFa = "بازی فارسی مشاعره با محور شعر و رقابت واژگانی.",
+            descriptionEn = "A Persian poetry game built around verses and word-based competition.",
             repoUrl = "https://github.com/engaliamrollahi/Moshaereh"
         ),
         FeaturedGitHubProject(
             id = "gh5",
+            iconKey = "goal-list",
+            glyph = "✓",
+            startHex = 0xFF2563EBL,
+            endHex = 0xFFBFDBFEL,
+            categoryFa = "بهره‌وری شخصی",
+            categoryEn = "Personal Productivity",
             titleFa = "لیست اهداف",
             titleEn = "Goal List",
-            descriptionFa = "اپلیکیشن برنامه‌ریزی هدف‌ها، زیرمرحله‌ها، آمار پیشرفت و دستیار هوشمند.",
-            descriptionEn = "A goal-planning app with subtasks, progress analytics, and an AI assistant.",
+            descriptionFa = "برنامه‌ریزی هدف‌ها، زیرمرحله‌ها، ثبت پیشرفت و دستیار هوشمند.",
+            descriptionEn = "Goal planning, subtasks, progress tracking, and an intelligent assistant.",
             repoUrl = "https://github.com/engaliamrollahi/Goal-List"
         ),
         FeaturedGitHubProject(
             id = "gh6",
+            iconKey = "esm-famil",
+            glyph = "آ",
+            startHex = 0xFFB45309L,
+            endHex = 0xFFFDE68AL,
+            categoryFa = "بازی اندروید",
+            categoryEn = "Android Game",
             titleFa = "اسم‌فامیل",
             titleEn = "Esm Famil",
-            descriptionFa = "بازی فارسی اسم‌فامیل با قابلیت‌های تعاملی و ابزارهای هوشمند.",
-            descriptionEn = "A Persian Name–Family word game with interactive features and smart tools.",
+            descriptionFa = "نسخه تعاملی بازی کلاسیک اسم‌فامیل با قابلیت‌های هوشمند و بازی گروهی.",
+            descriptionEn = "An interactive version of the classic Name-Family game with smart and multiplayer features.",
             repoUrl = "https://github.com/engaliamrollahi/Esm-Famil"
         ),
         FeaturedGitHubProject(
             id = "gh7",
+            iconKey = "personal-app",
+            glyph = "A",
+            startHex = 0xFF0F4C81L,
+            endHex = 0xFFBAE6FDL,
+            categoryFa = "اندروید و وب",
+            categoryEn = "Android & Web",
             titleFa = "اپلیکیشن وب‌سایت شخصی",
             titleEn = "Personal Website App",
-            descriptionFa = "اپلیکیشن اندرویدی و محتوای وب‌سایت شخصی مهندسی برق.",
-            descriptionEn = "An Android companion app and website content for an electrical engineering portfolio.",
+            descriptionFa = "پروژه همراه وب‌سایت شخصی برای ارائه سوابق، پروژه‌ها و اطلاعات حرفه‌ای.",
+            descriptionEn = "A companion project for presenting professional profile, experience, and projects.",
             repoUrl = "https://github.com/engaliamrollahi/Ali-Amrollahi-Personal-Website-App"
         ),
         FeaturedGitHubProject(
             id = "gh8",
+            iconKey = "unhider",
+            glyph = "◉",
+            startHex = 0xFF475569L,
+            endHex = 0xFFCBD5E1L,
+            categoryFa = "ابزار ویندوز",
+            categoryEn = "Windows Utility",
             titleFa = "UnHider",
             titleEn = "UnHider",
-            descriptionFa = "ابزار ویندوزی برای نمایش دوباره فایل‌ها و پوشه‌های مخفی در مسیر جاری.",
-            descriptionEn = "A Windows utility to unhide files and folders in the current directory.",
+            descriptionFa = "ابزار خط فرمان برای نمایش دوباره فایل‌ها و پوشه‌های مخفی در مسیر جاری.",
+            descriptionEn = "A command-line utility to unhide files and folders in the current directory.",
             repoUrl = "https://github.com/engaliamrollahi/UnHider"
         ),
         FeaturedGitHubProject(
             id = "gh9",
+            iconKey = "battery",
+            glyph = "▰",
+            startHex = 0xFF15803DL,
+            endHex = 0xFFBBF7D0L,
+            categoryFa = "ابزار ویندوز",
+            categoryEn = "Windows Utility",
             titleFa = "Battery Health Reporter",
             titleEn = "Battery Health Reporter",
-            descriptionFa = "ابزار گزارش وضعیت سلامت باتری.",
-            descriptionEn = "A utility that reports battery health status.",
+            descriptionFa = "ابزار سبک برای تولید گزارش وضعیت سلامت باتری.",
+            descriptionEn = "A lightweight utility that reports battery health information.",
             repoUrl = "https://github.com/engaliamrollahi/Battery.Health.Reporter"
         ),
         FeaturedGitHubProject(
             id = "gh10",
+            iconKey = "show-ip",
+            glyph = "IP",
+            startHex = 0xFF4338CAL,
+            endHex = 0xFFC7D2FEL,
+            categoryFa = "ابزار شبکه",
+            categoryEn = "Network Utility",
             titleFa = "Show IP",
             titleEn = "Show IP",
-            descriptionFa = "ابزار ساده نمایش آدرس IP.",
-            descriptionEn = "A simple IP address display utility.",
+            descriptionFa = "ابزار ساده برای نمایش آدرس IP سیستم.",
+            descriptionEn = "A simple utility for displaying the system IP address.",
             repoUrl = "https://github.com/engaliamrollahi/Show.IP"
         ),
         FeaturedGitHubProject(
             id = "gh11",
-            titleFa = "وب‌سایت شخصی (EngAliAmrollahi.github.io)",
-            titleEn = "Personal Portfolio Website",
-            descriptionFa = "وب‌سایت رزومه، سوابق تحصیلی، فعالیت‌های مهندسی و پروژه‌ها.",
-            descriptionEn = "Resume, education, engineering experience, and project showcase website.",
+            iconKey = "website",
+            glyph = "↗",
+            startHex = 0xFF0369A1L,
+            endHex = 0xFFBAE6FDL,
+            categoryFa = "وب‌سایت",
+            categoryEn = "Website",
+            titleFa = "وب‌سایت شخصی",
+            titleEn = "Personal Website",
+            descriptionFa = "وب‌سایت رزومه و نمونه‌کارهای مهندسی، انرژی و توسعه نرم‌افزار.",
+            descriptionEn = "A portfolio website for engineering, energy, and software development.",
             repoUrl = "https://github.com/engaliamrollahi/EngAliAmrollahi.github.io"
         )
     )
@@ -249,179 +312,321 @@ class PortfolioRepository {
     val academicProjects: List<AcademicProjectItem> = listOf(
         AcademicProjectItem(
             id = "ac1",
-            kindFa = "پروژه دانشگاهی · الکترونیک",
-            kindEn = "Academic · Electronics",
+            symbol = "⚡",
             titleFa = "دستگاه هوشمند تشخیص",
-            titleEn = "Intelligent Detection System",
+            titleEn = "Intelligent Detection Device",
             descriptionFa = "پروژه طراحی و ساخت سامانه تشخیص هوشمند.",
-            descriptionEn = "Design and implementation of an intelligent detection system."
+            descriptionEn = "Design and development of an intelligent detection system."
         ),
         AcademicProjectItem(
             id = "ac2",
-            kindFa = "پروژه دانشگاهی · الکترونیک قدرت",
-            kindEn = "Academic · Power Electronics",
+            symbol = "∿",
             titleFa = "مبدل AC–AC",
             titleEn = "AC–AC Converter",
             descriptionFa = "طراحی و بررسی مبدل جریان متناوب به جریان متناوب.",
-            descriptionEn = "Design and study of an AC–AC converter."
+            descriptionEn = "Design and study of an AC-to-AC converter."
         ),
         AcademicProjectItem(
             id = "ac3",
-            kindFa = "پروژه دانشگاهی · ارتباطات",
-            kindEn = "Academic · Communications",
-            titleFa = "گزارش موقعیت از طریق پیامک",
+            symbol = "⌖",
+            titleFa = "گزارش موقعیت با پیامک",
             titleEn = "SMS Location Reporting",
-            descriptionFa = "سامانه ارسال اطلاعات موقعیت با پیامک.",
-            descriptionEn = "A system that sends location information by SMS."
-        ),
-        AcademicProjectItem(
-            id = "ac4",
-            kindFa = "پژوهش دکتری · سیستم‌های قدرت",
-            kindEn = "PhD Research · Power Systems",
-            titleFa = "کنترل تطبیقی توان اکتیو و راکتیو",
-            titleEn = "Adaptive Active/Reactive Power Control",
-            descriptionFa = "بررسی اثر کنترل تطبیقی نیروگاه خورشیدی بر پایداری ولتاژ و فرکانس شبکه توزیع.",
-            descriptionEn = "Study of adaptive solar-plant control for voltage and frequency stability in a distribution network."
-        )
-    )
-
-    val fieldVisualItems: List<FieldVisualItem> = listOf(
-        FieldVisualItem(
-            id = "fv1",
-            kicker = "RENEWABLE ENERGY",
-            titleFa = "نیروگاه خورشیدی",
-            titleEn = "Solar Power Plant",
-            descriptionFa = "سامانه فتوولتائیک، آرایه پنل‌ها و اتصال به شبکه",
-            descriptionEn = "PV system, solar arrays, and grid interconnection"
-        ),
-        FieldVisualItem(
-            id = "fv2",
-            kicker = "COMBINED CYCLE",
-            titleFa = "نیروگاه سیکل ترکیبی",
-            titleEn = "Combined-Cycle Plant",
-            descriptionFa = "بهره‌برداری واحدهای گاز و بخار، سامانه‌های کمکی و کنترل نیروگاه",
-            descriptionEn = "Gas & steam units operation, auxiliaries, and plant control"
-        ),
-        FieldVisualItem(
-            id = "fv3",
-            kicker = "POWER CONVERSION",
-            titleFa = "اینورتر و پایش",
-            titleEn = "Inverters & Monitoring",
-            descriptionFa = "تبدیل توان، ارتباطات تجهیزات و بررسی وضعیت عملیاتی",
-            descriptionEn = "Power conversion, field comms, and operational telemetry"
-        ),
-        FieldVisualItem(
-            id = "fv4",
-            kicker = "TRACKER & O&M",
-            titleFa = "ردیاب و نگهداری",
-            titleEn = "Trackers & O&M",
-            descriptionFa = "ردیابی خورشید، وضعیت ایمن و سرویس تجهیزات",
-            descriptionEn = "Solar tracking, wind stow safety, and preventive service"
-        ),
-        FieldVisualItem(
-            id = "fv5",
-            kicker = "ELECTRONICS",
-            titleFa = "الکترونیک و ابزار دقیق",
-            titleEn = "Electronics & Instrumentation",
-            descriptionFa = "مدار، اندازه‌گیری، کالیبراسیون و کنترل صنعتی",
-            descriptionEn = "Circuits, measurement, calibration, and industrial control"
+            descriptionFa = "سامانه ارسال اطلاعات موقعیت از طریق پیامک.",
+            descriptionEn = "A system for sending location information via SMS."
         )
     )
 
     val skillDomains: List<SkillDomain> = listOf(
         SkillDomain(
             id = "sk1",
-            titleFa = "سیستم‌های قدرت",
-            titleEn = "Power systems",
-            descriptionFa = "پایداری شبکه، اتصال منابع تجدیدپذیر، کنترل توان اکتیو و راکتیو",
-            descriptionEn = "Grid stability, renewable integration, active/reactive power control"
+            symbol = "☀",
+            titleFa = "مدیریت نیروگاه خورشیدی",
+            titleEn = "Solar Plant Management",
+            descriptionFa = "بهره‌برداری، کنترل، پایش تجهیزات و پیگیری رخدادهای عملیاتی.",
+            descriptionEn = "Plant operations, control, equipment monitoring, and event follow-up.",
+            tagsFa = listOf("اتاق فرمان", "مانیتورینگ", "نگهداری"),
+            tagsEn = listOf("Control room", "Monitoring", "Maintenance")
         ),
         SkillDomain(
             id = "sk2",
-            titleFa = "نیروگاه خورشیدی",
-            titleEn = "Solar power plants",
-            descriptionFa = "پایش، بهره‌برداری، عیب‌یابی اولیه و نگهداری تجهیزات",
-            descriptionEn = "Monitoring, operation, initial troubleshooting, and equipment maintenance"
+            symbol = "⚡",
+            titleFa = "مهندسی برق و سیستم‌های قدرت",
+            titleEn = "Electrical & Power Systems",
+            descriptionFa = "مبانی سیستم قدرت، اتصال منابع تجدیدپذیر و مطالعه پایداری شبکه.",
+            descriptionEn = "Power systems fundamentals, renewable integration, and grid stability.",
+            tagsFa = listOf("توان اکتیو/راکتیو", "پایداری شبکه"),
+            tagsEn = listOf("Active/reactive power", "Grid stability")
         ),
         SkillDomain(
             id = "sk3",
+            symbol = "⌁",
             titleFa = "ابزار دقیق و اتوماسیون",
             titleEn = "Instrumentation & Automation",
-            descriptionFa = "ابزار دقیق، کالیبراسیون، PLC، پنوماتیک و فرایندهای صنعتی",
-            descriptionEn = "Instrumentation, calibration, PLCs, pneumatics, and industrial processes"
+            descriptionFa = "تجهیزات اندازه‌گیری، کالیبراسیون، PLC و سامانه‌های پنوماتیکی.",
+            descriptionEn = "Measurement devices, calibration, PLCs, and pneumatic systems.",
+            tagsFa = listOf("کالیبراسیون", "PLC", "پنوماتیک"),
+            tagsEn = listOf("Calibration", "PLC", "Pneumatics")
         ),
         SkillDomain(
             id = "sk4",
-            titleFa = "نرم‌افزار و تحلیل",
-            titleEn = "Software & Analysis",
-            descriptionFa = "مسیر پژوهشی در MATLAB / Simulink و تحلیل عملکرد سیستم",
-            descriptionEn = "Research work with MATLAB / Simulink and system performance analysis"
+            symbol = "⌘",
+            titleFa = "توسعه اندروید",
+            titleEn = "Android Development",
+            descriptionFa = "توسعه اپلیکیشن‌های کاربردی و بازی‌های اندرویدی در پروژه‌های شخصی.",
+            descriptionEn = "Building practical Android applications and games for personal projects.",
+            tagsFa = listOf("اپلیکیشن", "بازی", "Kotlin"),
+            tagsEn = listOf("Apps", "Games", "Kotlin")
+        ),
+        SkillDomain(
+            id = "sk5",
+            symbol = "⌘",
+            titleFa = "توسعه وب",
+            titleEn = "Web Development",
+            descriptionFa = "طراحی وب‌سایت‌های واکنش‌گرا، HTML، CSS و JavaScript.",
+            descriptionEn = "Responsive websites using HTML, CSS, and JavaScript.",
+            tagsFa = listOf("HTML", "CSS", "JavaScript"),
+            tagsEn = listOf("HTML", "CSS", "JavaScript")
+        ),
+        SkillDomain(
+            id = "sk6",
+            symbol = "▤",
+            titleFa = "گزارش‌نویسی و تحلیل فنی",
+            titleEn = "Technical Reporting & Analysis",
+            descriptionFa = "ثبت رخدادها، تدوین گزارش‌های فنی و تحلیل اولیه وضعیت تجهیزات.",
+            descriptionEn = "Event logging, technical reports, and initial equipment analysis.",
+            tagsFa = listOf("گزارش شیفت", "عیب‌یابی"),
+            tagsEn = listOf("Shift reports", "Troubleshooting")
+        ),
+        SkillDomain(
+            id = "sk7",
+            symbol = "∿",
+            titleFa = "الکترونیک و مبدل‌ها",
+            titleEn = "Electronics & Converters",
+            descriptionFa = "تجربه آموزشی و پروژه‌ای در مدارهای الکترونیکی و مبدل AC–AC.",
+            descriptionEn = "Academic and project experience with electronic circuits and AC–AC conversion.",
+            tagsFa = listOf("مدار", "الکترونیک قدرت"),
+            tagsEn = listOf("Circuits", "Power electronics")
+        ),
+        SkillDomain(
+            id = "sk8",
+            symbol = "⌬",
+            titleFa = "پژوهش و مدل‌سازی",
+            titleEn = "Research & Modeling",
+            descriptionFa = "مسیر پژوهشی در کنترل تطبیقی و مدل‌سازی با MATLAB / Simulink.",
+            descriptionEn = "Research direction in adaptive control and MATLAB / Simulink modeling.",
+            tagsFa = listOf("پژوهش دکتری", "MATLAB"),
+            tagsEn = listOf("PhD research", "MATLAB")
         )
     )
 
-    val skillKeywords: List<String> = listOf(
-        "Power Systems",
-        "Photovoltaic Systems (10 MW)",
-        "Grid Stability",
-        "Adaptive P/Q Control",
-        "PLC & Instrumentation",
-        "MATLAB / Simulink",
-        "Combined-Cycle O&M",
-        "Android & Kotlin"
+    val fieldVisualItems: List<FieldVisualItem> = listOf(
+        FieldVisualItem(
+            id = "fv1",
+            indexLabel = "01",
+            drawableKey = "solar_field",
+            titleFa = "نیروگاه خورشیدی",
+            titleEn = "Solar Power Plant",
+            descriptionFa = "مدیریت، بهره‌برداری و پایش تجهیزات",
+            descriptionEn = "Plant management, operations, and equipment monitoring"
+        ),
+        FieldVisualItem(
+            id = "fv2",
+            indexLabel = "02",
+            drawableKey = "control_room",
+            titleFa = "اتاق فرمان و کنترل",
+            titleEn = "Control Room & Operations",
+            descriptionFa = "پیگیری رخدادها، آلارم‌ها و وضعیت عملکرد",
+            descriptionEn = "Event, alarm, and performance monitoring"
+        ),
+        FieldVisualItem(
+            id = "fv3",
+            indexLabel = "03",
+            drawableKey = "electronics",
+            titleFa = "الکترونیک و ابزار دقیق",
+            titleEn = "Electronics & Instrumentation",
+            descriptionFa = "اندازه‌گیری، کالیبراسیون و مدارهای الکترونیکی",
+            descriptionEn = "Measurement, calibration, and electronic circuits"
+        ),
+        FieldVisualItem(
+            id = "fv4",
+            indexLabel = "04",
+            drawableKey = "control_room",
+            titleFa = "نیروگاه سیکل ترکیبی",
+            titleEn = "Combined-Cycle Plant",
+            descriptionFa = "فرایندهای بهره‌برداری و تجهیزات کمکی",
+            descriptionEn = "Plant operations and auxiliary systems"
+        )
+    )
+
+    val researchProject: ResearchProject = ResearchProject(
+        id = "rp1",
+        tagFa = "موضوع رساله دکتری",
+        tagEn = "PhD Research Topic",
+        titleFa = "اثر کنترل تطبیقی توان اکتیو و راکتیو نیروگاه خورشیدی در بهبود پایداری ولتاژ و فرکانس شبکه توزیع",
+        titleEn = "The Effect of Adaptive Active and Reactive Power Control of a Solar Power Plant on Improving Voltage and Frequency Stability in a Distribution Network",
+        summaryFa = "محورهای پژوهش شامل مدل‌سازی اتصال فتوولتائیک به شبکه توزیع، راهبردهای کنترل P/Q و ارزیابی پاسخ ولتاژ و فرکانس در سناریوهای مختلف است.",
+        summaryEn = "The research covers photovoltaic grid integration, P/Q control strategies, and evaluation of voltage and frequency responses under different scenarios.",
+        tags = listOf("Adaptive Control", "Active / Reactive Power", "Voltage Stability", "MATLAB / Simulink"),
+        steps = listOf(
+            ResearchStepItem(
+                indexLabel = "01",
+                titleFa = "مدل‌سازی شبکه",
+                titleEn = "Grid Modeling",
+                descriptionFa = "تعریف ساختار و سناریوهای اتصال نیروگاه خورشیدی",
+                descriptionEn = "Defining solar plant grid-connection scenarios"
+            ),
+            ResearchStepItem(
+                indexLabel = "02",
+                titleFa = "راهبرد کنترلی",
+                titleEn = "Control Strategy",
+                descriptionFa = "مطالعه روش‌های کنترل تطبیقی توان اکتیو و راکتیو",
+                descriptionEn = "Studying adaptive active and reactive power control"
+            ),
+            ResearchStepItem(
+                indexLabel = "03",
+                titleFa = "ارزیابی پایداری",
+                titleEn = "Stability Evaluation",
+                descriptionFa = "بررسی شاخص‌های ولتاژ و فرکانس پس از اعتبارسنجی مدل",
+                descriptionEn = "Evaluating voltage and frequency indicators after model validation"
+            )
+        )
+    )
+
+    val publicationItems: List<PublicationItem> = listOf(
+        PublicationItem(
+            id = "pub1",
+            symbol = "✎",
+            typeFa = "مقالات",
+            typeEn = "ARTICLES",
+            titleFa = "مقالات علمی و تخصصی",
+            titleEn = "Scientific & Technical Articles",
+            descriptionFa = "مقاله‌های منتشرشده یا در حال نگارش در حوزه مهندسی برق، انرژی و فناوری در این قسمت قرار می‌گیرند.",
+            descriptionEn = "Published or in-progress articles on electrical engineering, energy, and technology will appear here.",
+            statusFa = "آماده افزودن محتوا",
+            statusEn = "Ready for content"
+        ),
+        PublicationItem(
+            id = "pub2",
+            symbol = "⌁",
+            typeFa = "تحقیقات",
+            typeEn = "RESEARCH",
+            titleFa = "پروژه‌ها و گزارش‌های پژوهشی",
+            titleEn = "Research Projects & Reports",
+            descriptionFa = "خلاصه تحقیقات، روش‌شناسی، نتایج شبیه‌سازی و گزارش‌های فنی آینده در این بخش ثبت می‌شوند.",
+            descriptionEn = "Research summaries, methodologies, simulation results, and future technical reports will be collected here.",
+            statusFa = "آماده افزودن محتوا",
+            statusEn = "Ready for content"
+        ),
+        PublicationItem(
+            id = "pub3",
+            symbol = "◎",
+            typeFa = "پایان‌نامه و کنفرانس",
+            typeEn = "THESIS & CONFERENCES",
+            titleFa = "دستاوردهای دانشگاهی",
+            titleEn = "Academic Outputs",
+            descriptionFa = "اطلاعات پایان‌نامه، مقاله‌های کنفرانسی، پوسترها و ارائه‌های دانشگاهی بعداً به این قسمت اضافه می‌شوند.",
+            descriptionEn = "Thesis details, conference papers, posters, and academic presentations can be added here later.",
+            statusFa = "آماده افزودن محتوا",
+            statusEn = "Ready for content"
+        )
+    )
+
+    val siteNotifications: List<SiteNotification> = listOf(
+        SiteNotification(
+            id = "notif1",
+            symbol = "✦",
+            titleFa = "به وب‌سایت شخصی خوش آمدید",
+            titleEn = "Welcome to the personal website",
+            messageFa = "از بخش پروژه‌ها و مهارت‌ها دیدن کنید.",
+            messageEn = "Explore the Projects and Skills sections.",
+            metaFa = "اعلان محلی · همین حالا",
+            metaEn = "Local notification · Just now"
+        ),
+        SiteNotification(
+            id = "notif2",
+            symbol = "⚡",
+            titleFa = "به‌روزرسانی بخش حرفه‌ای",
+            titleEn = "Professional section updated",
+            messageFa = "اطلاعات مهندسی، نیروگاه و توسعه نرم‌افزار در دسترس است.",
+            messageEn = "Engineering, power-plant, and software development details are available.",
+            metaFa = "اعلان محلی · جدید",
+            metaEn = "Local notification · New"
+        )
     )
 
     val guideSections: List<GuideSection> = listOf(
         GuideSection(
             id = "gd1",
-            badgeFa = "همگام‌سازی نسخه ۸.۰",
-            badgeEn = "Source Sync (v8.0)",
-            titleFa = "بروزرسانی کامل مطابق رزومه و ساختار جدید سایت",
-            titleEn = "Synced with Updated Single-Page Portfolio Source",
-            summaryFa = "در نسخه ۸.۰ تمام محتوای سورس جدید گیت‌هاب (شامل تصویر واقعی، آمار نیروگاه ۱۰ مگاوات / ۲۰۲ اینورتر، جدول تحصیلات، سوابق صنعتی و ۱۱ پروژه گیت‌هاب) همراه با لوگوی رسمی سایت به برنامه اضافه شده است.",
-            summaryEn = "v8.0 pulls the full updated GitHub source including portrait photography, 10 MW / 202 inverters specs, Education, Experience, 11 GitHub projects, Academic projects, and the exact favicon logo.",
+            badgeFa = "نسخه ۹ · همگام با سایت جدید",
+            badgeEn = "Version 9 · Synced With Latest Site",
+            titleFa = "بازطراحی کامل برنامه دقیقاً مطابق وب‌سایت",
+            titleEn = "Full Redesign Matching EngAliAmrollahi.github.io",
+            summaryFa = "در نسخه ۹، ساختار و شماره‌گذاری نسخه‌ها به اعداد طبیعی تغییر یافته و ظاهر، رنگ‌بندی تاریک/روشن، آیکون برنامه، تصاویر وکتور محلی و هر ۸ تب ناوبری دقیقاً مطابق سورس جدید گیت‌هاب بازطراحی شده است.",
+            summaryEn = "Version 9 adopts natural integer versioning and redesigns the UI, dark/light palette, launcher icon, local vector illustrations, and all 8 navigation tabs to mirror the latest GitHub website.",
             stepsFa = listOf(
-                "آیکون اپلیکیشن دقیقاً از روی favicon.svg وب‌سایت (#0B1C32 با نشان A فیروزه‌ای-آبی و نقطه بنفش) بازسازی شده است.",
-                "تب‌های پایین (خانه، درباره من، پروژه‌ها، مهارت‌ها، تماس) هر بخش از رزومه جدید را به‌صورت بومی و همراه با امکان مشاهده بخش متناظر وب‌سایت نمایش می‌دهند.",
-                "در تب «درباره من» می‌توانید سوابق تحصیلی (دکتری/ارشد یزد و کارشناسی اردکان) و سوابق کاری چادرملو را ببینید."
+                "هر ۸ تب ناوبری سایت (معرفی، تحصیلات، سوابق، پروژه‌ها، مهارت‌ها، پژوهش، مقالات و تحقیقات، ارتباط حرفه‌ای) در نوار تب بالای صفحه و منوی جانبی تبلت قرار دارند.",
+                "آیکون برنامه و لوگوی سربرگ دقیقاً از روی favicon.svg جدید سایت (#0C1B2B با نشان فیروزه‌ای-آبی و دایره زرد) بازسازی شده‌اند.",
+                "برای دیدن نسخه کامل HTML/CSS/JS وب‌سایت، دکمه «نمای وب» در سربرگ را لمس کنید."
             ),
             stepsEn = listOf(
-                "The Android launcher icon and top brand logo match the website favicon.svg (#0B1C32 chevron and purple accent dot).",
-                "Bottom tabs (Home, About, Projects, Skills, Contact) display updated resume sections natively with optional anchor-scrolled web view.",
-                "The About tab showcases Education history and industrial plant experience at Chadormalu."
+                "All 8 site navigation tabs (Profile, Education, Experience, Projects, Skills, Research, Articles & Research, Contact) appear directly in the app navigation.",
+                "The launcher icon and header brand logo match the updated favicon.svg.",
+                "Tap the Web Preview icon in the header anytime to view the exact bundled or live HTML/CSS/JS website."
             )
         ),
         GuideSection(
             id = "gd2",
-            badgeFa = "هوش مصنوعی بدون لاگین",
-            badgeEn = "Gemini AI (No Login)",
-            titleFa = "دستیار هوشمند جمنای با Firebase AI Logic",
-            titleEn = "Gemini AI Assistant via Firebase AI Logic",
-            summaryFa = "دستیار هوشمند جمنای با اطلاعات به‌روز رزومه، نیروگاه خورشیدی ۱۰ مگاوات و پروژه‌های گیت‌هاب آموزش داده شده و بدون نیاز به ورود اجباری گوگل پاسخ‌گویی می‌کند.",
-            summaryEn = "Knowledge-aware Gemini assistant backed by Firebase App Check—no Google Sign-In required.",
+            badgeFa = "امکانات جدید نسخه ۹",
+            badgeEn = "New in Version 9",
+            titleFa = "نمودار تعاملی، اسلایدر مقالات، جستجو و شخصی‌سازی",
+            titleEn = "Interactive Chart, Publications Carousel, Search & Personalization",
+            summaryFa = "قابلیت‌های جدید نسخه وب به‌صورت بومی و سریع در برنامه پیاده‌سازی شده‌اند.",
+            summaryEn = "Key website enhancements are now built natively in Jetpack Compose.",
             stepsFa = listOf(
-                "از نوار بالایی دکمه «جمنای» را بزنید تا گفت‌وگو با هوش مصنوعی باز شود.",
-                "درباره سوابق نیروگاهی چادرملو، پژوهش دکتری یا مخزن‌های اندرویدی سوال بپرسید."
+                "در تب «پژوهش»، نمودار تعاملی پاسخ فرضی ولتاژ (p.u.) با قابلیت لمس نقاط داده و هشدار نمایشی‌بودن داده قرار دارد.",
+                "در تب «مقالات و تحقیقات»، اسلایدر افقی با دکمه‌های قبلی/بعدی و نشانگر صفحه در دسترس است.",
+                "در تب «تنظیمات»، اندازه متن، مقیاس تیترها، فاصله خطوط و حالت افزایش کنتراست قابل شخصی‌سازی و ذخیره دائمی است.",
+                "از نوار جستجو و زنگوله اعلان‌ها در سربرگ برای پرش سریع به بخش‌ها و بررسی اعلان‌های محلی استفاده کنید."
             ),
             stepsEn = listOf(
-                "Tap Gemini in the top bar to open the AI engineering assistant.",
-                "Ask about Chadormalu solar/CCPP experience, PhD stability research, or GitHub apps."
+                "Research includes an interactive illustrative voltage response chart (p.u.) with tap inspection.",
+                "Articles & Research provides a swipeable carousel with previous/next controls and page dots.",
+                "Settings includes text size, heading scale, line spacing, and high-contrast personalization persisted locally.",
+                "Use header search to jump directly to matching sections and the bell icon for local notifications."
             )
         ),
         GuideSection(
             id = "gd3",
-            badgeFa = "آپدیت گوگل‌پلی",
-            badgeEn = "Play Updates",
-            titleFa = "سیستم به‌روزرسانی کم‌حجم گوگل‌پلی (Flexible Update)",
-            titleEn = "Lightweight Google Play In-App Updates",
-            summaryFa = "بررسی و دانلود نسخه‌های جدید به‌صورت سبک در پس‌زمینه از طریق Google Play App Update انجام می‌شود.",
-            summaryEn = "Background Flexible Update checks & downloads via Google Play Core.",
+            badgeFa = "دستیار Gemini · بدون لاگین",
+            badgeEn = "Gemini AI · No Login",
+            titleFa = "چت هوشمند با Firebase AI Logic",
+            titleEn = "Smart Chat Powered by Firebase AI Logic",
+            summaryFa = "دکمه شناور «✦ AI» در گوشه پایین صفحه همیشه در دسترس است و بدون نیاز به ورود اجباری گوگل درباره رزومه، نیروگاه خورشیدی ۱۰ مگاوات و پروژه‌ها پاسخ می‌دهد.",
+            summaryEn = "The floating AI launcher opens Gemini chat protected by App Check—no mandatory Google Sign-In.",
             stepsFa = listOf(
-                "در تب‌های «تنظیمات» و «درباره من» می‌توانید وضعیت نسخه را مستقیماً بررسی کنید.",
-                "پس از دانلود نسخه جدید در پس‌زمینه، بنر نصب سریع در بالای صفحه نمایش داده می‌شود."
+                "دکمه شناور «✦ AI» را لمس کنید تا پنجره گفت‌وگو باز شود.",
+                "سوال‌های پیشنهادی آماده یا پرسش دلخواه خود را به فارسی یا انگلیسی ارسال کنید."
             ),
             stepsEn = listOf(
-                "Check Play Store update status anytime in Settings or About.",
-                "Once downloaded in background, tap the top banner to install and restart."
+                "Tap the floating AI button from any tab.",
+                "Choose a suggested prompt or ask anything in Persian or English."
+            )
+        ),
+        GuideSection(
+            id = "gd4",
+            badgeFa = "به‌روزرسانی گوگل‌پلی",
+            badgeEn = "Play Updates",
+            titleFa = "سیستم آپدیت کم‌حجم (Flexible In-App Update)",
+            titleEn = "Lightweight Google Play Flexible Updates",
+            summaryFa = "بررسی و دریافت نسخه‌های جدید با شماره طبیعی (مانند ۹، ۱۰، ۱۱) به‌صورت سبک در پس‌زمینه از طریق گوگل‌پلی انجام می‌شود.",
+            summaryEn = "Checks and downloads new natural-number versions in the background via Google Play Core.",
+            stepsFa = listOf(
+                "در تب‌های «معرفی» و «تنظیمات» می‌توانید وضعیت آپدیت را دستی بررسی کنید.",
+                "پس از تکمیل دانلود، نوار نصب سریع در بالای برنامه نمایش داده می‌شود."
+            ),
+            stepsEn = listOf(
+                "Check update availability in Profile or Settings.",
+                "When ready, tap Install in the top banner."
             )
         )
     )

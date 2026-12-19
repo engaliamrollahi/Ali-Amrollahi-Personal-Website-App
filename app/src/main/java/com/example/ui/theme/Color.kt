@@ -2,32 +2,41 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Exact Palette from updated EngAliAmrollahi.github.io (assets/css/style.css)
-val SolarAmber = Color(0xFF5CA7FF)        // Primary brand blue (--blue: #5ca7ff)
-val SolarAmberDark = Color(0xFF237BE3)    // Brand gradient start (#237be3)
-val SolarAmberContainer = Color(0xFFD8EAFF)
-val SolarAmberContainerDark = Color(0xFF112C4B)
+// Exact Palette from latest EngAliAmrollahi.github.io (assets/css/core/base.css)
+// Dark Theme
+val DarkBg = Color(0xFF030D1C)
+val DarkSurface = Color(0xFF07172B)
+val DarkSurfaceVariant = Color(0xFF0B2039)
+val DarkInk = Color(0xFFF4F8FF)
+val DarkMuted = Color(0xFFA9C2DF)
+val DarkLine = Color(0xFF193858)
+val DarkHeaderBg = Color(0xFF020B19)
+val DarkPrimary = Color(0xFF00C7FF)       // --primary (dark)
+val DarkPrimary2 = Color(0xFF1975FF)      // --primary-2 (dark)
+val DarkAccent = Color(0xFFFFC443)        // --accent (dark)
 
-val GridCyan = Color(0xFF64E7E1)          // Accent cyan (--cyan: #64e7e1)
-val GridCyanDark = Color(0xFF0E7490)
-val GridCyanContainer = Color(0xFFE0F7FA)
-val GridCyanContainerDark = Color(0xFF0F2B47)
-
-val AccentPurple = Color(0xFFA58BFF)      // Gradient purple (--purple: #a58bff)
-val CleanEnergyGreen = Color(0xFF50E0A1)  // Live dot green (#50e0a1)
-
-// Light Surfaces (matching body.light in style.css)
-val LightBackground = Color(0xFFF2F7FC)
+// Light Theme
+val LightBg = Color(0xFFF5F8FC)
 val LightSurface = Color(0xFFFFFFFF)
-val LightSurfaceVariant = Color(0xFFF8FBFF)
-val LightOutline = Color(0xFF1F4A73).copy(alpha = 0.16f)
-val LightTextPrimary = Color(0xFF12243A)
-val LightTextSecondary = Color(0xFF58708A)
+val LightSurfaceVariant = Color(0xFFEDF3F9)
+val LightInk = Color(0xFF13263C)
+val LightMuted = Color(0xFF607287)
+val LightLine = Color(0xFFDBE5EF)
+val LightPrimary = Color(0xFF0F766E)      // --primary (light)
+val LightPrimary2 = Color(0xFF2563EB)     // --primary-2 (light)
+val LightAccent = Color(0xFFF59E0B)       // --accent (light)
 
-// Dark Surfaces (matching :root in style.css)
-val DarkBackground = Color(0xFF071426)
-val DarkSurface = Color(0xFF0F2037)
-val DarkSurfaceVariant = Color(0xFF0E2038)
-val DarkOutline = Color(0xFF28466A)
-val DarkTextPrimary = Color(0xFFEEF7FF)
-val DarkTextSecondary = Color(0xFF9BB0C8)
+// Semantic / Brand Accents
+val CleanEnergyGreen = Color(0xFF10B981)  // pulse-dot & active status
+val SolarIconBg = Color(0xFFFEF3C7)
+val SolarIconFg = Color(0xFFB45309)
+val CycleIconBg = Color(0xFFDBEAFE)
+val CycleIconFg = Color(0xFF1D4ED8)
+val InstrumentIconBg = Color(0xFFEDE9FE)
+val InstrumentIconFg = Color(0xFF6D28D9)
+val BadgeRed = Color(0xFFDC2626)
+
+// Shared convenience aliases used across screens
+val GridCyan = DarkPrimary
+val ElectricBlue = DarkPrimary2
+val SolarAmber = DarkAccent

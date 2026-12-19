@@ -4,252 +4,137 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Star
-import androidx.compose.material.icons.rounded.WbSunny
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.data.model.SiteLanguage
-import com.example.data.model.WebsitePage
-import com.example.ui.components.EmbeddedPageWebView
-import com.example.ui.components.toPersianNumber
-import com.example.ui.theme.GridCyan
-import com.example.ui.theme.SolarAmber
+import com.example.ui.components.ProjectIconTile
+import com.example.ui.components.SectionHeadingBlock
+import com.example.ui.components.SiteCard
+import com.example.ui.components.SiteFooterBar
 import com.example.ui.viewmodel.PortfolioUiState
 import com.example.ui.viewmodel.RepoLoadState
+import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ProjectsScreen(
     uiState: PortfolioUiState,
-    useDarkTheme: Boolean,
     onRefreshRepos: () -> Unit,
-    onNavigatePageTab: (WebsitePage) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
     val isEnglish = uiState.settings.language == SiteLanguage.EN
-    var showWebVersion by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
 
-    Column(modifier = modifier.fillMaxSize()) {
-        Row(
+    fun openUrl(url: String) {
+        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+    }
+
+    Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        LazyColumn(
+            state = listState,
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                .fillMaxSize()
+                .widthIn(max = 980.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 92.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            FilterChip(
-                selected = !showWebVersion,
-                onClick = { showWebVersion = false },
-                label = { Text(if (isEnglish) "Native Projects & Repos" else "نمای بومی پروژه‌ها و گیت‌هاب") },
-                modifier = Modifier.testTag("projects_native_chip")
-            )
-            FilterChip(
-                selected = showWebVersion,
-                onClick = { showWebVersion = true },
-                leadingIcon = { Icon(Icons.Rounded.Language, contentDescription = null, modifier = Modifier.size(16.dp)) },
-                label = { Text(if (isEnglish) "Web Section (#projects)" else "بخش وب (#projects)") },
-                modifier = Modifier.testTag("projects_web_chip")
-            )
-        }
+            item {
+                SectionHeadingBlock(
+                    numberLabel = "04 / PROJECTS",
+                    eyebrow = if (isEnglish) "SOFTWARE DEVELOPMENT" else "توسعه نرم‌افزار",
+                    titlePrefix = if (isEnglish) "Android & Web" else "پروژه‌های",
+                    titleHighlight = if (isEnglish) "Projects" else "اندروید و وب",
+                    subtitle = if (isEnglish)
+                        "A collection of applications, practical utilities, and personal projects."
+                    else
+                        "مجموعه‌ای از اپلیکیشن‌ها، ابزارهای کاربردی و پروژه‌های شخصی."
+                )
+            }
 
-        if (showWebVersion) {
-            EmbeddedPageWebView(
-                targetUrl = uiState.urlForPage(WebsitePage.PROJECTS),
-                reloadNonce = uiState.reloadNonce,
-                useDarkTheme = useDarkTheme,
-                language = uiState.settings.language,
-                enableJavaScript = uiState.settings.enableJavaScript,
-                onProgressChange = {},
-                onAppTabRedirect = onNavigatePageTab,
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-            )
-        } else {
-            LazyColumn(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                item {
-                    Surface(
-                        shape = RoundedCornerShape(22.dp),
-                        color = MaterialTheme.colorScheme.surface,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .background(
-                                    Brush.linearGradient(
-                                        listOf(SolarAmber.copy(alpha = 0.14f), GridCyan.copy(alpha = 0.10f))
-                                    )
-                                )
-                                .padding(18.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.Rounded.WbSunny, contentDescription = null, tint = SolarAmber)
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Text(
-                                    text = if (isEnglish) "Research, GitHub & Academic Projects" else "پژوهش، پروژه‌های نرم‌افزاری و دانشگاهی",
-                                    style = MaterialTheme.typography.titleLarge,
-                                    fontWeight = FontWeight.Bold
-                                )
-                            }
-                            Text(
-                                text = if (isEnglish)
-                                    "PhD stability research, 11 featured software projects on GitHub, 4 academic builds, and live GitHub repository sync."
-                                else
-                                    "پژوهش دکتری در پایداری شبکه، ۱۱ پروژه نرم‌افزاری در GitHub، ۴ پروژه دانشگاهی و دریافت زنده مخزن‌های عمومی.",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
-
-                // 04 / RESEARCH Projects
-                items(uiState.researchProjects, key = { it.id }) { project ->
-                    Card(
-                        shape = RoundedCornerShape(18.dp),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Surface(
-                                color = MaterialTheme.colorScheme.secondaryContainer,
-                                shape = RoundedCornerShape(8.dp)
-                            ) {
-                                Text(
-                                    text = if (isEnglish) project.categoryEn else project.categoryFa,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                                )
-                            }
-                            Text(
-                                text = if (isEnglish) project.titleEn else project.titleFa,
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Text(
-                                text = if (isEnglish) project.summaryEn else project.summaryFa,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            FlowRow(
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                verticalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                project.tags.forEach { tag ->
-                                    AssistChip(
-                                        onClick = {},
-                                        label = { Text(tag, style = MaterialTheme.typography.labelSmall) }
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-
-                // 05 / FEATURED GITHUB PROJECTS (11 curated cards from index.html)
-                item {
+            // 11 Software Projects mirroring website/assets/js/core/site-controller.js
+            items(uiState.featuredGitHubProjects, key = { it.id }) { proj ->
+                SiteCard(
+                    padding = 16.dp,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(22.dp))
+                        .clickable { openUrl(proj.repoUrl) }
+                        .testTag("project_card_${proj.iconKey}")
+                ) {
                     Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(top = 6.dp)
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(14.dp),
+                        verticalAlignment = Alignment.Top
                     ) {
-                        Icon(Icons.Rounded.Code, contentDescription = null, tint = GridCyan)
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = if (isEnglish) "Featured Software Projects on GitHub" else "پروژه‌های منتخب در GitHub",
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold
+                        ProjectIconTile(
+                            glyph = proj.glyph,
+                            startHex = proj.startHex,
+                            endHex = proj.endHex,
+                            tileSize = 66.dp
                         )
-                    }
-                }
 
-                items(uiState.featuredGitHubProjects, key = { it.id }) { proj ->
-                    Card(
-                        shape = RoundedCornerShape(16.dp),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                        onClick = {
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(proj.repoUrl)))
-                        },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(14.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
+                        Column(modifier = Modifier.weight(1f)) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = if (isEnglish) proj.titleEn else proj.titleFa,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = SolarAmber,
-                                    modifier = Modifier.weight(1f)
+                                    text = if (isEnglish) proj.categoryEn else proj.categoryFa,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.Black
                                 )
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(18.dp),
-                                    tint = GridCyan
+                                    contentDescription = if (isEnglish) "Open repository" else "مشاهده مخزن",
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(16.dp)
                                 )
                             }
+                            Spacer(modifier = Modifier.height(3.dp))
+                            Text(
+                                text = if (isEnglish) proj.titleEn else proj.titleFa,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
                             Text(
                                 text = if (isEnglish) proj.descriptionEn else proj.descriptionFa,
                                 style = MaterialTheme.typography.bodySmall,
@@ -258,205 +143,182 @@ fun ProjectsScreen(
                         }
                     }
                 }
+            }
 
-                // 08 / ACADEMIC PROJECTS (4 cards from index.html)
-                item {
+            // 08 / ENGINEERING PROJECTS (mirroring #academic-projects in website/index.html)
+            item {
+                Spacer(modifier = Modifier.height(8.dp))
+                SectionHeadingBlock(
+                    numberLabel = "08 / ENGINEERING PROJECTS",
+                    eyebrow = if (isEnglish) "ACADEMIC & ENGINEERING PROJECTS" else "پروژه‌های دانشگاهی و فنی",
+                    titlePrefix = if (isEnglish) "Design, Development &" else "طراحی، ساخت و",
+                    titleHighlight = if (isEnglish) "Analysis" else "تحلیل",
+                    subtitle = if (isEnglish)
+                        "Known technical projects in electronics, converters, and communications."
+                    else
+                        "پروژه‌های فنی شناخته‌شده در زمینه الکترونیک، مبدل‌ها و ارتباطات."
+                )
+            }
+
+            items(uiState.academicProjects, key = { it.id }) { item ->
+                SiteCard(padding = 16.dp) {
                     Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(top = 6.dp)
+                        horizontalArrangement = Arrangement.spacedBy(14.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(Icons.Rounded.School, contentDescription = null, tint = SolarAmber)
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = if (isEnglish) "Academic & Technical Projects" else "پروژه‌های دانشگاهی و فنی",
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-
-                items(uiState.academicProjects, key = { it.id }) { ac ->
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = MaterialTheme.colorScheme.surface,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(14.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        Box(
+                            modifier = Modifier
+                                .size(46.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(MaterialTheme.colorScheme.surfaceVariant),
+                            contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = if (isEnglish) ac.kindEn else ac.kindFa,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = GridCyan,
-                                fontWeight = FontWeight.Bold
+                                text = item.symbol,
+                                color = MaterialTheme.colorScheme.primary,
+                                fontSize = 21.sp
                             )
+                        }
+                        Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = if (isEnglish) ac.titleEn else ac.titleFa,
+                                text = if (isEnglish) item.titleEn else item.titleFa,
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
+                            Spacer(modifier = Modifier.height(3.dp))
                             Text(
-                                text = if (isEnglish) ac.descriptionEn else ac.descriptionFa,
+                                text = if (isEnglish) item.descriptionEn else item.descriptionFa,
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
                 }
+            }
 
-                // Live GitHub Public Repositories
-                item {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 6.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+            // Live GitHub API Feed
+            item {
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = if (isEnglish) "LIVE GITHUB SYNC" else "همگام‌سازی زنده GitHub",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.Black
+                        )
+                        Text(
+                            text = if (isEnglish) "Public Repositories" else "مخازن عمومی آنلاین",
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    IconButton(
+                        onClick = onRefreshRepos,
+                        modifier = Modifier.testTag("projects_refresh_github_btn")
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Rounded.Code, contentDescription = null, tint = SolarAmber)
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = if (isEnglish) "Live GitHub API Sync" else "همگام‌سازی زنده مخزن‌های GitHub",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                        IconButton(
-                            onClick = onRefreshRepos,
-                            modifier = Modifier.testTag("refresh_github_repos_btn")
+                        Icon(
+                            imageVector = Icons.Rounded.Refresh,
+                            contentDescription = if (isEnglish) "Refresh repositories" else "بروزرسانی مخازن"
+                        )
+                    }
+                }
+            }
+
+            when (val repoState = uiState.repoLoadState) {
+                is RepoLoadState.Loading -> {
+                    item {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(20.dp),
+                            contentAlignment = Alignment.Center
                         ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Refresh,
-                                contentDescription = if (isEnglish) "Refresh repositories" else "بروزرسانی مخزن‌ها"
+                            CircularProgressIndicator(modifier = Modifier.size(28.dp), strokeWidth = 2.5.dp)
+                        }
+                    }
+                }
+                is RepoLoadState.Success -> {
+                    items(repoState.repos.take(8), key = { it.id }) { repo ->
+                        SiteCard(
+                            padding = 14.dp,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(22.dp))
+                                .clickable { openUrl(repo.htmlUrl) }
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = repo.name,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Star,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.tertiary,
+                                        modifier = Modifier.size(15.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(3.dp))
+                                    Text(
+                                        text = repo.stars.toString(),
+                                        style = MaterialTheme.typography.labelSmall
+                                    )
+                                }
+                            }
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = repo.description,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 2
+                            )
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Surface(
+                                shape = RoundedCornerShape(7.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+                            ) {
+                                Text(
+                                    text = "${repo.language} · ${repo.updatedAt}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+                is RepoLoadState.Error -> {
+                    item {
+                        SiteCard(padding = 14.dp) {
+                            Text(
+                                text = if (isEnglish)
+                                    "Live GitHub sync unavailable offline (${repoState.message})."
+                                else
+                                    "اتصال زنده به گیت‌هاب در دسترس نیست (${repoState.message}).",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
                 }
+                RepoLoadState.Idle -> Unit
+            }
 
-                when (val state = uiState.repoLoadState) {
-                    RepoLoadState.Idle, RepoLoadState.Loading -> {
-                        item {
-                            Surface(
-                                shape = RoundedCornerShape(16.dp),
-                                color = MaterialTheme.colorScheme.surface,
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(18.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.5.dp)
-                                    Spacer(modifier = Modifier.width(12.dp))
-                                    Text(
-                                        text = if (isEnglish) "Loading public repositories from GitHub..." else "در حال دریافت مخزن‌های عمومی از GitHub...",
-                                        style = MaterialTheme.typography.bodyMedium
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    is RepoLoadState.Error -> {
-                        item {
-                            Surface(
-                                shape = RoundedCornerShape(16.dp),
-                                color = MaterialTheme.colorScheme.surface,
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(16.dp),
-                                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    Text(
-                                        text = if (isEnglish)
-                                            "Could not load live GitHub repositories (${state.message})."
-                                        else
-                                            "دریافت آنلاین مخزن‌ها ممکن نشد (${state.message}).",
-                                        style = MaterialTheme.typography.bodyMedium
-                                    )
-                                    OutlinedButton(onClick = onRefreshRepos) {
-                                        Text(if (isEnglish) "Retry" else "تلاش مجدد")
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    is RepoLoadState.Success -> {
-                        items(state.repos, key = { it.id }) { repo ->
-                            Card(
-                                shape = RoundedCornerShape(16.dp),
-                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                                onClick = {
-                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(repo.htmlUrl)))
-                                },
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(14.dp),
-                                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Text(
-                                            text = repo.name,
-                                            style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.Bold,
-                                            color = GridCyan
-                                        )
-                                        Icon(
-                                            imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                                            contentDescription = null,
-                                            modifier = Modifier.size(18.dp),
-                                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
-                                    Text(
-                                        text = repo.description,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                    Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
-                                            Icon(
-                                                imageVector = Icons.Rounded.Star,
-                                                contentDescription = null,
-                                                tint = SolarAmber,
-                                                modifier = Modifier.size(15.dp)
-                                            )
-                                            Spacer(modifier = Modifier.width(3.dp))
-                                            Text(
-                                                text = if (isEnglish) repo.stars.toString() else repo.stars.toPersianNumber(),
-                                                style = MaterialTheme.typography.labelMedium
-                                            )
-                                        }
-                                        Text(
-                                            text = repo.language,
-                                            style = MaterialTheme.typography.labelMedium,
-                                            color = MaterialTheme.colorScheme.primary
-                                        )
-                                        if (repo.updatedAt.isNotBlank()) {
-                                            Text(
-                                                text = repo.updatedAt,
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+            item {
+                SiteFooterBar(
+                    isEnglish = isEnglish,
+                    onBackToTop = { scope.launch { listState.animateScrollToItem(0) } }
+                )
             }
         }
     }

@@ -13,8 +13,10 @@ import com.example.data.model.FeaturedGitHubProject
 import com.example.data.model.FieldVisualItem
 import com.example.data.model.GitHubRepo
 import com.example.data.model.GuideSection
+import com.example.data.model.PublicationItem
 import com.example.data.model.ResearchProject
 import com.example.data.model.SiteLanguage
+import com.example.data.model.SiteNotification
 import com.example.data.model.SkillDomain
 import com.example.data.model.WebsitePage
 import com.example.data.model.WebsiteSourceMode
@@ -54,17 +56,18 @@ sealed interface AiUiState {
 
 data class PortfolioUiState(
     val settings: AppSettings = AppSettings(),
-    val activePage: WebsitePage = WebsitePage.HOME,
+    val activePage: WebsitePage = WebsitePage.PROFILE,
     val webLoadingProgress: Int = 100,
     val reloadNonce: Int = 0,
     val educationItems: List<EducationItem> = emptyList(),
     val experienceItems: List<ExperienceItem> = emptyList(),
-    val researchProjects: List<ResearchProject> = emptyList(),
+    val researchProject: ResearchProject? = null,
     val featuredGitHubProjects: List<FeaturedGitHubProject> = emptyList(),
     val academicProjects: List<AcademicProjectItem> = emptyList(),
     val fieldVisualItems: List<FieldVisualItem> = emptyList(),
     val skillDomains: List<SkillDomain> = emptyList(),
-    val skillKeywords: List<String> = emptyList(),
+    val publicationItems: List<PublicationItem> = emptyList(),
+    val siteNotifications: List<SiteNotification> = emptyList(),
     val guideSections: List<GuideSection> = emptyList(),
     val repoLoadState: RepoLoadState = RepoLoadState.Idle,
     val aiMessages: List<AiChatMessage> = emptyList(),
@@ -77,6 +80,9 @@ data class PortfolioUiState(
 
     val activeUrl: String
         get() = urlForPage(activePage)
+
+    val unreadNotificationsCount: Int
+        get() = if (settings.notificationsRead) 0 else siteNotifications.size
 }
 
 class PortfolioViewModel(
@@ -85,7 +91,7 @@ class PortfolioViewModel(
     private val geminiAiRepository: GeminiAiRepository
 ) : ViewModel() {
 
-    private val activePage = MutableStateFlow(WebsitePage.HOME)
+    private val activePage = MutableStateFlow(WebsitePage.PROFILE)
     private val webProgress = MutableStateFlow(100)
     private val reloadNonce = MutableStateFlow(0)
     private val repoLoadState = MutableStateFlow<RepoLoadState>(RepoLoadState.Idle)
@@ -131,12 +137,13 @@ class PortfolioViewModel(
             reloadNonce = nonce,
             educationItems = repository.educationItems,
             experienceItems = repository.experienceItems,
-            researchProjects = repository.researchProjects,
+            researchProject = repository.researchProject,
             featuredGitHubProjects = repository.featuredGitHubProjects,
             academicProjects = repository.academicProjects,
             fieldVisualItems = repository.fieldVisualItems,
             skillDomains = repository.skillDomains,
-            skillKeywords = repository.skillKeywords,
+            publicationItems = repository.publicationItems,
+            siteNotifications = repository.siteNotifications,
             guideSections = repository.guideSections,
             repoLoadState = repos,
             aiMessages = messages,
@@ -148,12 +155,13 @@ class PortfolioViewModel(
         initialValue = PortfolioUiState(
             educationItems = repository.educationItems,
             experienceItems = repository.experienceItems,
-            researchProjects = repository.researchProjects,
+            researchProject = repository.researchProject,
             featuredGitHubProjects = repository.featuredGitHubProjects,
             academicProjects = repository.academicProjects,
             fieldVisualItems = repository.fieldVisualItems,
             skillDomains = repository.skillDomains,
-            skillKeywords = repository.skillKeywords,
+            publicationItems = repository.publicationItems,
+            siteNotifications = repository.siteNotifications,
             guideSections = repository.guideSections
         )
     )
@@ -165,20 +173,49 @@ class PortfolioViewModel(
 
     fun resolvePageFromUrl(url: String): WebsitePage? {
         val fragment = url.substringAfter('#', "")
-        val cleanUrl = url.substringBefore('#').substringBefore('?').trimEnd('/')
-        val fromFragment = when (fragment) {
-            "profile", "education", "experience" -> WebsitePage.ABOUT
-            "projects", "research", "academic-projects" -> WebsitePage.PROJECTS
-            "skills", "field-gallery" -> WebsitePage.SKILLS
-            "contact" -> WebsitePage.CONTACT
-            "home" -> WebsitePage.HOME
-            else -> null
-        }
-        if (fromFragment != null) return fromFragment
-        return when {
-            cleanUrl.endsWith("index.html") || cleanUrl == "https://engaliamrollahi.github.io" -> WebsitePage.HOME
-            else -> null
-        }
+        return WebsitePage.entries.firstOrNull { it.anchor == fragment }
+            ?: when (fragment) {
+                "home" -> WebsitePage.PROFILE
+                "academic-projects" -> WebsitePage.PROJECTS
+                "fields" -> WebsitePage.SKILLS
+                "engineering-dashboard" -> WebsitePage.RESEARCH
+                else -> null
+            }
+    }
+
+    fun findPageForSearchQuery(query: String): WebsitePage? {
+        val q = query.trim().lowercase()
+        if (q.isEmpty()) return null
+        val matchers: List<Pair<WebsitePage, String>> = listOf(
+            WebsitePage.EDUCATION to buildString {
+                append("تحصیلات education phd msc bsc دکتری ارشد کارشناسی یزد اردکان")
+                repository.educationItems.forEach { append(" ${it.degreeFa} ${it.degreeEn} ${it.universityFa} ${it.universityEn}") }
+            },
+            WebsitePage.EXPERIENCE to buildString {
+                append("سوابق تجربه experience solar چادرملو نیروگاه سیکل ترکیبی کالیبراسیون ابزار دقیق plc")
+                repository.experienceItems.forEach { append(" ${it.titleFa} ${it.titleEn} ${it.summaryFa} ${it.summaryEn}") }
+            },
+            WebsitePage.PROJECTS to buildString {
+                append("پروژه projects github اندروید ویندوز وب شطرنج باشگاه مشاعره اهداف اسم فامیل")
+                repository.featuredGitHubProjects.forEach { append(" ${it.titleFa} ${it.titleEn} ${it.descriptionFa} ${it.descriptionEn}") }
+                repository.academicProjects.forEach { append(" ${it.titleFa} ${it.titleEn}") }
+            },
+            WebsitePage.SKILLS to buildString {
+                append("مهارت skills kotlin html css javascript matlab قدرت اتاق فرمان")
+                repository.skillDomains.forEach { append(" ${it.titleFa} ${it.titleEn} ${it.tagsFa.joinToString(" ")} ${it.tagsEn.joinToString(" ")}") }
+            },
+            WebsitePage.RESEARCH to buildString {
+                append("پژوهش research دکتری تطبیقی کنترل ولتاژ فرکانس نمودار chart matlab simulink")
+                append(" ${repository.researchProject.titleFa} ${repository.researchProject.titleEn}")
+            },
+            WebsitePage.PUBLICATIONS to buildString {
+                append("مقالات تحقیقات publications articles conference thesis پایان‌نامه")
+                repository.publicationItems.forEach { append(" ${it.titleFa} ${it.titleEn}") }
+            },
+            WebsitePage.CONTACT to "ارتباط تماس contact cv resume رزومه github همکاری",
+            WebsitePage.PROFILE to "معرفی درباره من profile about علی امراللهی ali amrollahi 10 mw"
+        )
+        return matchers.firstOrNull { (_, haystack) -> haystack.lowercase().contains(q) }?.first
     }
 
     fun updateWebProgress(progress: Int) {
@@ -272,10 +309,22 @@ class PortfolioViewModel(
         aiUiState.value = AiUiState.Idle
     }
 
-    // Settings mutations
+    // Settings & Personalization mutations
     fun setDarkMode(enabled: Boolean) = viewModelScope.launch { preferences.setDarkMode(enabled) }
     fun setFollowSystemTheme(enabled: Boolean) = viewModelScope.launch { preferences.setFollowSystemTheme(enabled) }
     fun setDynamicColors(enabled: Boolean) = viewModelScope.launch { preferences.setDynamicColors(enabled) }
+    fun setFontSizeSp(size: Int) = viewModelScope.launch { preferences.setFontSizeSp(size) }
+    fun setHeadingScalePercent(percent: Int) = viewModelScope.launch { preferences.setHeadingScalePercent(percent) }
+    fun setLineHeightRatio(ratio: Float) = viewModelScope.launch { preferences.setLineHeightRatio(ratio) }
+    fun setHighContrast(enabled: Boolean) = viewModelScope.launch { preferences.setHighContrast(enabled) }
+    fun markAllNotificationsRead() = viewModelScope.launch {
+        preferences.setNotificationsRead(true)
+        _events.emit(
+            if (uiState.value.settings.language == SiteLanguage.FA) "همه اعلان‌ها خوانده شدند"
+            else "All notifications marked as read"
+        )
+    }
+
     fun setSourceMode(mode: WebsiteSourceMode) = viewModelScope.launch {
         preferences.setSourceMode(mode)
         reloadNonce.value += 1
@@ -302,7 +351,10 @@ class PortfolioViewModel(
     fun resetSettings() = viewModelScope.launch {
         preferences.resetSettings()
         reloadNonce.value += 1
-        _events.emit("تنظیمات به حالت پیش‌فرض بازگشت")
+        _events.emit(
+            if (uiState.value.settings.language == SiteLanguage.FA) "تنظیمات به حالت پیش‌فرض بازگشت"
+            else "Settings reset to defaults"
+        )
     }
 
     class Factory(
