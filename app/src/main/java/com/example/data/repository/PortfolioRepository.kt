@@ -557,76 +557,78 @@ class PortfolioRepository {
     val guideSections: List<GuideSection> = listOf(
         GuideSection(
             id = "gd1",
-            badgeFa = "نسخه ۹ · همگام با سایت جدید",
-            badgeEn = "Version 9 · Synced With Latest Site",
-            titleFa = "بازطراحی کامل برنامه دقیقاً مطابق وب‌سایت",
-            titleEn = "Full Redesign Matching EngAliAmrollahi.github.io",
-            summaryFa = "در نسخه ۹، ساختار و شماره‌گذاری نسخه‌ها به اعداد طبیعی تغییر یافته و ظاهر، رنگ‌بندی تاریک/روشن، آیکون برنامه، تصاویر وکتور محلی و هر ۸ تب ناوبری دقیقاً مطابق سورس جدید گیت‌هاب بازطراحی شده است.",
-            summaryEn = "Version 9 adopts natural integer versioning and redesigns the UI, dark/light palette, launcher icon, local vector illustrations, and all 8 navigation tabs to mirror the latest GitHub website.",
+            badgeFa = "نسخه ۱۰ · الگوی زبان اشاره",
+            badgeEn = "Version 10 · Zaban-Eshareh Layout",
+            titleFa = "حذف کامل تب‌ها و یکپارچه‌سازی در صفحه اصلی",
+            titleEn = "Tabs Removed — Unified Single-Page Home",
+            summaryFa = "در نسخه ۱۰ مطابق ساختار اپلیکیشن زبان اشاره، تمام تب‌های افقی حذف شده و کل محتوای رزومه، تحصیلات، سوابق نیروگاهی، ۱۱ پروژه، مهارت‌ها، پژوهش، نمودار تعاملی، مقالات و تماس در یک صفحه اصلی روان و یکپارچه گردآوری شده است.",
+            summaryEn = "Version 10 removes the tab bar following the Zaban-Eshareh architecture, bringing all 8 portfolio sections into one smooth scrollable Home screen.",
             stepsFa = listOf(
-                "هر ۸ تب ناوبری سایت (معرفی، تحصیلات، سوابق، پروژه‌ها، مهارت‌ها، پژوهش، مقالات و تحقیقات، ارتباط حرفه‌ای) در نوار تب بالای صفحه و منوی جانبی تبلت قرار دارند.",
-                "آیکون برنامه و لوگوی سربرگ دقیقاً از روی favicon.svg جدید سایت (#0C1B2B با نشان فیروزه‌ای-آبی و دایره زرد) بازسازی شده‌اند.",
-                "برای دیدن نسخه کامل HTML/CSS/JS وب‌سایت، دکمه «نمای وب» در سربرگ را لمس کنید."
+                "کافی است در صفحه اصلی به پایین اسکرول کنید تا تمام بخش‌ها (از معرفی و پرتره تا تماس و پاورقی) را ببینید.",
+                "با لمس هر یک از سه کارت سریع زیر سربرگ یا استفاده از جستجو، صفحه به‌صورت نرم به همان بخش اسکرول می‌شود.",
+                "شماره‌گذاری نسخه به‌صورت عدد طبیعی (نسخه ۱۰) و کد ساخت ۱۰ روی گوگل‌پلی همگام‌سازی شده است."
             ),
             stepsEn = listOf(
-                "All 8 site navigation tabs (Profile, Education, Experience, Projects, Skills, Research, Articles & Research, Contact) appear directly in the app navigation.",
-                "The launcher icon and header brand logo match the updated favicon.svg.",
-                "Tap the Web Preview icon in the header anytime to view the exact bundled or live HTML/CSS/JS website."
+                "Scroll down the unified Home screen to browse Profile, Education, Experience, Projects, Skills, Research, Chart, Publications, and Contact.",
+                "Tap any quick feature card or use Search to jump smoothly to that section.",
+                "Natural integer versioning continues at Version 10 (versionCode = 10)."
             )
         ),
         GuideSection(
             id = "gd2",
-            badgeFa = "امکانات جدید نسخه ۹",
-            badgeEn = "New in Version 9",
-            titleFa = "نمودار تعاملی، اسلایدر مقالات، جستجو و شخصی‌سازی",
-            titleEn = "Interactive Chart, Publications Carousel, Search & Personalization",
-            summaryFa = "قابلیت‌های جدید نسخه وب به‌صورت بومی و سریع در برنامه پیاده‌سازی شده‌اند.",
-            summaryEn = "Key website enhancements are now built natively in Jetpack Compose.",
+            badgeFa = "منوی اصلی ۲×۳",
+            badgeEn = "2×3 Hub Menu",
+            titleFa = "منوی تمام‌صفحه آیکونی و دکمه‌های سریع",
+            titleEn = "Full-Screen Icon Grid Menu & Quick Chips",
+            summaryFa = "دکمه منو (≡) در نوار بالا یک منوی شیشه‌ای مرتب ۲×۳ مشابه زبان اشاره باز می‌کند.",
+            summaryEn = "Tap the menu icon (≡) in the top bar to open a clean 2×3 glassmorphic Hub Menu.",
             stepsFa = listOf(
-                "در تب «پژوهش»، نمودار تعاملی پاسخ فرضی ولتاژ (p.u.) با قابلیت لمس نقاط داده و هشدار نمایشی‌بودن داده قرار دارد.",
-                "در تب «مقالات و تحقیقات»، اسلایدر افقی با دکمه‌های قبلی/بعدی و نشانگر صفحه در دسترس است.",
-                "در تب «تنظیمات»، اندازه متن، مقیاس تیترها، فاصله خطوط و حالت افزایش کنتراست قابل شخصی‌سازی و ذخیره دائمی است.",
-                "از نوار جستجو و زنگوله اعلان‌ها در سربرگ برای پرش سریع به بخش‌ها و بررسی اعلان‌های محلی استفاده کنید."
+                "از منو می‌توانید سریعاً به صفحه اصلی، نمای وب، دستیار جمنای، راهنما، درباره ما و تنظیمات بروید.",
+                "کلیدهای سریع پایین منو امکان تغییر آنی تم تاریک/روشن، زبان فارسی/انگلیسی و مشاهده اعلان‌ها را فراهم می‌کنند."
             ),
             stepsEn = listOf(
-                "Research includes an interactive illustrative voltage response chart (p.u.) with tap inspection.",
-                "Articles & Research provides a swipeable carousel with previous/next controls and page dots.",
-                "Settings includes text size, heading scale, line spacing, and high-contrast personalization persisted locally.",
-                "Use header search to jump directly to matching sections and the bell icon for local notifications."
+                "Jump directly to Home, Web View, Gemini AI, Guide, About, or Settings.",
+                "Use bottom quick chips to toggle Theme, Language, or open Notifications."
             )
         ),
         GuideSection(
             id = "gd3",
-            badgeFa = "دستیار Gemini · بدون لاگین",
-            badgeEn = "Gemini AI · No Login",
-            titleFa = "چت هوشمند با Firebase AI Logic",
-            titleEn = "Smart Chat Powered by Firebase AI Logic",
-            summaryFa = "دکمه شناور «✦ AI» در گوشه پایین صفحه همیشه در دسترس است و بدون نیاز به ورود اجباری گوگل درباره رزومه، نیروگاه خورشیدی ۱۰ مگاوات و پروژه‌ها پاسخ می‌دهد.",
-            summaryEn = "The floating AI launcher opens Gemini chat protected by App Check—no mandatory Google Sign-In.",
+            badgeFa = "تنظیمات پوشه‌بندی‌شده",
+            badgeEn = "Accordion Settings Folders",
+            titleFa = "سازماندهی هر تنظیم در پوشه اختصاصی خود",
+            titleEn = "Every Control Organized Into 5 Folders",
+            summaryFa = "تمام گزینه‌های ظاهری و سیستمی در ۵ پوشه بازشونده مرتب شده‌اند.",
+            summaryEn = "All preferences are cleanly grouped inside 5 expandable accordion folders.",
             stepsFa = listOf(
-                "دکمه شناور «✦ AI» را لمس کنید تا پنجره گفت‌وگو باز شود.",
-                "سوال‌های پیشنهادی آماده یا پرسش دلخواه خود را به فارسی یا انگلیسی ارسال کنید."
+                "پوشه ۱ — ظاهر، قالب و تم: انتخاب قالب فارسی/انگلیسی، تم تاریک/روشن، پیروی از سیستم و کنتراست بالا.",
+                "پوشه ۲ — تایپوگرافی و خوانایی: اندازه متن، مقیاس تیترها، فاصله خطوط و کاهش انیمیشن.",
+                "پوشه ۳ — نمای وب و همگام‌سازی: سورس آفلاین داخل برنامه یا نسخه آنلاین GitHub Pages و JavaScript.",
+                "پوشه ۴ — اعلان‌ها و دستیار هوش مصنوعی: مدیریت اعلان‌های محلی و باز کردن جمنای.",
+                "پوشه ۵ — سیستم و به‌روزرسانی: بررسی آپدیت کم‌حجم گوگل‌پلی و بازنشانی تنظیمات."
             ),
             stepsEn = listOf(
-                "Tap the floating AI button from any tab.",
-                "Choose a suggested prompt or ask anything in Persian or English."
+                "Folder 1 — Appearance, Template & Theme",
+                "Folder 2 — Typography & Readability",
+                "Folder 3 — Web Source & GitHub Sync",
+                "Folder 4 — Notifications & Gemini AI",
+                "Folder 5 — System, Version 10 & Play Updates"
             )
         ),
         GuideSection(
             id = "gd4",
-            badgeFa = "به‌روزرسانی گوگل‌پلی",
-            badgeEn = "Play Updates",
-            titleFa = "سیستم آپدیت کم‌حجم (Flexible In-App Update)",
-            titleEn = "Lightweight Google Play Flexible Updates",
-            summaryFa = "بررسی و دریافت نسخه‌های جدید با شماره طبیعی (مانند ۹، ۱۰، ۱۱) به‌صورت سبک در پس‌زمینه از طریق گوگل‌پلی انجام می‌شود.",
-            summaryEn = "Checks and downloads new natural-number versions in the background via Google Play Core.",
+            badgeFa = "آپدیت و هوش مصنوعی",
+            badgeEn = "Updates & Gemini AI",
+            titleFa = "دستیار جمنای بدون ورود گوگل و آپدیت کم‌حجم گوگل‌پلی",
+            titleEn = "No-Login Gemini AI & Flexible Play Updates",
+            summaryFa = "دکمه شناور «✦ AI» همیشه روی صفحه اصلی در دسترس است و از طریق Firebase AI Logic بدون نیاز به لاگین گوگل پاسخ می‌دهد. به‌روزرسانی برنامه نیز به‌صورت سبک از گوگل‌پلی انجام می‌شود.",
+            summaryEn = "The floating AI button uses Firebase AI Logic with App Check (no Google Sign-In). Updates use Google Play Flexible In-App Updates.",
             stepsFa = listOf(
-                "در تب‌های «معرفی» و «تنظیمات» می‌توانید وضعیت آپدیت را دستی بررسی کنید.",
-                "پس از تکمیل دانلود، نوار نصب سریع در بالای برنامه نمایش داده می‌شود."
+                "آیکون برنامه و لوگوی سربرگ دقیقاً مطابق لوگوی جدید خورشیدی-دکل برق وب‌سایت بازسازی شده‌اند.",
+                "سورس مستقل HTML/CSS/JS وب‌سایت در پوشه website/ کاملاً با آخرین تغییرات گیت‌هاب همگام است."
             ),
             stepsEn = listOf(
-                "Check update availability in Profile or Settings.",
-                "When ready, tap Install in the top banner."
+                "Launcher icon and header brand mark match the latest solar-panel and pylon website logo.",
+                "The standalone /website/ source is fully synced with the latest GitHub commit."
             )
         )
     )

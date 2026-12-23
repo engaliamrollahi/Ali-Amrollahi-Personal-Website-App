@@ -6,8 +6,9 @@ import {
   GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword,
   signInWithEmailAndPassword, sendPasswordResetEmail, updateProfile,
   onAuthStateChanged, signOut
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { auth as sharedAuth, isFirebaseConfigured } from "../firebase/firebase-core.js";
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { auth as sharedAuth, db as sharedDb, isFirebaseConfigured } from "../firebase/firebase-core.js";
+import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const $ = (id) => document.getElementById(id);
 const overlay = $("authOverlay");
@@ -107,6 +108,24 @@ function renderUser(user) {
   }
 }
 
+
+// ذخیره حداقلی پروفایل در Firestore؛ اطلاعات حساس یا گذرواژه ذخیره نمی‌شود.
+async function syncUserProfile(user) {
+  if (!user || !sharedDb) return;
+  const profileRef = doc(sharedDb, "users", user.uid);
+  const existing = await getDoc(profileRef);
+  const profile = {
+    uid: user.uid,
+    displayName: user.displayName || "",
+    email: user.email || "",
+    photoURL: user.photoURL || "",
+    providerIds: (user.providerData || []).map(provider => provider.providerId),
+    updatedAt: serverTimestamp()
+  };
+  if (!existing.exists()) profile.createdAt = serverTimestamp();
+  await setDoc(profileRef, profile, { merge: true });
+}
+
 $("accountButton").addEventListener("click", openModal);
 $("authClose").addEventListener("click", closeModal);
 overlay.addEventListener("click", (event) => { if (event.target === overlay) closeModal(); });
@@ -181,9 +200,16 @@ if (!isFirebaseConfigured) {
       try { await signOut(auth); showMessage("از حساب خارج شدید."); renderUser(null); }
       catch (error) { showMessage(translateError(error), true); }
     });
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
       renderUser(user);
-      if (user) warning.hidden = true;
+      if (user) {
+        warning.hidden = true;
+        try { await syncUserProfile(user); }
+        catch (error) {
+          console.error("Firestore profile sync failed", error);
+          showMessage("ورود انجام شد، اما ذخیره پروفایل در Firestore ناموفق بود؛ قوانین دسترسی را بررسی کنید.", true);
+        }
+      }
     });
   } catch (error) {
     warning.hidden = false;

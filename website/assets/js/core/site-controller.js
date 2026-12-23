@@ -37,7 +37,7 @@
   // ساخت کارت پروژه‌ها با آیکون محلی اختصاصی، نه اسکرین‌شات مخزن
   function renderProjects() {
     projectGrid.innerHTML = projects.map((p, i) => `
-      <article class="project-card content-card reveal" style="--delay:${i * 45}ms">
+      <article class="project-card content-card reveal" id="project-${p.icon}" style="--delay:${i * 45}ms">
         <img class="project-icon" src="assets/images/project-icons/${p.icon}.svg" alt="${p.en} project icon" width="78" height="78">
         <div><span class="project-category" data-fa="${p.catFa}" data-en="${p.catEn}">${p[language === 'fa' ? 'catFa' : 'catEn']}</span>
         <h3 data-fa="${p.fa}" data-en="${p.en}">${p[language]}</h3><p data-fa="${p.descFa}" data-en="${p.descEn}">${p[language === 'fa' ? 'descFa' : 'descEn']}</p></div>
@@ -167,7 +167,7 @@
   const settingsButton = document.getElementById('settingsButton');
   const settingsClose = document.getElementById('settingsClose');
   const setting = id => document.getElementById(id);
-  const defaultSettings = {persianFont:'Tahoma',englishFont:'Segoe UI',fontSize:16,headingScale:100,lineHeight:18.5,contentWidth:'1160px',highContrast:false};
+  const defaultSettings = {persianFont:'Vazirmatn',englishFont:'Manrope',fontSize:16,headingScale:100,lineHeight:18.5,contentWidth:'1160px',highContrast:false};
   let visualSettings = {...defaultSettings};
   // اعمال تنظیمات ظاهری: فونت‌ها، اندازه نوشته، فاصله خطوط و عرض محتوا را تنظیم می‌کند.
   function applyVisualSettings() {
@@ -264,7 +264,9 @@
   document.querySelectorAll('[data-placeholder-fa]').forEach(el => { el.placeholder = language === 'fa' ? el.dataset.placeholderFa : el.dataset.placeholderEn; });
 
   // سال جاری در پاورقی
-  document.getElementById('currentYear').textContent = new Date().getFullYear();
+  const currentYear = new Date().getFullYear();
+  document.getElementById('currentYear').textContent = currentYear;
+  document.getElementById('copyrightYear').textContent = currentYear;
   document.getElementById('languageToggle').addEventListener('click', toggleLanguage);
   document.getElementById('themeToggle').addEventListener('click', toggleTheme);
   // بازیابی تنظیمات قبلی، در صورت فعال بودن localStorage
@@ -275,19 +277,71 @@
     language = 'fa';
   } catch (_) { /* تنظیمات پیش‌فرض حفظ می‌شود. */ }
   renderProjects(); renderSkills(); setLanguage(language, false); observeReveals();
-  if (location.search.includes('app=1')) document.documentElement.setAttribute('data-app-embed', '1');
-  window.__appSync = (theme, lang, visual) => {
-    if (theme === 'dark' || theme === 'light') {
+})();
+
+
+// === Template 1 (Persian Default) / Template 2 (English) & Theme Sync ===
+(function initTemplateAndThemeSync() {
+  const root = document.documentElement;
+  const savedTemplate = localStorage.getItem('siteTemplate') || (root.lang === 'en' ? 'template2' : 'template1');
+  root.setAttribute('data-template', savedTemplate);
+
+  const select = document.getElementById('siteTemplate');
+  if (select) {
+    select.value = savedTemplate;
+    select.addEventListener('change', () => {
+      const val = select.value;
+      root.setAttribute('data-template', val);
+      localStorage.setItem('siteTemplate', val);
+    });
+  }
+
+  // Observe lang changes so switching FA -> template1 and EN -> template2 automatically
+  const obs = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      if (m.attributeName === 'lang') {
+        const nextTemplate = root.lang === 'en' ? 'template2' : 'template1';
+        root.setAttribute('data-template', nextTemplate);
+        localStorage.setItem('siteTemplate', nextTemplate);
+        if (select) select.value = nextTemplate;
+        // Also translate <option> texts inside #siteTemplate
+        if (select) {
+          Array.from(select.options).forEach(opt => {
+            const label = opt.dataset[root.lang];
+            if (label) opt.textContent = label;
+          });
+        }
+      }
+    }
+  });
+  obs.observe(root, { attributes: true, attributeFilter: ['lang'] });
+})();
+
+/* App WebView sync hook */
+(function initAppEmbedHook(){
+  if (location.search.indexOf("app=1") !== -1) {
+    document.documentElement.setAttribute("data-app-embed", "1");
+  }
+  window.__appSync = function(theme, lang, visual) {
+    if (theme === "dark" || theme === "light") {
       document.documentElement.dataset.theme = theme;
-      const tb = document.getElementById('themeToggle');
-      if (tb) tb.setAttribute('aria-pressed', String(theme === 'dark'));
+      var tb = document.getElementById("themeToggle");
+      if (tb) tb.setAttribute("aria-pressed", String(theme === "dark"));
     }
-    if ((lang === 'fa' || lang === 'en') && lang !== language) {
-      setLanguage(lang, false);
+    if (lang === "fa" || lang === "en") {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = (lang === "fa") ? "rtl" : "ltr";
+      document.documentElement.setAttribute("data-template", lang === "en" ? "template2" : "template1");
+      document.querySelectorAll("[data-fa][data-en]").forEach(function(el){
+        var v = el.dataset[lang];
+        if (v != null) { if (/<\/?(em|strong|b|i|span)>/.test(v)) el.innerHTML = v; else el.textContent = v; }
+      });
     }
-    if (visual && typeof visual === 'object') {
-      visualSettings = { ...defaultSettings, ...visualSettings, ...visual };
-      applyVisualSettings();
+    if (visual && typeof visual === "object") {
+      if (visual.fontSize) document.documentElement.style.setProperty("--site-font-size", visual.fontSize + "px");
+      if (visual.headingScale) document.documentElement.style.setProperty("--site-heading-scale", String(visual.headingScale / 100));
+      if (visual.lineHeight) document.documentElement.style.setProperty("--site-line-height", String(Number(visual.lineHeight) / 10));
+      document.documentElement.classList.toggle("high-contrast", Boolean(visual.highContrast));
     }
   };
 })();

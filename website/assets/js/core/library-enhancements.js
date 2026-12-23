@@ -35,7 +35,7 @@
     // Small entrance motion, respecting reduced-motion preferences.
     // GSAP: انیمیشن نرم برای تیتر اصلی و شاخص‌های صفحه اول.
     if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const heroTitle = document.querySelector('.hero h1');
+      const heroTitle = document.querySelector('.power-hero h1');
       if (heroTitle) window.gsap.fromTo(heroTitle, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .85, ease: 'power3.out', delay: .12 });
       window.gsap.utils.toArray('.hero-metrics > div').forEach((item, index) => {
         window.gsap.fromTo(item, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .55, delay: .28 + index * .1, ease: 'power2.out' });

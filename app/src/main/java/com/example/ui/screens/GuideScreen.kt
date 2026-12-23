@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -21,8 +20,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -46,9 +46,10 @@ import com.example.ui.viewmodel.PortfolioUiState
 @Composable
 fun GuideScreen(
     uiState: PortfolioUiState,
-    onOpenProfileTab: () -> Unit,
+    onOpenHome: () -> Unit,
     onOpenWebPreview: () -> Unit,
     onOpenGeminiTab: () -> Unit,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val isEnglish = uiState.settings.language == SiteLanguage.EN
@@ -58,7 +59,8 @@ fun GuideScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .widthIn(max = 980.dp),
+                .widthIn(max = 920.dp)
+                .testTag("guide_screen_list"),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 92.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
@@ -69,9 +71,9 @@ fun GuideScreen(
                     titlePrefix = if (isEnglish) "Guide — Version" else "راهنمای استفاده — نسخه",
                     titleHighlight = versionNatural,
                     subtitle = if (isEnglish)
-                        "Everything you need to navigate the 8 synced tabs, personalization controls, web preview, Gemini AI, and Play Updates."
+                        "Learn how to use the unified Home screen, the 2×3 Hub Menu, the 5 organized Settings folders, Web View, Gemini AI, and Play Updates."
                     else
-                        "آشنایی با ۸ تب همگام با سایت، تنظیمات شخصی‌سازی، نمای وب آفلاین/آنلاین، دستیار جمنای و آپدیت کم‌حجم گوگل‌پلی."
+                        "آشنایی با صفحه اصلی یکپارچه بدون تب، منوی اصلی ۲×۳، ۵ پوشه تنظیمات مرتب‌شده، نمای وب، دستیار جمنای و آپدیت کم‌حجم گوگل‌پلی."
                 )
             }
 
@@ -82,13 +84,13 @@ fun GuideScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Button(
-                            onClick = onOpenProfileTab,
+                            onClick = onOpenHome,
                             shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.testTag("guide_open_profile_btn")
+                            modifier = Modifier.testTag("guide_open_home_btn")
                         ) {
-                            Icon(Icons.Rounded.Person, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Rounded.Home, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(if (isEnglish) "Profile" else "معرفی")
+                            Text(if (isEnglish) "Home" else "صفحه اصلی")
                         }
                         OutlinedButton(
                             onClick = onOpenWebPreview,
@@ -107,6 +109,15 @@ fun GuideScreen(
                             Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(if (isEnglish) "✦ AI" else "دستیار AI")
+                        }
+                        OutlinedButton(
+                            onClick = onOpenSettings,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.testTag("guide_open_settings_btn")
+                        ) {
+                            Icon(Icons.Rounded.Settings, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(if (isEnglish) "Settings" else "تنظیمات")
                         }
                     }
                 }

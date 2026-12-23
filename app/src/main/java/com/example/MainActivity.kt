@@ -2,74 +2,42 @@ package com.example
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Article
-import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.AutoStories
-import androidx.compose.material.icons.outlined.Build
-import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.outlined.DarkMode
-import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.LightMode
-import androidx.compose.material.icons.outlined.MailOutline
-import androidx.compose.material.icons.outlined.Notifications
-import androidx.compose.material.icons.outlined.PersonOutline
-import androidx.compose.material.icons.outlined.School
-import androidx.compose.material.icons.outlined.Science
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.WorkOutline
-import androidx.compose.material.icons.automirrored.rounded.Article
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.AutoStories
-import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.MailOutline
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.School
-import androidx.compose.material.icons.rounded.Science
+import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SystemUpdate
-import androidx.compose.material.icons.rounded.Work
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -77,8 +45,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -93,13 +59,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -109,11 +75,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.rememberNavController
 import com.example.core.PlayUpdateController
 import com.example.core.PlayUpdateState
 import com.example.core.configureAppCheck
@@ -122,67 +83,20 @@ import com.example.data.model.SiteLanguage
 import com.example.data.model.WebsitePage
 import com.example.data.repository.GeminiAiRepository
 import com.example.data.repository.PortfolioRepository
+import com.example.ui.components.HubDestination
+import com.example.ui.components.HubMenuOverlay
 import com.example.ui.components.toPersianDigits
-import com.example.ui.screens.ContactScreen
-import com.example.ui.screens.EducationScreen
-import com.example.ui.screens.ExperienceScreen
+import com.example.ui.screens.AboutScreen
 import com.example.ui.screens.GeminiAssistantScreen
 import com.example.ui.screens.GuideScreen
-import com.example.ui.screens.ProfileScreen
-import com.example.ui.screens.ProjectsScreen
-import com.example.ui.screens.PublicationsScreen
-import com.example.ui.screens.ResearchScreen
+import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.SettingsScreen
-import com.example.ui.screens.SkillsScreen
 import com.example.ui.screens.WebsiteScreen
 import com.example.ui.theme.AliAmrollahiTheme
 import com.example.ui.theme.BadgeRed
 import com.example.ui.theme.CleanEnergyGreen
 import com.example.ui.viewmodel.PortfolioViewModel
 import kotlinx.coroutines.launch
-
-private sealed class AppDestination(
-    val route: String,
-    val labelFa: String,
-    val labelEn: String,
-    val selectedIcon: ImageVector,
-    val unselectedIcon: ImageVector,
-    val websitePage: WebsitePage? = null
-) {
-    // Exact 8 Website <nav class="main-nav"> tabs
-    data object Profile : AppDestination("profile", "معرفی", "Profile", Icons.Rounded.Person, Icons.Outlined.PersonOutline, WebsitePage.PROFILE)
-    data object Education : AppDestination("education", "تحصیلات", "Education", Icons.Rounded.School, Icons.Outlined.School, WebsitePage.EDUCATION)
-    data object Experience : AppDestination("experience", "سوابق", "Experience", Icons.Rounded.Work, Icons.Outlined.WorkOutline, WebsitePage.EXPERIENCE)
-    data object Projects : AppDestination("projects", "پروژه‌ها", "Projects", Icons.Rounded.Code, Icons.Outlined.Code, WebsitePage.PROJECTS)
-    data object Skills : AppDestination("skills", "مهارت‌ها", "Skills", Icons.Rounded.Build, Icons.Outlined.Build, WebsitePage.SKILLS)
-    data object Research : AppDestination("research", "پژوهش", "Research", Icons.Rounded.Science, Icons.Outlined.Science, WebsitePage.RESEARCH)
-    data object Publications : AppDestination("publications", "مقالات و تحقیقات", "Articles & Research", Icons.AutoMirrored.Rounded.Article, Icons.AutoMirrored.Outlined.Article, WebsitePage.PUBLICATIONS)
-    data object Contact : AppDestination("contact", "ارتباط حرفه‌ای", "Contact", Icons.Rounded.MailOutline, Icons.Outlined.MailOutline, WebsitePage.CONTACT)
-
-    // Header utility & AI destinations
-    data object WebPreview : AppDestination("web_preview", "نمای وب", "Web View", Icons.Rounded.Language, Icons.Outlined.Language)
-    data object Gemini : AppDestination("gemini", "جمنای", "Gemini", Icons.Rounded.AutoAwesome, Icons.Outlined.AutoAwesome)
-    data object Guide : AppDestination("guide", "راهنما", "Guide", Icons.Rounded.AutoStories, Icons.Outlined.AutoStories)
-    data object Settings : AppDestination("settings", "تنظیمات", "Settings", Icons.Rounded.Settings, Icons.Outlined.Settings)
-}
-
-private val websiteNavTabs = listOf(
-    AppDestination.Profile,
-    AppDestination.Education,
-    AppDestination.Experience,
-    AppDestination.Projects,
-    AppDestination.Skills,
-    AppDestination.Research,
-    AppDestination.Publications,
-    AppDestination.Contact
-)
-
-private val railDestinations = websiteNavTabs + listOf(
-    AppDestination.WebPreview,
-    AppDestination.Gemini,
-    AppDestination.Guide,
-    AppDestination.Settings
-)
 
 class MainActivity : ComponentActivity() {
 
@@ -275,14 +189,14 @@ private fun PortfolioAppShell(
     onInstallDownloadedUpdate: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val navController = rememberNavController()
-    val navBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = navBackStackEntry?.destination?.route
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val isEnglish = uiState.settings.language == SiteLanguage.EN
     val reducedMotion = uiState.settings.reducedMotion
 
+    var activeDestination by rememberSaveable { mutableStateOf(HubDestination.HOME) }
+    var isHubMenuOpen by remember { mutableStateOf(false) }
+    var scrollTargetSection by remember { mutableStateOf<WebsitePage?>(null) }
     var showSearchBar by remember { mutableStateOf(false) }
     var searchQuery by remember { mutableStateOf("") }
     var showNotificationsDialog by remember { mutableStateOf(false) }
@@ -294,29 +208,34 @@ private fun PortfolioAppShell(
         }
     }
 
-    fun navigateToRoute(route: String) {
-        val pageMatch = websiteNavTabs.firstOrNull { it.route == route }?.websitePage
-        if (pageMatch != null) {
-            viewModel.selectWebsitePage(pageMatch)
-        }
-        navController.navigate(route) {
-            popUpTo(navController.graph.findStartDestination().id) {
-                saveState = true
-            }
-            launchSingleTop = true
-            restoreState = true
+    // Back stack priority mirroring Zaban-Eshareh: Hub Overlay -> Search Bar -> Secondary Screen back to Home
+    BackHandler(enabled = isHubMenuOpen || showSearchBar || activeDestination != HubDestination.HOME) {
+        when {
+            isHubMenuOpen -> isHubMenuOpen = false
+            showSearchBar -> showSearchBar = false
+            else -> activeDestination = HubDestination.HOME
         }
     }
 
-    fun navigateToWebsitePage(page: WebsitePage) {
-        val target = websiteNavTabs.firstOrNull { it.websitePage == page } ?: AppDestination.Profile
-        navigateToRoute(target.route)
+    fun navigateTo(destination: HubDestination) {
+        activeDestination = destination
+        isHubMenuOpen = false
+        if (destination != HubDestination.HOME) {
+            showSearchBar = false
+        }
+    }
+
+    fun jumpToHomeSection(page: WebsitePage) {
+        viewModel.selectWebsitePage(page)
+        activeDestination = HubDestination.HOME
+        isHubMenuOpen = false
+        scrollTargetSection = page
     }
 
     fun runSearch() {
         val match = viewModel.findPageForSearchQuery(searchQuery)
         if (match != null) {
-            navigateToWebsitePage(match)
+            jumpToHomeSection(match)
             showSearchBar = false
         } else {
             scope.launch {
@@ -414,19 +333,19 @@ private fun PortfolioAppShell(
         )
     }
 
-    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        val useRail = maxWidth >= 780.dp
-
+    Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
             containerColor = MaterialTheme.colorScheme.background,
             contentWindowInsets = WindowInsets.safeDrawing,
             snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
             floatingActionButton = {
-                // Floating ✦ AI Launcher matching .ai-chat-launcher on the website
-                if (currentRoute != AppDestination.Gemini.route) {
+                val showFab = !isHubMenuOpen &&
+                    activeDestination != HubDestination.GEMINI_AI &&
+                    activeDestination != HubDestination.WEB_VIEW
+                if (showFab) {
                     Surface(
-                        onClick = { navigateToRoute(AppDestination.Gemini.route) },
+                        onClick = { navigateTo(HubDestination.GEMINI_AI) },
                         shape = RoundedCornerShape(30.dp),
                         shadowElevation = 8.dp,
                         color = Color.Transparent,
@@ -466,32 +385,30 @@ private fun PortfolioAppShell(
             },
             topBar = {
                 Column {
-                    WebsiteHeaderBar(
-                        isEnglish = isEnglish,
-                        useDarkTheme = useDarkTheme,
-                        currentRoute = currentRoute,
-                        unreadCount = uiState.unreadNotificationsCount,
-                        onBrandClick = { navigateToRoute(AppDestination.Profile.route) },
-                        onToggleSearch = { showSearchBar = !showSearchBar },
-                        onToggleTheme = { viewModel.setDarkMode(!useDarkTheme) },
-                        onToggleLanguage = {
-                            viewModel.setLanguage(
-                                if (isEnglish) SiteLanguage.FA else SiteLanguage.EN
-                            )
-                        },
-                        onOpenNotifications = { showNotificationsDialog = true },
-                        onOpenGuide = { navigateToRoute(AppDestination.Guide.route) },
-                        onOpenSettings = { navigateToRoute(AppDestination.Settings.route) },
-                        onOpenWebPreview = {
-                            val next = if (currentRoute == AppDestination.WebPreview.route)
-                                AppDestination.Profile.route
-                            else AppDestination.WebPreview.route
-                            navigateToRoute(next)
-                        }
-                    )
+                    if (activeDestination == HubDestination.HOME) {
+                        HomeTopHeaderBar(
+                            isEnglish = isEnglish,
+                            useDarkTheme = useDarkTheme,
+                            unreadCount = uiState.unreadNotificationsCount,
+                            onBrandClick = { jumpToHomeSection(WebsitePage.PROFILE) },
+                            onToggleSearch = { showSearchBar = !showSearchBar },
+                            onToggleTheme = { viewModel.setDarkMode(!useDarkTheme) },
+                            onOpenMenu = { isHubMenuOpen = true }
+                        )
+                    } else {
+                        SecondaryScreenHeader(
+                            title = destinationTitle(activeDestination, isEnglish),
+                            isEnglish = isEnglish,
+                            useDarkTheme = useDarkTheme,
+                            unreadCount = uiState.unreadNotificationsCount,
+                            onBack = { activeDestination = HubDestination.HOME },
+                            onToggleTheme = { viewModel.setDarkMode(!useDarkTheme) },
+                            onOpenMenu = { isHubMenuOpen = true }
+                        )
+                    }
 
-                    // Collapsible Local Search Bar
-                    AnimatedVisibility(visible = showSearchBar) {
+                    // Collapsible Local Search Bar (only on Home screen)
+                    AnimatedVisibility(visible = activeDestination == HubDestination.HOME && showSearchBar) {
                         Surface(
                             color = MaterialTheme.colorScheme.surface,
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
@@ -509,7 +426,7 @@ private fun PortfolioAppShell(
                                     singleLine = true,
                                     placeholder = {
                                         Text(
-                                            if (isEnglish) "Search this site..." else "جستجو در بخش‌های سایت...",
+                                            if (isEnglish) "Jump to a section..." else "جستجو و پرش به بخش...",
                                             style = MaterialTheme.typography.bodySmall
                                         )
                                     },
@@ -539,15 +456,6 @@ private fun PortfolioAppShell(
                                 }
                             }
                         }
-                    }
-
-                    // Exact 8 Website Navigation Tabs Bar (<nav class="main-nav">)
-                    if (!useRail) {
-                        WebsiteTabStrip(
-                            isEnglish = isEnglish,
-                            currentRoute = currentRoute,
-                            onSelectTab = { navigateToRoute(it.route) }
-                        )
                     }
 
                     // Play Flexible Update Install Banner
@@ -588,151 +496,122 @@ private fun PortfolioAppShell(
                 }
             }
         ) { innerPadding ->
-            Row(
+            Crossfade(
+                targetState = activeDestination,
+                animationSpec = tween(if (reducedMotion) 0 else 180),
+                label = "hub_destination_transition",
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
-            ) {
-                if (useRail) {
-                    NavigationRail(
-                        modifier = Modifier
-                            .fillMaxHeight()
-                            .verticalScroll(rememberScrollState()),
-                        containerColor = MaterialTheme.colorScheme.surface
-                    ) {
-                        railDestinations.forEach { dest ->
-                            val selected = currentRoute == dest.route
-                            val label = if (isEnglish) dest.labelEn else dest.labelFa
-                            NavigationRailItem(
-                                selected = selected,
-                                onClick = { navigateToRoute(dest.route) },
-                                icon = {
-                                    Icon(
-                                        imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                                        contentDescription = label
-                                    )
-                                },
-                                label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                            )
-                        }
-                    }
-                }
+            ) { destination ->
+                when (destination) {
+                    HubDestination.HOME -> HomeScreen(
+                        uiState = uiState,
+                        playUpdateState = playUpdateState,
+                        scrollTarget = scrollTargetSection,
+                        onScrollTargetConsumed = { scrollTargetSection = null },
+                        onCheckPlayUpdate = onCheckPlayUpdate,
+                        onInstallDownloadedUpdate = onInstallDownloadedUpdate,
+                        onRefreshRepos = { viewModel.refreshGitHubRepos() },
+                        onOpenGemini = { navigateTo(HubDestination.GEMINI_AI) }
+                    )
 
-                NavHost(
-                    navController = navController,
-                    startDestination = AppDestination.Profile.route,
-                    modifier = Modifier.weight(1f),
-                    enterTransition = {
-                        if (reducedMotion) EnterTransition.None else fadeIn(tween(180))
-                    },
-                    exitTransition = {
-                        if (reducedMotion) ExitTransition.None else fadeOut(tween(140))
-                    }
-                ) {
-                    composable(AppDestination.Profile.route) {
-                        ProfileScreen(
-                            uiState = uiState,
-                            playUpdateState = playUpdateState,
-                            onCheckPlayUpdate = onCheckPlayUpdate,
-                            onInstallDownloadedUpdate = onInstallDownloadedUpdate,
-                            onNavigateTab = { navigateToWebsitePage(it) },
-                            onOpenGemini = { navigateToRoute(AppDestination.Gemini.route) }
-                        )
-                    }
-                    composable(AppDestination.Education.route) {
-                        EducationScreen(uiState = uiState)
-                    }
-                    composable(AppDestination.Experience.route) {
-                        ExperienceScreen(uiState = uiState)
-                    }
-                    composable(AppDestination.Projects.route) {
-                        ProjectsScreen(
-                            uiState = uiState,
-                            onRefreshRepos = { viewModel.refreshGitHubRepos() }
-                        )
-                    }
-                    composable(AppDestination.Skills.route) {
-                        SkillsScreen(uiState = uiState)
-                    }
-                    composable(AppDestination.Research.route) {
-                        ResearchScreen(uiState = uiState)
-                    }
-                    composable(AppDestination.Publications.route) {
-                        PublicationsScreen(uiState = uiState)
-                    }
-                    composable(AppDestination.Contact.route) {
-                        ContactScreen(
-                            uiState = uiState,
-                            onOpenGemini = { navigateToRoute(AppDestination.Gemini.route) }
-                        )
-                    }
-                    composable(AppDestination.WebPreview.route) {
-                        WebsiteScreen(
-                            uiState = uiState,
-                            useDarkTheme = useDarkTheme,
-                            onOpenPageTab = { navigateToWebsitePage(it) },
-                            onToggleSourceMode = { viewModel.toggleSourceMode() },
-                            onReload = { viewModel.reloadWebsite() },
-                            onProgressChange = { viewModel.updateWebProgress(it) }
-                        )
-                    }
-                    composable(AppDestination.Gemini.route) {
-                        GeminiAssistantScreen(
-                            uiState = uiState,
-                            onSendPrompt = { viewModel.askGemini(it) },
-                            onClearChat = { viewModel.clearAiConversation() }
-                        )
-                    }
-                    composable(AppDestination.Guide.route) {
-                        GuideScreen(
-                            uiState = uiState,
-                            onOpenProfileTab = { navigateToRoute(AppDestination.Profile.route) },
-                            onOpenWebPreview = { navigateToRoute(AppDestination.WebPreview.route) },
-                            onOpenGeminiTab = { navigateToRoute(AppDestination.Gemini.route) }
-                        )
-                    }
-                    composable(AppDestination.Settings.route) {
-                        SettingsScreen(
-                            uiState = uiState,
-                            playUpdateState = playUpdateState,
-                            onCheckPlayUpdate = onCheckPlayUpdate,
-                            onInstallDownloadedUpdate = onInstallDownloadedUpdate,
-                            onOpenGeminiTab = { navigateToRoute(AppDestination.Gemini.route) },
-                            onSetSourceMode = { viewModel.setSourceMode(it) },
-                            onSetLanguage = { viewModel.setLanguage(it) },
-                            onSetDarkMode = { viewModel.setDarkMode(it) },
-                            onSetFollowSystem = { viewModel.setFollowSystemTheme(it) },
-                            onSetDynamicColors = { viewModel.setDynamicColors(it) },
-                            onSetEnableJs = { viewModel.setEnableJavaScript(it) },
-                            onSetAutoSyncRepos = { viewModel.setAutoSyncRepos(it) },
-                            onSetReducedMotion = { viewModel.setReducedMotion(it) },
-                            onSetFontSizeSp = { viewModel.setFontSizeSp(it) },
-                            onSetHeadingScale = { viewModel.setHeadingScalePercent(it) },
-                            onSetLineHeight = { viewModel.setLineHeightRatio(it) },
-                            onSetHighContrast = { viewModel.setHighContrast(it) },
-                            onResetSettings = { viewModel.resetSettings() }
-                        )
-                    }
+                    HubDestination.WEB_VIEW -> WebsiteScreen(
+                        uiState = uiState,
+                        useDarkTheme = useDarkTheme,
+                        onOpenPageTab = { jumpToHomeSection(it) },
+                        onToggleSourceMode = { viewModel.toggleSourceMode() },
+                        onReload = { viewModel.reloadWebsite() },
+                        onProgressChange = { viewModel.updateWebProgress(it) }
+                    )
+
+                    HubDestination.GEMINI_AI -> GeminiAssistantScreen(
+                        uiState = uiState,
+                        onSendPrompt = { viewModel.askGemini(it) },
+                        onClearChat = { viewModel.clearAiConversation() }
+                    )
+
+                    HubDestination.GUIDE -> GuideScreen(
+                        uiState = uiState,
+                        onOpenHome = { navigateTo(HubDestination.HOME) },
+                        onOpenWebPreview = { navigateTo(HubDestination.WEB_VIEW) },
+                        onOpenGeminiTab = { navigateTo(HubDestination.GEMINI_AI) },
+                        onOpenSettings = { navigateTo(HubDestination.SETTINGS) }
+                    )
+
+                    HubDestination.ABOUT -> AboutScreen(
+                        uiState = uiState,
+                        playUpdateState = playUpdateState,
+                        onCheckPlayUpdate = onCheckPlayUpdate,
+                        onInstallDownloadedUpdate = onInstallDownloadedUpdate,
+                        onOpenGemini = { navigateTo(HubDestination.GEMINI_AI) },
+                        onOpenWebView = { navigateTo(HubDestination.WEB_VIEW) }
+                    )
+
+                    HubDestination.SETTINGS -> SettingsScreen(
+                        uiState = uiState,
+                        playUpdateState = playUpdateState,
+                        onCheckPlayUpdate = onCheckPlayUpdate,
+                        onInstallDownloadedUpdate = onInstallDownloadedUpdate,
+                        onMarkAllNotificationsRead = { viewModel.markAllNotificationsRead() },
+                        onOpenGeminiTab = { navigateTo(HubDestination.GEMINI_AI) },
+                        onSetSourceMode = { viewModel.setSourceMode(it) },
+                        onSetLanguage = { viewModel.setLanguage(it) },
+                        onSetDarkMode = { viewModel.setDarkMode(it) },
+                        onSetFollowSystem = { viewModel.setFollowSystemTheme(it) },
+                        onSetDynamicColors = { viewModel.setDynamicColors(it) },
+                        onSetEnableJs = { viewModel.setEnableJavaScript(it) },
+                        onSetAutoSyncRepos = { viewModel.setAutoSyncRepos(it) },
+                        onSetReducedMotion = { viewModel.setReducedMotion(it) },
+                        onSetFontSizeSp = { viewModel.setFontSizeSp(it) },
+                        onSetHeadingScale = { viewModel.setHeadingScalePercent(it) },
+                        onSetLineHeight = { viewModel.setLineHeightRatio(it) },
+                        onSetHighContrast = { viewModel.setHighContrast(it) },
+                        onResetSettings = { viewModel.resetSettings() }
+                    )
                 }
             }
         }
+
+        // Full-screen 2x3 Zaban-Eshareh Hub Menu Overlay
+        HubMenuOverlay(
+            visible = isHubMenuOpen,
+            isEnglish = isEnglish,
+            darkTheme = useDarkTheme,
+            activeDestination = activeDestination,
+            unreadNotificationsCount = uiState.unreadNotificationsCount,
+            onSelectDestination = { navigateTo(it) },
+            onToggleTheme = { viewModel.setDarkMode(!useDarkTheme) },
+            onToggleLanguage = {
+                viewModel.setLanguage(if (isEnglish) SiteLanguage.FA else SiteLanguage.EN)
+            },
+            onOpenNotifications = {
+                isHubMenuOpen = false
+                showNotificationsDialog = true
+            },
+            onClose = { isHubMenuOpen = false }
+        )
     }
 }
 
+private fun destinationTitle(destination: HubDestination, isEnglish: Boolean): String = when (destination) {
+    HubDestination.HOME -> if (isEnglish) "Home" else "صفحه اصلی"
+    HubDestination.WEB_VIEW -> if (isEnglish) "Web View" else "نمای وب"
+    HubDestination.GEMINI_AI -> if (isEnglish) "Gemini AI" else "دستیار جمنای"
+    HubDestination.GUIDE -> if (isEnglish) "Guide" else "راهنما"
+    HubDestination.ABOUT -> if (isEnglish) "About" else "درباره ما"
+    HubDestination.SETTINGS -> if (isEnglish) "Settings" else "تنظیمات"
+}
+
 @Composable
-private fun WebsiteHeaderBar(
+private fun HomeTopHeaderBar(
     isEnglish: Boolean,
     useDarkTheme: Boolean,
-    currentRoute: String?,
     unreadCount: Int,
     onBrandClick: () -> Unit,
     onToggleSearch: () -> Unit,
     onToggleTheme: () -> Unit,
-    onToggleLanguage: () -> Unit,
-    onOpenNotifications: () -> Unit,
-    onOpenGuide: () -> Unit,
-    onOpenSettings: () -> Unit,
-    onOpenWebPreview: () -> Unit
+    onOpenMenu: () -> Unit
 ) {
     val versionNatural = if (isEnglish) BuildConfig.VERSION_NAME else BuildConfig.VERSION_NAME.toPersianDigits()
 
@@ -748,7 +627,6 @@ private fun WebsiteHeaderBar(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                // Brand (Logo + Title + Subtitle + natural version badge)
                 Surface(
                     onClick = onBrandClick,
                     color = Color.Transparent,
@@ -765,7 +643,7 @@ private fun WebsiteHeaderBar(
                             painter = painterResource(id = R.drawable.ic_website_logo),
                             contentDescription = if (isEnglish) "Website logo" else "لوگوی وب‌سایت",
                             modifier = Modifier
-                                .size(34.dp)
+                                .size(36.dp)
                                 .clip(RoundedCornerShape(10.dp))
                         )
                         Spacer(modifier = Modifier.width(8.dp))
@@ -795,7 +673,7 @@ private fun WebsiteHeaderBar(
                                 }
                             }
                             Text(
-                                text = if (isEnglish) "EE · Energy · Software" else "مهندسی برق · انرژی · نرم‌افزار",
+                                text = if (isEnglish) "Power Systems · Solar · Android" else "سیستم‌های قدرت · خورشیدی · اندروید",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -805,11 +683,7 @@ private fun WebsiteHeaderBar(
                     }
                 }
 
-                // Header Controls Row mirroring website .header-controls
-                Row(
-                    modifier = Modifier.horizontalScroll(rememberScrollState()),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(
                         onClick = onToggleSearch,
                         modifier = Modifier.testTag("header_search_btn")
@@ -817,10 +691,9 @@ private fun WebsiteHeaderBar(
                         Icon(
                             imageVector = Icons.Rounded.Search,
                             contentDescription = if (isEnglish) "Search" else "جستجو",
-                            modifier = Modifier.size(20.dp)
+                            modifier = Modifier.size(21.dp)
                         )
                     }
-
                     IconButton(
                         onClick = onToggleTheme,
                         modifier = Modifier.testTag("header_theme_btn")
@@ -829,93 +702,14 @@ private fun WebsiteHeaderBar(
                             imageVector = if (useDarkTheme) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
                             contentDescription = if (isEnglish) "Toggle theme" else "تغییر پوسته",
                             tint = if (useDarkTheme) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(20.dp)
+                            modifier = Modifier.size(21.dp)
                         )
                     }
-
-                    IconButton(
-                        onClick = onToggleLanguage,
-                        modifier = Modifier.testTag("header_lang_btn")
-                    ) {
-                        Text(
-                            text = if (isEnglish) "فا" else "EN",
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Black,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    }
-
-                    IconButton(
-                        onClick = onOpenNotifications,
-                        modifier = Modifier.testTag("header_notifications_btn")
-                    ) {
-                        Box {
-                            Icon(
-                                imageVector = Icons.Outlined.Notifications,
-                                contentDescription = if (isEnglish) "Notifications" else "اعلان‌ها",
-                                modifier = Modifier.size(20.dp)
-                            )
-                            if (unreadCount > 0) {
-                                Box(
-                                    modifier = Modifier
-                                        .align(Alignment.TopEnd)
-                                        .offset(x = 5.dp, y = (-4).dp)
-                                        .size(16.dp)
-                                        .clip(CircleShape)
-                                        .background(BadgeRed),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text(
-                                        text = if (isEnglish) unreadCount.toString() else unreadCount.toString().toPersianDigits(),
-                                        color = Color.White,
-                                        fontSize = 9.sp,
-                                        fontWeight = FontWeight.Black
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    IconButton(
-                        onClick = onOpenWebPreview,
-                        modifier = Modifier.testTag("header_web_btn")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Language,
-                            contentDescription = if (isEnglish) "Web preview" else "نمای وب",
-                            tint = if (currentRoute == AppDestination.WebPreview.route)
-                                MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-
-                    IconButton(
-                        onClick = onOpenGuide,
-                        modifier = Modifier.testTag("header_guide_btn")
-                    ) {
-                        Icon(
-                            imageVector = if (currentRoute == AppDestination.Guide.route)
-                                Icons.Rounded.AutoStories else Icons.Outlined.AutoStories,
-                            contentDescription = if (isEnglish) "Guide" else "راهنما",
-                            tint = if (currentRoute == AppDestination.Guide.route)
-                                MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-
-                    IconButton(
-                        onClick = onOpenSettings,
-                        modifier = Modifier.testTag("header_settings_btn")
-                    ) {
-                        Icon(
-                            imageVector = if (currentRoute == AppDestination.Settings.route)
-                                Icons.Rounded.Settings else Icons.Outlined.Settings,
-                            contentDescription = if (isEnglish) "Settings" else "تنظیمات",
-                            tint = if (currentRoute == AppDestination.Settings.route)
-                                MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
+                    MenuIconButton(
+                        unreadCount = unreadCount,
+                        isEnglish = isEnglish,
+                        onClick = onOpenMenu
+                    )
                 }
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -924,63 +718,98 @@ private fun WebsiteHeaderBar(
 }
 
 @Composable
-private fun WebsiteTabStrip(
+private fun SecondaryScreenHeader(
+    title: String,
     isEnglish: Boolean,
-    currentRoute: String?,
-    onSelectTab: (AppDestination) -> Unit
+    useDarkTheme: Boolean,
+    unreadCount: Int,
+    onBack: () -> Unit,
+    onToggleTheme: () -> Unit,
+    onOpenMenu: () -> Unit
 ) {
     Surface(
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
-        modifier = Modifier.fillMaxWidth()
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
+        tonalElevation = 2.dp
     ) {
         Column {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = 8.dp),
+                    .padding(horizontal = 4.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(2.dp)
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                websiteNavTabs.forEach { tab ->
-                    val selected = currentRoute == tab.route
-                    val label = if (isEnglish) tab.labelEn else tab.labelFa
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .clip(RoundedCornerShape(10.dp))
-                            .clickable { onSelectTab(tab) }
-                            .padding(horizontal = 12.dp, vertical = 10.dp)
-                            .testTag("nav_tab_${tab.route}")
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(
+                        onClick = onBack,
+                        modifier = Modifier.testTag("secondary_back_btn")
                     ) {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = if (selected) FontWeight.Black else FontWeight.SemiBold,
-                            color = if (selected) MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Box(
-                            modifier = Modifier
-                                .height(3.dp)
-                                .width(if (selected) 28.dp else 0.dp)
-                                .clip(RoundedCornerShape(3.dp))
-                                .background(
-                                    Brush.horizontalGradient(
-                                        listOf(
-                                            MaterialTheme.colorScheme.primary,
-                                            MaterialTheme.colorScheme.secondary
-                                        )
-                                    )
-                                )
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            contentDescription = if (isEnglish) "Back to home" else "بازگشت به صفحه اصلی"
                         )
                     }
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(
+                        onClick = onToggleTheme,
+                        modifier = Modifier.testTag("secondary_theme_btn")
+                    ) {
+                        Icon(
+                            imageVector = if (useDarkTheme) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
+                            contentDescription = if (isEnglish) "Toggle theme" else "تغییر پوسته",
+                            tint = if (useDarkTheme) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(21.dp)
+                        )
+                    }
+                    MenuIconButton(
+                        unreadCount = unreadCount,
+                        isEnglish = isEnglish,
+                        onClick = onOpenMenu
+                    )
                 }
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        }
+    }
+}
+
+@Composable
+private fun MenuIconButton(
+    unreadCount: Int,
+    isEnglish: Boolean,
+    onClick: () -> Unit
+) {
+    IconButton(
+        onClick = onClick,
+        modifier = Modifier.testTag("header_menu_btn")
+    ) {
+        Box {
+            Icon(
+                imageVector = Icons.Rounded.Menu,
+                contentDescription = if (isEnglish) "Open menu" else "باز کردن منو",
+                modifier = Modifier.size(24.dp)
+            )
+            if (unreadCount > 0) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .offset(x = 3.dp, y = (-2).dp)
+                        .size(9.dp)
+                        .clip(CircleShape)
+                        .background(BadgeRed)
+                )
+            }
         }
     }
 }
