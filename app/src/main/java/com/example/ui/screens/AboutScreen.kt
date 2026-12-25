@@ -82,21 +82,21 @@ fun AboutScreen(
 
     val highlights = if (isEnglish) {
         listOf(
-            "Unified scrollable Home screen with all 8 portfolio sections — zero tab bars.",
-            "Full-screen 2×3 colorful Hub Menu inspired by the Zaban-Eshareh app layout.",
-            "Settings organized cleanly into 5 expandable accordion folders.",
-            "Synced with the latest EngAliAmrollahi.github.io website source, photos, and solar-pylon branding.",
-            "Built-in Gemini AI assistant powered by Firebase AI Logic with no mandatory Google Sign-In.",
-            "Google Play Flexible In-App Updates with natural integer version numbering (Version $versionNatural)."
+            "Fixed launcher & in-app icon unification: adaptive icon now uses the rich solar & cooling tower artwork on its exact #000329 background.",
+            "Fixed top header overlap with Android status bar clock, notification icons, and display cutouts.",
+            "Unified scrollable Home screen with all 8 portfolio sections — zero tab bars (Zaban-Eshareh layout).",
+            "Fixed RTL bidirectional order for technical metrics like 10 MW in Persian mode.",
+            "Settings organized cleanly into 5 expandable accordion folders with 2×3 Hub Menu.",
+            "Gemini AI via Firebase AI Logic (no mandatory login) and Google Play Flexible Updates (Version $versionNatural)."
         )
     } else {
         listOf(
-            "حذف کامل نوار تب‌ها و تجمیع همه ۸ بخش رزومه و پورتفولیو در یک صفحه اصلی یکپارچه.",
-            "منوی اصلی تمام‌صفحه ۲×۳ با آیکون‌های رنگی دقیقاً الهام‌گرفته از برنامه زبان اشاره.",
-            "دسته‌بندی مرتب تنظیمات در ۵ پوشه بازشو (آکاردئونی) مجزا.",
-            "همگام‌سازی کامل با آخرین سورس و تصاویر واقعی وب‌سایت EngAliAmrollahi.github.io و لوگوی جدید.",
+            "رفع مغایرت آیکون لانچر با سورس برنامه: آیکون تطبیقی اندروید اکنون دقیقاً از تصویر اصلی پنل خورشیدی و برج خنک‌کننده روی پس‌زمینه همرنگ (#000329) استفاده می‌کند.",
+            "رفع تداخل سربرگ برنامه با ساعت، آیکون‌های نوتیفیکیشن، باتری و بریدگی صفحه‌نمایش گوشی.",
+            "اصلاح نمایش عبارت‌های فنی مانند 10 MW در چیدمان راست‌به‌چپ فارسی.",
+            "حفظ صفحه اصلی یکپارچه بدون تب، منوی تمام‌صفحه ۲×۳ و ۵ پوشه بازشوی تنظیمات مشابه زبان اشاره.",
             "دستیار هوش مصنوعی Gemini مبتنی بر Firebase AI Logic بدون نیاز به ورود اجباری گوگل.",
-            "پشتیبانی از آپدیت کم‌حجم گوگل‌پلی (Flexible Update) و شماره‌گذاری با اعداد طبیعی (نسخه $versionNatural)."
+            "شماره‌گذاری طبیعی نسخه‌ها (نسخه $versionNatural) و پشتیبانی از آپدیت کم‌حجم گوگل‌پلی."
         )
     }
 

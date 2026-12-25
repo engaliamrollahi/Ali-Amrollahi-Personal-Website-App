@@ -287,7 +287,7 @@ fun PowerHeroSection(
 private fun CompactMetric(value: String, label: String, modifier: Modifier = Modifier) {
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
-            text = value,
+            text = "\u2066$value\u2069",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Black,
             color = MaterialTheme.colorScheme.primary

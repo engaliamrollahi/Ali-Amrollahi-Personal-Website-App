@@ -1,52 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="128"
-    android:viewportHeight="128">
-    <group
-        android:pivotX="64"
-        android:pivotY="64"
-        android:scaleX="0.72"
-        android:scaleY="0.72">
-        <!-- Golden Sun rays -->
-        <path
-            android:pathData="M35,17v7M35,55v7M12,40h7M51,40h7M19,24l5,5M46,51l5,5M19,56l5,-5M46,29l5,-5"
-            android:strokeColor="#FBBF24"
-            android:strokeWidth="3.8"
-            android:strokeLineCap="round" />
-        <!-- Golden Sun -->
-        <path
-            android:fillColor="#F5A900"
-            android:pathData="M35,24a16,16 0 1,0 0,32a16,16 0 1,0 0,-32z" />
-        <!-- Blue Solar Panel -->
-        <path
-            android:fillColor="#1975FF"
-            android:pathData="M18,76 L66,54 L92,70 L44,93 Z"
-            android:strokeColor="#BDE5FF"
-            android:strokeWidth="2.2" />
-        <path
-            android:pathData="M30,70 L56,84M42,64 L68,78M54,59 L80,73M34,69 L25,79M48,63 L39,85M62,58 L53,90M76,62 L67,84"
-            android:strokeColor="#CDEBFF"
-            android:strokeWidth="1.6" />
-        <!-- Silver Electrical Pylon -->
-        <path
-            android:pathData="M84,30 L67,87M84,30 L103,87M73,66h22M77,52h14M70,78h29M74,47 L84,30 L95,47M77,52l7,14 8,-14M73,66l11,21 11,-21"
-            android:strokeColor="#E2E8F0"
-            android:strokeWidth="3"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round" />
-        <!-- Golden Power Arc -->
-        <path
-            android:pathData="M17,103c18,9 48,10 75,-1"
-            android:strokeColor="#FFCA24"
-            android:strokeWidth="4.2"
-            android:strokeLineCap="round" />
-        <path
-            android:pathData="M91,94 L100,102 L89,106"
-            android:strokeColor="#FFC629"
-            android:strokeWidth="3.2"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round" />
-    </group>
-</vector>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="66dp"
+        android:height="66dp"
+        android:drawable="@drawable/ic_launcher_art"
+        android:gravity="center" />
+</layer-list>

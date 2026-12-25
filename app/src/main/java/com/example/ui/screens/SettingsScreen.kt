@@ -132,9 +132,9 @@ fun SettingsScreen(
                     titlePrefix = if (isEnglish) "Settings &" else "تنظیمات و",
                     titleHighlight = if (isEnglish) "Preferences" else "سفارشی‌سازی",
                     subtitle = if (isEnglish)
-                        "Every option is neatly grouped into its own expandable folder (Version $versionNatural)."
+                        "Every option is neatly grouped into 5 expandable folders with full status-bar & cutout safe layout (Version $versionNatural)."
                     else
-                        "همه تنظیمات دقیقاً مانند برنامه زبان اشاره در پوشه‌های بازشوی اختصاصی مرتب شده‌اند (نسخه $versionNatural)."
+                        "همه تنظیمات در ۵ پوشه بازشوی اختصاصی مرتب شده‌اند و نمایش تمام‌صفحه با فاصله ایمن از نوار اعلان تنظیم شده است (نسخه $versionNatural)."
                 )
             }
 
@@ -384,9 +384,9 @@ fun SettingsScreen(
                 ) {
                     Text(
                         text = if (isEnglish)
-                            "Natural integer versioning is active (Version $versionNatural, Build $buildNatural). Google Play Flexible In-App Updates download small deltas in the background."
+                            "Natural integer versioning is active (Version $versionNatural, Build $buildNatural). Adaptive icon, in-app logo, and status-bar safe insets are unified."
                         else
-                            "شماره‌گذاری نسخه با اعداد طبیعی فعال است (نسخه $versionNatural، کد ساخت $buildNatural). به‌روزرسانی کم‌حجم گوگل‌پلی (Flexible Update) در پس‌زمینه بررسی و دریافت می‌شود.",
+                            "شماره‌گذاری نسخه با اعداد طبیعی فعال است (نسخه $versionNatural، کد ساخت $buildNatural). آیکون اصلی برنامه، لوگو و فاصله ایمن نوار وضعیت گوشی یکپارچه و اصلاح شده‌اند.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

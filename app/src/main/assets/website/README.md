@@ -1,16 +1,17 @@
-# وب‌سایت شخصی علی امراللهی
+# Ali Amrollahi — Personal Portfolio
 
-رزومه و نمونه‌کارهای مهندسی برق، سیستم‌های قدرت، نیروگاه‌های خورشیدی و سیکل ترکیبی، پژوهش دانشگاهی و پروژه‌های نرم‌افزاری.
+A responsive bilingual portfolio for electrical power systems, solar energy, research, and software development.
 
-## انتشار در GitHub Pages
-1. محتویات ZIP را در ریشه مخزن `engaliamrollahi.github.io` استخراج کنید.
-2. تغییرات را روی شاخه `main` بارگذاری کنید.
-3. در تنظیمات GitHub Pages، شاخه `main` و پوشه ریشه را انتخاب کنید.
+## Sections
+- Profile, education, and professional experience
+- Solar power plant operations and power systems
+- Projects, skills, academic research, and publications
+- Professional communication and contact
+- Persian/English language switch and light/dark themes
+- Search, notifications, display settings, and motion effects
+- Optional Firebase sign-in and Gemini chat integration
 
-## ساختار فایل‌ها
-- `index.html` — صفحه اصلی و رزومه
-- `assets/css/style.css` — طراحی واکنش‌گرا، انیمیشن‌ها و تم روشن/تاریک
-- `assets/js/script.js` — منوی موبایل، تغییر زبان و پوسته، افکت‌های حرکتی
-- `assets/images/` — آیکون‌ها و تصویرسازی‌های محلی
+## Publish
+This package includes `index.html` at the repository root for GitHub Pages. Upload the contents of this ZIP to the root of your repository and enable GitHub Pages from `main` / root. `Setup.txt` contains the configuration checklist.
 
-پیش‌نمایش کارت‌های GitHub از سرویس Open Graph خود GitHub بارگیری می‌شود؛ برای دیدن آن‌ها اتصال اینترنت لازم است.
+Firebase sign-in, Firestore chat history, and Gemini require your own Firebase project configuration; credentials are intentionally not fabricated or embedded.

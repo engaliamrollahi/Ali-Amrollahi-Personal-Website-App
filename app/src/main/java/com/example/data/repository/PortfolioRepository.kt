@@ -535,12 +535,12 @@ class PortfolioRepository {
         SiteNotification(
             id = "notif1",
             symbol = "✦",
-            titleFa = "به وب‌سایت شخصی خوش آمدید",
-            titleEn = "Welcome to the personal website",
-            messageFa = "از بخش پروژه‌ها و مهارت‌ها دیدن کنید.",
-            messageEn = "Explore the Projects and Skills sections.",
-            metaFa = "اعلان محلی · همین حالا",
-            metaEn = "Local notification · Just now"
+            titleFa = "به‌روزرسانی نسخه ۱۲",
+            titleEn = "Version 12 Update",
+            messageFa = "آیکون اصلی برنامه یکپارچه شد و تداخل سربرگ با نوار ساعت و اعلان گوشی به‌طور کامل برطرف گردید.",
+            messageEn = "Adaptive launcher icon unified and top header overlap with status bar fixed.",
+            metaFa = "اعلان محلی · نسخه ۱۲",
+            metaEn = "Local notification · Version 12"
         ),
         SiteNotification(
             id = "notif2",
@@ -557,38 +557,38 @@ class PortfolioRepository {
     val guideSections: List<GuideSection> = listOf(
         GuideSection(
             id = "gd1",
-            badgeFa = "نسخه ۱۰ · الگوی زبان اشاره",
-            badgeEn = "Version 10 · Zaban-Eshareh Layout",
-            titleFa = "حذف کامل تب‌ها و یکپارچه‌سازی در صفحه اصلی",
-            titleEn = "Tabs Removed — Unified Single-Page Home",
-            summaryFa = "در نسخه ۱۰ مطابق ساختار اپلیکیشن زبان اشاره، تمام تب‌های افقی حذف شده و کل محتوای رزومه، تحصیلات، سوابق نیروگاهی، ۱۱ پروژه، مهارت‌ها، پژوهش، نمودار تعاملی، مقالات و تماس در یک صفحه اصلی روان و یکپارچه گردآوری شده است.",
-            summaryEn = "Version 10 removes the tab bar following the Zaban-Eshareh architecture, bringing all 8 portfolio sections into one smooth scrollable Home screen.",
+            badgeFa = "نسخه ۱۲ · اصلاح نمایش و آیکون",
+            badgeEn = "Version 12 · Display & Icon Fixes",
+            titleFa = "رفع تداخل نوار ساعت و یکپارچه‌سازی آیکون اصلی",
+            titleEn = "Safe Status-Bar Padding & Unified Adaptive Icon",
+            summaryFa = "در نسخه ۱۲، سربرگ برنامه و تمام صفحات فرعی با فاصله ایمن زیر نوار ساعت، اعلان‌ها و بریدگی دوربین گوشی قرار گرفته‌اند و آیکون تطبیقی لانچر دقیقاً مطابق تصویر اصلی پنل خورشیدی و برج خنک‌کننده تنظیم شده است.",
+            summaryEn = "Version 12 adds proper safe-drawing top and cutout insets so the header sits cleanly below the status bar, and updates the adaptive launcher icon to match the exact solar & cooling tower artwork.",
             stepsFa = listOf(
-                "کافی است در صفحه اصلی به پایین اسکرول کنید تا تمام بخش‌ها (از معرفی و پرتره تا تماس و پاورقی) را ببینید.",
-                "با لمس هر یک از سه کارت سریع زیر سربرگ یا استفاده از جستجو، صفحه به‌صورت نرم به همان بخش اسکرول می‌شود.",
-                "شماره‌گذاری نسخه به‌صورت عدد طبیعی (نسخه ۱۰) و کد ساخت ۱۰ روی گوگل‌پلی همگام‌سازی شده است."
+                "پس‌زمینه سربرگ تا زیر نوار وضعیت امتداد می‌یابد تا ظاهر مدرن تمام‌صفحه حفظ شود و نوشته‌ها روی ساعت یا باتری نیفتند.",
+                "آیکون صفحه اصلی گوشی و لوگوی داخل سربرگ اکنون از یک منبع تصویر واحد با پس‌زمینه همرنگ (#000329) استفاده می‌کنند.",
+                "شماره‌گذاری نسخه به‌صورت عدد طبیعی (نسخه ۱۲، کد ساخت ۱۲) ثبت شده است."
             ),
             stepsEn = listOf(
-                "Scroll down the unified Home screen to browse Profile, Education, Experience, Projects, Skills, Research, Chart, Publications, and Contact.",
-                "Tap any quick feature card or use Search to jump smoothly to that section.",
-                "Natural integer versioning continues at Version 10 (versionCode = 10)."
+                "The header surface extends edge-to-edge while logo, title, and buttons sit cleanly below the status bar.",
+                "Both the home-screen adaptive icon and the in-app header logo use the exact same solar & cooling tower artwork on #000329.",
+                "Natural integer versioning continues at Version 12 (versionCode = 12)."
             )
         ),
         GuideSection(
             id = "gd2",
-            badgeFa = "منوی اصلی ۲×۳",
-            badgeEn = "2×3 Hub Menu",
-            titleFa = "منوی تمام‌صفحه آیکونی و دکمه‌های سریع",
-            titleEn = "Full-Screen Icon Grid Menu & Quick Chips",
-            summaryFa = "دکمه منو (≡) در نوار بالا یک منوی شیشه‌ای مرتب ۲×۳ مشابه زبان اشاره باز می‌کند.",
-            summaryEn = "Tap the menu icon (≡) in the top bar to open a clean 2×3 glassmorphic Hub Menu.",
+            badgeFa = "صفحه اصلی و منوی ۲×۳",
+            badgeEn = "Unified Home & 2×3 Hub Menu",
+            titleFa = "ناوبری یکپارچه بدون تب با منوی شیشه‌ای ۲×۳",
+            titleEn = "Tab-Free Home & Full-Screen Icon Grid Menu",
+            summaryFa = "تمام ۸ بخش رزومه در یک صفحه اصلی اسکرول‌پذیر قرار دارند و دکمه منو (≡) یک منوی تمام‌صفحه ۲×۳ مشابه زبان اشاره باز می‌کند.",
+            summaryEn = "All 8 portfolio sections live on one scrollable Home screen, paired with a clean 2×3 Hub Menu overlay.",
             stepsFa = listOf(
-                "از منو می‌توانید سریعاً به صفحه اصلی، نمای وب، دستیار جمنای، راهنما، درباره ما و تنظیمات بروید.",
-                "کلیدهای سریع پایین منو امکان تغییر آنی تم تاریک/روشن، زبان فارسی/انگلیسی و مشاهده اعلان‌ها را فراهم می‌کنند."
+                "برای دسترسی به نمای وب، دستیار جمنای، راهنما، درباره ما و تنظیمات، دکمه منو (≡) بالا را لمس کنید.",
+                "کلیدهای سریع پایین منو امکان تغییر آنی تم، زبان فارسی/انگلیسی و اعلان‌ها را فراهم می‌کنند."
             ),
             stepsEn = listOf(
-                "Jump directly to Home, Web View, Gemini AI, Guide, About, or Settings.",
-                "Use bottom quick chips to toggle Theme, Language, or open Notifications."
+                "Tap the menu icon (≡) to open Web View, Gemini AI, Guide, About, or Settings.",
+                "Use the bottom quick chips to switch Theme, Language, or view Alerts."
             )
         ),
         GuideSection(
@@ -604,14 +604,14 @@ class PortfolioRepository {
                 "پوشه ۲ — تایپوگرافی و خوانایی: اندازه متن، مقیاس تیترها، فاصله خطوط و کاهش انیمیشن.",
                 "پوشه ۳ — نمای وب و همگام‌سازی: سورس آفلاین داخل برنامه یا نسخه آنلاین GitHub Pages و JavaScript.",
                 "پوشه ۴ — اعلان‌ها و دستیار هوش مصنوعی: مدیریت اعلان‌های محلی و باز کردن جمنای.",
-                "پوشه ۵ — سیستم و به‌روزرسانی: بررسی آپدیت کم‌حجم گوگل‌پلی و بازنشانی تنظیمات."
+                "پوشه ۵ — سیستم و به‌روزرسانی: نسخه ۱۲، بررسی آپدیت کم‌حجم گوگل‌پلی و بازنشانی تنظیمات."
             ),
             stepsEn = listOf(
                 "Folder 1 — Appearance, Template & Theme",
                 "Folder 2 — Typography & Readability",
                 "Folder 3 — Web Source & GitHub Sync",
                 "Folder 4 — Notifications & Gemini AI",
-                "Folder 5 — System, Version 10 & Play Updates"
+                "Folder 5 — System, Version 12 & Play Updates"
             )
         ),
         GuideSection(
@@ -623,12 +623,12 @@ class PortfolioRepository {
             summaryFa = "دکمه شناور «✦ AI» همیشه روی صفحه اصلی در دسترس است و از طریق Firebase AI Logic بدون نیاز به لاگین گوگل پاسخ می‌دهد. به‌روزرسانی برنامه نیز به‌صورت سبک از گوگل‌پلی انجام می‌شود.",
             summaryEn = "The floating AI button uses Firebase AI Logic with App Check (no Google Sign-In). Updates use Google Play Flexible In-App Updates.",
             stepsFa = listOf(
-                "آیکون برنامه و لوگوی سربرگ دقیقاً مطابق لوگوی جدید خورشیدی-دکل برق وب‌سایت بازسازی شده‌اند.",
-                "سورس مستقل HTML/CSS/JS وب‌سایت در پوشه website/ کاملاً با آخرین تغییرات گیت‌هاب همگام است."
+                "عبارت‌های فنی مثل 10 MW در حالت فارسی با جهت صحیح چپ‌به‌راست نمایش داده می‌شوند.",
+                "سورس مستقل HTML/CSS/JS وب‌سایت در پوشه website/ کاملاً با اپلیکیشن همگام است."
             ),
             stepsEn = listOf(
-                "Launcher icon and header brand mark match the latest solar-panel and pylon website logo.",
-                "The standalone /website/ source is fully synced with the latest GitHub commit."
+                "Technical metrics like 10 MW render left-to-right even inside RTL Persian mode.",
+                "The standalone /website/ source remains synced with the app."
             )
         )
     )
