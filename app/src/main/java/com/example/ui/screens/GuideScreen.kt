@@ -71,9 +71,9 @@ fun GuideScreen(
                     titlePrefix = if (isEnglish) "Guide — Version" else "راهنمای استفاده — نسخه",
                     titleHighlight = versionNatural,
                     subtitle = if (isEnglish)
-                        "Complete manual for Version $versionNatural: unified Home, clean 2×3 menu + Alerts, Theme & Language inside Settings, and shared Gemini chat history synced with the website."
+                        "Complete manual for Version $versionNatural: unified Home, clean 2×3 menu + Alerts, Theme & Language inside Settings, shared Gemini chat history, and documented Readme screenshots."
                     else
-                        "راهنمای کامل نسخه $versionNatural: صفحه اصلی یکپارچه، منوی ۲×۳ به‌همراه اعلان‌ها، انتقال زبان و تم به تنظیمات و تاریخچه مشترک چت‌های جمنای با وب‌سایت."
+                        "راهنمای کامل نسخه $versionNatural: صفحه اصلی یکپارچه، منوی ۲×۳ به‌همراه اعلان‌ها، زبان و تم داخل تنظیمات، تاریخچه مشترک چت جمنای و تصاویر مستندسازی‌شده در Readme.MD."
                 )
             }
 
@@ -162,12 +162,16 @@ fun GuideScreen(
                                     text = if (isEnglish) "${idx + 1}." else "${(idx + 1).toString().toPersianDigits()}.",
                                     color = MaterialTheme.colorScheme.primary,
                                     fontWeight = FontWeight.Black,
-                                    style = MaterialTheme.typography.bodySmall
+                                    style = MaterialTheme.typography.bodySmall,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    modifier = Modifier.widthIn(min = 20.dp)
                                 )
                                 Text(
                                     text = step,
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.weight(1f)
                                 )
                             }
                         }

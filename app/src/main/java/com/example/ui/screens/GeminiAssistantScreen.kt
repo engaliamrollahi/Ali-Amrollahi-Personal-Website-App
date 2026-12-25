@@ -210,6 +210,7 @@ fun GeminiAssistantScreen(
                             SolarAmber.copy(alpha = 0.22f)
                         else
                             MaterialTheme.colorScheme.surface,
+                        contentColor = MaterialTheme.colorScheme.onSurface,
                         border = BorderStroke(
                             1.dp,
                             if (msg.isUser) SolarAmber.copy(alpha = 0.5f) else MaterialTheme.colorScheme.outlineVariant
@@ -218,6 +219,7 @@ fun GeminiAssistantScreen(
                     ) {
                         Text(
                             text = msg.text,
+                            color = MaterialTheme.colorScheme.onSurface,
                             style = MaterialTheme.typography.bodyMedium,
                             modifier = Modifier.padding(12.dp)
                         )

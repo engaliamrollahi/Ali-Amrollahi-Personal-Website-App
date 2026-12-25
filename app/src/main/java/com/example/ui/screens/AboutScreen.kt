@@ -82,21 +82,21 @@ fun AboutScreen(
 
     val highlights = if (isEnglish) {
         listOf(
-            "Theme and Language controls are now kept strictly inside Settings (first folder: Language, Theme & Appearance).",
-            "Unified Gemini chat history: conversations persist locally and stay synced two-way between the Android app and the embedded website.",
-            "Clean 2×3 Hub Menu with a full-width Alerts tile below — zero Theme/Language clutter.",
-            "Unified adaptive launcher icon & in-app logo on #000329 with status-bar safe insets.",
-            "Tab-free unified Home screen with all 8 portfolio sections and 10 MW RTL fix.",
-            "Gemini AI via Firebase AI Logic (no mandatory login) and Google Play Flexible Updates (Version $versionNatural)."
+            "Added main-section visual screenshots inside Readme.MD (docs/screenshots/) covering Home, Hub Menu, Settings, Gemini AI, and About.",
+            "Natural integer versioning updated to Version $versionNatural (Build $buildNatural) ready for Google Play upload.",
+            "Theme and Language controls live strictly inside Settings (Language, Theme & Appearance folder).",
+            "Unified Gemini chat history persisted locally and synced two-way between the Android app and embedded website.",
+            "Clean 2×3 Hub Menu with a full-width Alerts card below and status-bar/cutout safe insets.",
+            "Unified adaptive launcher icon & in-app logo on #000329, tab-free Home screen, and 10 MW RTL fix."
         )
     } else {
         listOf(
-            "انتقال کامل تنظیمات زبان و تم به داخل صفحه تنظیمات (پوشه اول: زبان، تم و ظاهر) و پاک‌سازی منوی سه‌خطی و سربرگ.",
-            "همگام‌سازی دوطرفه و ماندگار تاریخچه چت‌های جمنای بین اپلیکیشن اندروید و وب‌سایت تا هر دو یک تاریخچه مشترک داشته باشند.",
-            "منوی سه‌خطی مرتب ۲×۳ به همراه کارت کامل اعلان‌ها بدون شلوغی اضافه.",
-            "آیکون لانچر یکپارچه با لوگوی داخل برنامه روی پس‌زمینه همرنگ (#000329) و فاصله ایمن از نوار ساعت و دوربین.",
-            "حفظ صفحه اصلی یکپارچه بدون تب، اصلاح نمایش 10 MW و ۵ پوشه بازشوی تنظیمات.",
-            "دستیار Gemini مبتنی بر Firebase AI Logic بدون نیاز به ورود اجباری گوگل و شماره‌گذاری طبیعی (نسخه $versionNatural)."
+            "افزودن تصاویر بخش‌های اصلی برنامه به فایل Readme.MD (پوشه docs/screenshots/) شامل صفحه اصلی، منو، تنظیمات، دستیار جمنای و درباره ما.",
+            "به‌روزرسانی شماره‌گذاری طبیعی به نسخه $versionNatural (کد ساخت $buildNatural) آماده انتشار در گوگل‌پلی.",
+            "تنظیمات زبان و تم به‌طور اختصاصی در پوشه اول تنظیمات (زبان، تم و ظاهر) قرار دارند.",
+            "همگام‌سازی دوطرفه و ماندگار تاریخچه چت‌های جمنای بین اپلیکیشن اندروید و وب‌سایت.",
+            "منوی سه‌خطی مرتب ۲×۳ همراه با کارت کامل اعلان‌ها و فاصله ایمن از نوار ساعت و دوربین گوشی.",
+            "آیکون لانچر یکپارچه روی پس‌زمینه #000329، صفحه اصلی بدون تب و نمایش صحیح 10 MW."
         )
     }
 

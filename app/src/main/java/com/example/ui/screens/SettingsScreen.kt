@@ -132,9 +132,9 @@ fun SettingsScreen(
                     titlePrefix = if (isEnglish) "Settings &" else "تنظیمات و",
                     titleHighlight = if (isEnglish) "Preferences" else "سفارشی‌سازی",
                     subtitle = if (isEnglish)
-                        "Language, Theme, typography, web sync, AI history, and updates are all organized here (Version $versionNatural)."
+                        "Language, Theme, typography, web sync, shared Gemini history, and updates are all organized here (Version $versionNatural)."
                     else
-                        "تنظیمات زبان، تم، تایپوگرافی، نمای وب، تاریخچه چت جمنای و به‌روزرسانی همگی اینجا مرتب شده‌اند (نسخه $versionNatural)."
+                        "تنظیمات زبان، تم، تایپوگرافی، نمای وب، تاریخچه مشترک چت جمنای و به‌روزرسانی همگی اینجا مرتب شده‌اند (نسخه $versionNatural)."
                 )
             }
 
@@ -371,11 +371,11 @@ fun SettingsScreen(
                 }
             }
 
-            // Folder 5: System, Version 10 & Updates
+            // Folder 5: System, Version & Updates
             item(key = "folder_system_updates") {
                 SettingsFolderCard(
                     title = if (isEnglish) "System, Version $versionNatural & Updates" else "سیستم، نسخه $versionNatural و به‌روزرسانی",
-                    subtitle = if (isEnglish) "Version $versionNatural · Build $buildNatural" else "نسخه $versionNatural · کد ساخت $buildNatural",
+                    subtitle = if (isEnglish) "Version $versionNatural · Build $buildNatural · Natural integer" else "نسخه $versionNatural · کد ساخت $buildNatural · عدد طبیعی",
                     icon = Icons.Rounded.SystemUpdate,
                     iconTint = CleanEnergyGreen,
                     expanded = expandedFolder == SettingsFolder.SYSTEM_UPDATES,
@@ -384,9 +384,9 @@ fun SettingsScreen(
                 ) {
                     Text(
                         text = if (isEnglish)
-                            "Natural integer versioning is active (Version $versionNatural, Build $buildNatural). Resetting settings preserves your shared Gemini chat history."
+                            "Natural integer versioning is active (Version $versionNatural, Build $buildNatural) with documented screenshots in Readme.MD. Resetting settings preserves your shared Gemini chat history."
                         else
-                            "شماره‌گذاری نسخه با اعداد طبیعی فعال است (نسخه $versionNatural، کد ساخت $buildNatural). بازنشانی تنظیمات، تاریخچه مشترک چت‌های جمنای را پاک نمی‌کند.",
+                            "شماره‌گذاری طبیعی فعال است (نسخه $versionNatural، کد ساخت $buildNatural) و تصاویر بخش‌های اصلی برنامه در Readme.MD مستند شده‌اند. بازنشانی تنظیمات، تاریخچه مشترک چت‌های جمنای را پاک نمی‌کند.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

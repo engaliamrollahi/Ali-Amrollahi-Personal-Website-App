@@ -598,7 +598,7 @@ private fun destinationTitle(destination: HubDestination, isEnglish: Boolean): S
 }
 
 @Composable
-private fun HomeTopHeaderBar(
+internal fun HomeTopHeaderBar(
     isEnglish: Boolean,
     unreadCount: Int,
     onBrandClick: () -> Unit,
@@ -609,6 +609,7 @@ private fun HomeTopHeaderBar(
 
     Surface(
         color = MaterialTheme.colorScheme.surface.copy(alpha = 0.98f),
+        contentColor = MaterialTheme.colorScheme.onSurface,
         tonalElevation = 2.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -706,7 +707,7 @@ private fun HomeTopHeaderBar(
 }
 
 @Composable
-private fun SecondaryScreenHeader(
+internal fun SecondaryScreenHeader(
     title: String,
     isEnglish: Boolean,
     unreadCount: Int,
@@ -715,6 +716,7 @@ private fun SecondaryScreenHeader(
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surface.copy(alpha = 0.98f),
+        contentColor = MaterialTheme.colorScheme.onSurface,
         tonalElevation = 2.dp,
         modifier = Modifier.fillMaxWidth()
     ) {

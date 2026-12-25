@@ -535,20 +535,20 @@ class PortfolioRepository {
         SiteNotification(
             id = "notif1",
             symbol = "✦",
-            titleFa = "به‌روزرسانی نسخه ۱۴",
-            titleEn = "Version 14 Update",
-            messageFa = "زبان و تم به تنظیمات منتقل شدند و تاریخچه چت‌های جمنای بین اپلیکیشن و وب‌سایت کاملاً یکپارچه شد.",
-            messageEn = "Language and Theme moved into Settings, and Gemini chat history is now synced between app and website.",
-            metaFa = "اعلان محلی · نسخه ۱۴",
-            metaEn = "Local notification · Version 14"
+            titleFa = "به‌روزرسانی نسخه ۱۶",
+            titleEn = "Version 16 Update",
+            messageFa = "تصاویر بخش‌های اصلی برنامه به Readme.MD اضافه شدند و نسخه برنامه با عدد طبیعی ۱۶ برای انتشار در گوگل‌پلی آماده است.",
+            messageEn = "Screenshots of the main app sections were added to Readme.MD, and Version 16 (natural integer) is ready for Google Play.",
+            metaFa = "اعلان محلی · نسخه ۱۶",
+            metaEn = "Local notification · Version 16"
         ),
         SiteNotification(
             id = "notif2",
             symbol = "⚡",
-            titleFa = "به‌روزرسانی بخش حرفه‌ای",
-            titleEn = "Professional section updated",
-            messageFa = "اطلاعات مهندسی، نیروگاه و توسعه نرم‌افزار در دسترس است.",
-            messageEn = "Engineering, power-plant, and software development details are available.",
+            titleFa = "همگام‌سازی کامل با وب‌سایت",
+            titleEn = "Full Website Sync",
+            messageFa = "تاریخچه چت‌های جمنای بین اپلیکیشن و وب‌سایت یکپارچه است و زبان و تم از بخش تنظیمات مدیریت می‌شوند.",
+            messageEn = "Gemini chat history stays synced between app and website, and Theme & Language are managed inside Settings.",
             metaFa = "اعلان محلی · جدید",
             metaEn = "Local notification · New"
         )
@@ -557,12 +557,12 @@ class PortfolioRepository {
     val guideSections: List<GuideSection> = listOf(
         GuideSection(
             id = "gd1",
-            badgeFa = "نسخه ۱۴ · همگام‌سازی چت‌های جمنای",
-            badgeEn = "Version 14 · Shared Gemini History",
+            badgeFa = "نسخه ۱۶ · همگام‌سازی چت‌های جمنای",
+            badgeEn = "Version 16 · Shared Gemini History",
             titleFa = "تاریخچه واحد گفت‌وگو بین اپلیکیشن و وب‌سایت",
             titleEn = "One Shared Chat History Across App & Website",
-            summaryFa = "در نسخه ۱۴ تمام پیام‌های شما با دستیار هوش مصنوعی جمنای به‌صورت ماندگار ذخیره و از طریق پل ارتباطی دوطرفه با نمای وب سایت همگام‌سازی می‌شوند.",
-            summaryEn = "Version 14 persists your Gemini messages locally and syncs them two-way with the embedded website via a shared history store.",
+            summaryFa = "در نسخه ۱۶ تمام پیام‌های شما با دستیار هوش مصنوعی جمنای به‌صورت ماندگار ذخیره و از طریق پل ارتباطی دوطرفه با نمای وب سایت همگام‌سازی می‌شوند.",
+            summaryEn = "Version 16 persists your Gemini messages locally and syncs them two-way with the embedded website via a shared history store.",
             stepsFa = listOf(
                 "هر پیامی که در صفحه دستیار جمنای اپلیکیشن بفرستید، بلافاصله در پنجره چت نمای وب نیز نمایش داده می‌شود.",
                 "هر تغییری (یا شروع گفت‌وگوی جدید) در نمای وب فوراً در اپلیکیشن هم اعمال می‌گردد.",
@@ -604,31 +604,31 @@ class PortfolioRepository {
                 "پوشه ۲ — تایپوگرافی و خوانایی: اندازه متن، مقیاس تیترها، فاصله خطوط و کاهش انیمیشن.",
                 "پوشه ۳ — نمای وب و همگام‌سازی: سورس آفلاین داخل برنامه یا نسخه آنلاین GitHub Pages و JavaScript.",
                 "پوشه ۴ — اعلان‌ها و دستیار هوش مصنوعی: مدیریت اعلان‌ها و تاریخچه مشترک چت جمنای.",
-                "پوشه ۵ — سیستم و به‌روزرسانی: نسخه ۱۴، بررسی آپدیت کم‌حجم گوگل‌پلی و بازنشانی تنظیمات."
+                "پوشه ۵ — سیستم و به‌روزرسانی: نسخه ۱۶، بررسی آپدیت کم‌حجم گوگل‌پلی و بازنشانی تنظیمات."
             ),
             stepsEn = listOf(
                 "Folder 1 — Language, Theme & Appearance",
                 "Folder 2 — Typography & Readability",
                 "Folder 3 — Web Source & GitHub Sync",
                 "Folder 4 — Notifications & Gemini AI",
-                "Folder 5 — System, Version 14 & Play Updates"
+                "Folder 5 — System, Version 16 & Play Updates"
             )
         ),
         GuideSection(
             id = "gd4",
-            badgeFa = "آپدیت و نمایش ایمن",
-            badgeEn = "Updates & Safe Insets",
-            titleFa = "آیکون یکپارچه، فاصله ایمن و آپدیت کم‌حجم گوگل‌پلی",
-            titleEn = "Unified Icon, Safe Insets & Flexible Play Updates",
-            summaryFa = "آیکون صفحه اصلی گوشی دقیقاً با لوگوی داخل برنامه یکی است و سربرگ‌ها پایین‌تر از ساعت، اعلان‌ها و دوربین گوشی قرار می‌گیرند.",
-            summaryEn = "The adaptive launcher icon matches the in-app logo on #000329, and all headers clear the status bar and cutouts.",
+            badgeFa = "مستندات و آپدیت گوگل‌پلی",
+            badgeEn = "Docs & Play Updates",
+            titleFa = "اسکرین‌شات‌های مستندسازی، آیکون یکپارچه و فاصله ایمن",
+            titleEn = "Readme Screenshots, Unified Icon & Safe Insets",
+            summaryFa = "تصاویر بخش‌های اصلی برنامه در Readme.MD ثبت شده‌اند، آیکون گوشی با لوگوی داخل برنامه یکسان است و سربرگ‌ها پایین‌تر از ساعت و بریدگی دوربین قرار می‌گیرند.",
+            summaryEn = "Screenshots of the core sections are embedded in Readme.MD, the adaptive icon matches the in-app logo on #000329, and headers clear system bars.",
             stepsFa = listOf(
-                "شماره‌گذاری نسخه با اعداد طبیعی (نسخه ۱۴، کد ساخت ۱۴) ادامه دارد.",
-                "سورس مستقل HTML/CSS/JS وب‌سایت در پوشه website/ کاملاً با اپلیکیشن همگام است."
+                "شماره‌گذاری نسخه با اعداد طبیعی (نسخه ۱۶، کد ساخت ۱۶) آماده انتشار در گوگل‌پلی است.",
+                "تصاویر بخش‌های اصلی در مسیر docs/screenshots/ ذخیره شده و در Readme.MD نمایش داده می‌شوند."
             ),
             stepsEn = listOf(
-                "Natural integer versioning continues at Version 14 (versionCode = 14).",
-                "The standalone /website/ source remains synced with the app."
+                "Natural integer versioning continues at Version 16 (versionCode = 16).",
+                "Main section screenshots are stored in docs/screenshots/ and embedded in Readme.MD."
             )
         )
     )
