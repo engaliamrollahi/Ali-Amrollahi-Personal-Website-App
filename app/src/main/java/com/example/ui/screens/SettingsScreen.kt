@@ -132,16 +132,16 @@ fun SettingsScreen(
                     titlePrefix = if (isEnglish) "Settings &" else "تنظیمات و",
                     titleHighlight = if (isEnglish) "Preferences" else "سفارشی‌سازی",
                     subtitle = if (isEnglish)
-                        "Every option is neatly grouped into 5 expandable folders with full status-bar & cutout safe layout (Version $versionNatural)."
+                        "Language, Theme, typography, web sync, AI history, and updates are all organized here (Version $versionNatural)."
                     else
-                        "همه تنظیمات در ۵ پوشه بازشوی اختصاصی مرتب شده‌اند و نمایش تمام‌صفحه با فاصله ایمن از نوار اعلان تنظیم شده است (نسخه $versionNatural)."
+                        "تنظیمات زبان، تم، تایپوگرافی، نمای وب، تاریخچه چت جمنای و به‌روزرسانی همگی اینجا مرتب شده‌اند (نسخه $versionNatural)."
                 )
             }
 
             // Folder 1: Appearance, Template & Theme
             item(key = "folder_appearance") {
                 SettingsFolderCard(
-                    title = if (isEnglish) "Appearance, Template & Theme" else "ظاهر، قالب و تم",
+                    title = if (isEnglish) "Language, Theme & Appearance" else "زبان، تم و ظاهر",
                     subtitle = if (isEnglish)
                         "${if (s.language == SiteLanguage.FA) "Template 1 (FA)" else "Template 2 (EN)"} · ${if (s.followSystemTheme) "System" else if (s.darkMode) "Dark" else "Light"}"
                     else
@@ -339,9 +339,9 @@ fun SettingsScreen(
                 ) {
                     Text(
                         text = if (isEnglish)
-                            "Local notifications are stored on this device. Gemini AI runs via Firebase AI Logic with App Check — no mandatory Google Sign-In required."
+                            "Local notifications are stored on this device. Gemini AI runs via Firebase AI Logic (no mandatory Google Sign-In) with a shared chat history synced with the website."
                         else
-                            "اعلان‌های محلی بدون نیاز به حساب ذخیره می‌شوند. دستیار هوش مصنوعی جمنای از طریق Firebase AI Logic و بدون ورود اجباری گوگل فعال است.",
+                            "اعلان‌های محلی بدون نیاز به حساب ذخیره می‌شوند. دستیار جمنای با Firebase AI Logic فعال است و تاریخچه چت‌های آن به‌صورت مشترک و ماندگار با وب‌سایت همگام می‌شود.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -384,9 +384,9 @@ fun SettingsScreen(
                 ) {
                     Text(
                         text = if (isEnglish)
-                            "Natural integer versioning is active (Version $versionNatural, Build $buildNatural). Adaptive icon, in-app logo, and status-bar safe insets are unified."
+                            "Natural integer versioning is active (Version $versionNatural, Build $buildNatural). Resetting settings preserves your shared Gemini chat history."
                         else
-                            "شماره‌گذاری نسخه با اعداد طبیعی فعال است (نسخه $versionNatural، کد ساخت $buildNatural). آیکون اصلی برنامه، لوگو و فاصله ایمن نوار وضعیت گوشی یکپارچه و اصلاح شده‌اند.",
+                            "شماره‌گذاری نسخه با اعداد طبیعی فعال است (نسخه $versionNatural، کد ساخت $buildNatural). بازنشانی تنظیمات، تاریخچه مشترک چت‌های جمنای را پاک نمی‌کند.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

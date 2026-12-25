@@ -344,4 +344,13 @@
       document.documentElement.classList.toggle("high-contrast", Boolean(visual.highContrast));
     }
   };
+  if (typeof window.__appSyncChatHistory !== "function") {
+    window.__appSyncChatHistory = function(messages) {
+      try {
+        if (Array.isArray(messages)) {
+          localStorage.setItem("ali-shared-gemini-history", JSON.stringify(messages));
+        }
+      } catch (_) {}
+    };
+  }
 })();

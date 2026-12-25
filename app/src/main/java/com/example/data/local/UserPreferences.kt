@@ -11,10 +11,15 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.data.model.SiteLanguage
 import com.example.data.model.WebsiteSourceMode
+import com.example.data.repository.AiChatMessage
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import org.json.JSONArray
+import org.json.JSONObject
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "ali_portfolio_prefs")
+private const val MAX_SHARED_CHAT_MESSAGES = 100
+private const val MAX_MESSAGE_TEXT_LEN = 12_000
 
 data class AppSettings(
     val darkMode: Boolean = true,
@@ -33,6 +38,45 @@ data class AppSettings(
     val notificationsRead: Boolean = false
 )
 
+object SharedChatHistoryCodec {
+    fun encode(messages: List<AiChatMessage>): String {
+        val arr = JSONArray()
+        messages.takeLast(MAX_SHARED_CHAT_MESSAGES).forEach { msg ->
+            arr.put(
+                JSONObject().apply {
+                    put("id", msg.id)
+                    put("role", if (msg.isUser) "user" else "model")
+                    put("text", msg.text.take(MAX_MESSAGE_TEXT_LEN))
+                }
+            )
+        }
+        return arr.toString()
+    }
+
+    fun decode(rawJson: String?): List<AiChatMessage> {
+        if (rawJson.isNullOrBlank()) return emptyList()
+        return runCatching {
+            val arr = JSONArray(rawJson)
+            buildList {
+                for (i in 0 until arr.length().coerceAtMost(MAX_SHARED_CHAT_MESSAGES)) {
+                    val obj = arr.optJSONObject(i) ?: continue
+                    val role = obj.optString("role", "")
+                    val text = obj.optString("text", "").trim().take(MAX_MESSAGE_TEXT_LEN)
+                    if (text.isEmpty() || (role != "user" && role != "model")) continue
+                    val id = obj.optString("id", "").ifBlank { "shared_${i}_${text.hashCode()}" }
+                    add(
+                        AiChatMessage(
+                            id = id,
+                            isUser = role == "user",
+                            text = text
+                        )
+                    )
+                }
+            }
+        }.getOrDefault(emptyList())
+    }
+}
+
 class UserPreferencesRepository(private val context: Context) {
 
     private object Keys {
@@ -49,6 +93,7 @@ class UserPreferencesRepository(private val context: Context) {
         val LINE_HEIGHT = floatPreferencesKey("line_height_ratio")
         val HIGH_CONTRAST = booleanPreferencesKey("high_contrast")
         val NOTIFICATIONS_READ = booleanPreferencesKey("notifications_read")
+        val SHARED_CHAT_HISTORY = stringPreferencesKey("shared_gemini_chat_history")
     }
 
     val settingsFlow: Flow<AppSettings> = context.dataStore.data.map { prefs ->
@@ -73,6 +118,15 @@ class UserPreferencesRepository(private val context: Context) {
             highContrast = prefs[Keys.HIGH_CONTRAST] ?: false,
             notificationsRead = prefs[Keys.NOTIFICATIONS_READ] ?: false
         )
+    }
+
+    val sharedChatHistoryFlow: Flow<List<AiChatMessage>> = context.dataStore.data.map { prefs ->
+        SharedChatHistoryCodec.decode(prefs[Keys.SHARED_CHAT_HISTORY])
+    }
+
+    suspend fun saveSharedChatHistory(messages: List<AiChatMessage>) {
+        val encoded = SharedChatHistoryCodec.encode(messages)
+        context.dataStore.edit { it[Keys.SHARED_CHAT_HISTORY] = encoded }
     }
 
     suspend fun setDarkMode(enabled: Boolean) {
@@ -131,6 +185,13 @@ class UserPreferencesRepository(private val context: Context) {
     }
 
     suspend fun resetSettings() {
-        context.dataStore.edit { it.clear() }
+        // Preserve shared Gemini chat history when resetting visual/app settings
+        context.dataStore.edit { prefs ->
+            val savedChats = prefs[Keys.SHARED_CHAT_HISTORY]
+            prefs.clear()
+            if (savedChats != null) {
+                prefs[Keys.SHARED_CHAT_HISTORY] = savedChats
+            }
+        }
     }
 }

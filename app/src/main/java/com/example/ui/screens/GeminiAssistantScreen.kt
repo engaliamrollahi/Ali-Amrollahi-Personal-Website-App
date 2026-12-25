@@ -131,9 +131,9 @@ fun GeminiAssistantScreen(
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 text = if (isEnglish)
-                                    "Firebase AI Logic • No Google Sign-In Required"
+                                    "Firebase AI • Shared history synced with website"
                                 else
-                                    "متصل به Firebase AI • بدون نیاز به ورود گوگل",
+                                    "متصل به Firebase AI • تاریخچه یکپارچه با وب‌سایت",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = CleanEnergyGreen
                             )

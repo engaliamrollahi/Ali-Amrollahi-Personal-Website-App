@@ -35,8 +35,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.outlined.DarkMode
-import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.Search
@@ -391,21 +389,17 @@ private fun PortfolioAppShell(
                     if (activeDestination == HubDestination.HOME) {
                         HomeTopHeaderBar(
                             isEnglish = isEnglish,
-                            useDarkTheme = useDarkTheme,
                             unreadCount = uiState.unreadNotificationsCount,
                             onBrandClick = { jumpToHomeSection(WebsitePage.PROFILE) },
                             onToggleSearch = { showSearchBar = !showSearchBar },
-                            onToggleTheme = { viewModel.setDarkMode(!useDarkTheme) },
                             onOpenMenu = { isHubMenuOpen = true }
                         )
                     } else {
                         SecondaryScreenHeader(
                             title = destinationTitle(activeDestination, isEnglish),
                             isEnglish = isEnglish,
-                            useDarkTheme = useDarkTheme,
                             unreadCount = uiState.unreadNotificationsCount,
                             onBack = { activeDestination = HubDestination.HOME },
-                            onToggleTheme = { viewModel.setDarkMode(!useDarkTheme) },
                             onOpenMenu = { isHubMenuOpen = true }
                         )
                     }
@@ -525,7 +519,8 @@ private fun PortfolioAppShell(
                         onOpenPageTab = { jumpToHomeSection(it) },
                         onToggleSourceMode = { viewModel.toggleSourceMode() },
                         onReload = { viewModel.reloadWebsite() },
-                        onProgressChange = { viewModel.updateWebProgress(it) }
+                        onProgressChange = { viewModel.updateWebProgress(it) },
+                        onChatHistoryFromWeb = { viewModel.syncChatHistoryFromWeb(it) }
                     )
 
                     HubDestination.GEMINI_AI -> GeminiAssistantScreen(
@@ -576,7 +571,7 @@ private fun PortfolioAppShell(
             }
         }
 
-        // Full-screen 2x3 Zaban-Eshareh Hub Menu Overlay
+        // Full-screen Hub Menu Overlay (Theme & Language live inside Settings)
         HubMenuOverlay(
             visible = isHubMenuOpen,
             isEnglish = isEnglish,
@@ -584,10 +579,6 @@ private fun PortfolioAppShell(
             activeDestination = activeDestination,
             unreadNotificationsCount = uiState.unreadNotificationsCount,
             onSelectDestination = { navigateTo(it) },
-            onToggleTheme = { viewModel.setDarkMode(!useDarkTheme) },
-            onToggleLanguage = {
-                viewModel.setLanguage(if (isEnglish) SiteLanguage.FA else SiteLanguage.EN)
-            },
             onOpenNotifications = {
                 isHubMenuOpen = false
                 showNotificationsDialog = true
@@ -609,11 +600,9 @@ private fun destinationTitle(destination: HubDestination, isEnglish: Boolean): S
 @Composable
 private fun HomeTopHeaderBar(
     isEnglish: Boolean,
-    useDarkTheme: Boolean,
     unreadCount: Int,
     onBrandClick: () -> Unit,
     onToggleSearch: () -> Unit,
-    onToggleTheme: () -> Unit,
     onOpenMenu: () -> Unit
 ) {
     val versionNatural = if (isEnglish) BuildConfig.VERSION_NAME else BuildConfig.VERSION_NAME.toPersianDigits()
@@ -704,17 +693,6 @@ private fun HomeTopHeaderBar(
                             modifier = Modifier.size(21.dp)
                         )
                     }
-                    IconButton(
-                        onClick = onToggleTheme,
-                        modifier = Modifier.testTag("header_theme_btn")
-                    ) {
-                        Icon(
-                            imageVector = if (useDarkTheme) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
-                            contentDescription = if (isEnglish) "Toggle theme" else "تغییر پوسته",
-                            tint = if (useDarkTheme) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(21.dp)
-                        )
-                    }
                     MenuIconButton(
                         unreadCount = unreadCount,
                         isEnglish = isEnglish,
@@ -731,10 +709,8 @@ private fun HomeTopHeaderBar(
 private fun SecondaryScreenHeader(
     title: String,
     isEnglish: Boolean,
-    useDarkTheme: Boolean,
     unreadCount: Int,
     onBack: () -> Unit,
-    onToggleTheme: () -> Unit,
     onOpenMenu: () -> Unit
 ) {
     Surface(
@@ -776,17 +752,6 @@ private fun SecondaryScreenHeader(
                     )
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(
-                        onClick = onToggleTheme,
-                        modifier = Modifier.testTag("secondary_theme_btn")
-                    ) {
-                        Icon(
-                            imageVector = if (useDarkTheme) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
-                            contentDescription = if (isEnglish) "Toggle theme" else "تغییر پوسته",
-                            tint = if (useDarkTheme) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(21.dp)
-                        )
-                    }
                     MenuIconButton(
                         unreadCount = unreadCount,
                         isEnglish = isEnglish,

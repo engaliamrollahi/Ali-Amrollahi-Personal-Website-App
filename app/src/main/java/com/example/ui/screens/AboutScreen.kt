@@ -82,21 +82,21 @@ fun AboutScreen(
 
     val highlights = if (isEnglish) {
         listOf(
-            "Fixed launcher & in-app icon unification: adaptive icon now uses the rich solar & cooling tower artwork on its exact #000329 background.",
-            "Fixed top header overlap with Android status bar clock, notification icons, and display cutouts.",
-            "Unified scrollable Home screen with all 8 portfolio sections — zero tab bars (Zaban-Eshareh layout).",
-            "Fixed RTL bidirectional order for technical metrics like 10 MW in Persian mode.",
-            "Settings organized cleanly into 5 expandable accordion folders with 2×3 Hub Menu.",
+            "Theme and Language controls are now kept strictly inside Settings (first folder: Language, Theme & Appearance).",
+            "Unified Gemini chat history: conversations persist locally and stay synced two-way between the Android app and the embedded website.",
+            "Clean 2×3 Hub Menu with a full-width Alerts tile below — zero Theme/Language clutter.",
+            "Unified adaptive launcher icon & in-app logo on #000329 with status-bar safe insets.",
+            "Tab-free unified Home screen with all 8 portfolio sections and 10 MW RTL fix.",
             "Gemini AI via Firebase AI Logic (no mandatory login) and Google Play Flexible Updates (Version $versionNatural)."
         )
     } else {
         listOf(
-            "رفع مغایرت آیکون لانچر با سورس برنامه: آیکون تطبیقی اندروید اکنون دقیقاً از تصویر اصلی پنل خورشیدی و برج خنک‌کننده روی پس‌زمینه همرنگ (#000329) استفاده می‌کند.",
-            "رفع تداخل سربرگ برنامه با ساعت، آیکون‌های نوتیفیکیشن، باتری و بریدگی صفحه‌نمایش گوشی.",
-            "اصلاح نمایش عبارت‌های فنی مانند 10 MW در چیدمان راست‌به‌چپ فارسی.",
-            "حفظ صفحه اصلی یکپارچه بدون تب، منوی تمام‌صفحه ۲×۳ و ۵ پوشه بازشوی تنظیمات مشابه زبان اشاره.",
-            "دستیار هوش مصنوعی Gemini مبتنی بر Firebase AI Logic بدون نیاز به ورود اجباری گوگل.",
-            "شماره‌گذاری طبیعی نسخه‌ها (نسخه $versionNatural) و پشتیبانی از آپدیت کم‌حجم گوگل‌پلی."
+            "انتقال کامل تنظیمات زبان و تم به داخل صفحه تنظیمات (پوشه اول: زبان، تم و ظاهر) و پاک‌سازی منوی سه‌خطی و سربرگ.",
+            "همگام‌سازی دوطرفه و ماندگار تاریخچه چت‌های جمنای بین اپلیکیشن اندروید و وب‌سایت تا هر دو یک تاریخچه مشترک داشته باشند.",
+            "منوی سه‌خطی مرتب ۲×۳ به همراه کارت کامل اعلان‌ها بدون شلوغی اضافه.",
+            "آیکون لانچر یکپارچه با لوگوی داخل برنامه روی پس‌زمینه همرنگ (#000329) و فاصله ایمن از نوار ساعت و دوربین.",
+            "حفظ صفحه اصلی یکپارچه بدون تب، اصلاح نمایش 10 MW و ۵ پوشه بازشوی تنظیمات.",
+            "دستیار Gemini مبتنی بر Firebase AI Logic بدون نیاز به ورود اجباری گوگل و شماره‌گذاری طبیعی (نسخه $versionNatural)."
         )
     }
 

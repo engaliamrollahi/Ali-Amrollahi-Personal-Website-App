@@ -71,9 +71,9 @@ fun GuideScreen(
                     titlePrefix = if (isEnglish) "Guide — Version" else "راهنمای استفاده — نسخه",
                     titleHighlight = versionNatural,
                     subtitle = if (isEnglish)
-                        "Complete manual for Version $versionNatural: unified Home, status-bar safe layout, unified launcher icon, 2×3 Hub Menu, 5 Settings folders, Gemini AI, and Play Updates."
+                        "Complete manual for Version $versionNatural: unified Home, clean 2×3 menu + Alerts, Theme & Language inside Settings, and shared Gemini chat history synced with the website."
                     else
-                        "راهنمای کامل نسخه $versionNatural: صفحه اصلی بدون تب با فاصله ایمن از نوار اعلان گوشی، آیکون یکپارچه، منوی ۲×۳، ۵ پوشه تنظیمات، دستیار جمنای و آپدیت گوگل‌پلی."
+                        "راهنمای کامل نسخه $versionNatural: صفحه اصلی یکپارچه، منوی ۲×۳ به‌همراه اعلان‌ها، انتقال زبان و تم به تنظیمات و تاریخچه مشترک چت‌های جمنای با وب‌سایت."
                 )
             }
 

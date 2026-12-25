@@ -43,10 +43,12 @@ fun WebsiteScreen(
     onToggleSourceMode: () -> Unit,
     onReload: () -> Unit,
     onProgressChange: (Int) -> Unit,
+    onChatHistoryFromWeb: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val isEnglish = uiState.settings.language == SiteLanguage.EN
     val isOffline = uiState.settings.sourceMode == WebsiteSourceMode.LOCAL_GITHUB_SOURCE
+    val chatHistoryJson = com.example.data.local.SharedChatHistoryCodec.encode(uiState.aiMessages)
 
     Column(modifier = modifier.fillMaxSize()) {
         // Slim embedded source status strip
@@ -122,6 +124,8 @@ fun WebsiteScreen(
             headingScalePercent = uiState.settings.headingScalePercent,
             lineHeightRatio = uiState.settings.lineHeightRatio,
             highContrast = uiState.settings.highContrast,
+            chatHistoryJson = chatHistoryJson,
+            onChatHistoryFromWeb = onChatHistoryFromWeb,
             onProgressChange = onProgressChange,
             onAppTabRedirect = onOpenPageTab,
             modifier = Modifier

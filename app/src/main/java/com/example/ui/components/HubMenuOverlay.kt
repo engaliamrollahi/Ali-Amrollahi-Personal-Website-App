@@ -22,20 +22,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -53,7 +52,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.BuildConfig
 import com.example.R
 
@@ -68,10 +69,10 @@ enum class HubDestination {
 
 private data class HubTileSpec(
     val title: String,
+    val subtitle: String,
     val icon: ImageVector,
     val gradient: List<Color>,
-    val isActive: Boolean,
-    val showDot: Boolean = false,
+    val isActive: Boolean = false,
     val testTag: String,
     val onClick: () -> Unit
 )
@@ -84,8 +85,6 @@ fun HubMenuOverlay(
     activeDestination: HubDestination,
     unreadNotificationsCount: Int,
     onSelectDestination: (HubDestination) -> Unit,
-    onToggleTheme: () -> Unit,
-    onToggleLanguage: () -> Unit,
     onOpenNotifications: () -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier
@@ -103,9 +102,11 @@ fun HubMenuOverlay(
             listOf(Color(0xF20D47A1), Color(0xF21565C0), Color(0xF20284C7))
         }
 
+        // Theme & Language live inside Settings; Hub Menu stays focused on navigation + Alerts
         val tiles = listOf(
             HubTileSpec(
                 title = if (isEnglish) "Home" else "صفحه اصلی",
+                subtitle = if (isEnglish) "All sections" else "همه بخش‌ها",
                 icon = Icons.Rounded.Home,
                 gradient = listOf(Color(0xFF00C7FF), Color(0xFF0284C7)),
                 isActive = activeDestination == HubDestination.HOME,
@@ -114,6 +115,7 @@ fun HubMenuOverlay(
             ),
             HubTileSpec(
                 title = if (isEnglish) "Web View" else "نمای وب",
+                subtitle = if (isEnglish) "Synced site" else "سایت کامل",
                 icon = Icons.Rounded.Language,
                 gradient = listOf(Color(0xFF10B981), Color(0xFF059669)),
                 isActive = activeDestination == HubDestination.WEB_VIEW,
@@ -122,6 +124,7 @@ fun HubMenuOverlay(
             ),
             HubTileSpec(
                 title = if (isEnglish) "Gemini AI" else "دستیار جمنای",
+                subtitle = if (isEnglish) "Synced history" else "تاریخچه مشترک",
                 icon = Icons.Rounded.AutoAwesome,
                 gradient = listOf(Color(0xFFA855F7), Color(0xFF7C3AED)),
                 isActive = activeDestination == HubDestination.GEMINI_AI,
@@ -130,6 +133,7 @@ fun HubMenuOverlay(
             ),
             HubTileSpec(
                 title = if (isEnglish) "Guide" else "راهنما",
+                subtitle = if (isEnglish) "How to use" else "آموزش برنامه",
                 icon = Icons.Rounded.AutoStories,
                 gradient = listOf(Color(0xFFF59E0B), Color(0xFFD97706)),
                 isActive = activeDestination == HubDestination.GUIDE,
@@ -138,6 +142,7 @@ fun HubMenuOverlay(
             ),
             HubTileSpec(
                 title = if (isEnglish) "About" else "درباره ما",
+                subtitle = versionLabel,
                 icon = Icons.Rounded.Info,
                 gradient = listOf(Color(0xFF3B82F6), Color(0xFF1D4ED8)),
                 isActive = activeDestination == HubDestination.ABOUT,
@@ -146,10 +151,10 @@ fun HubMenuOverlay(
             ),
             HubTileSpec(
                 title = if (isEnglish) "Settings" else "تنظیمات",
+                subtitle = if (isEnglish) "Theme, lang & more" else "زبان، تم و بیشتر",
                 icon = Icons.Rounded.Settings,
                 gradient = listOf(Color(0xFF64748B), Color(0xFF334155)),
                 isActive = activeDestination == HubDestination.SETTINGS,
-                showDot = unreadNotificationsCount > 0,
                 testTag = "hub_tile_settings",
                 onClick = { onSelectDestination(HubDestination.SETTINGS) }
             )
@@ -211,20 +216,21 @@ fun HubMenuOverlay(
                 }
             }
 
-            // Centered 2x3 colorful icon grid (exact Zaban-Eshareh layout)
+            // Centered clean 2x3 grid + full-width Alerts tile below (Theme & Language live in Settings)
             Column(
                 modifier = Modifier
                     .align(Alignment.Center)
-                    .widthIn(max = 380.dp)
+                    .widthIn(max = 390.dp)
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(18.dp),
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 22.dp, vertical = 72.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 tiles.chunked(2).forEach { pair ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(18.dp)
+                        horizontalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
                         pair.forEach { item ->
                             HubIconTile(
@@ -235,82 +241,80 @@ fun HubMenuOverlay(
                         }
                     }
                 }
-            }
 
-            // Bottom quick action chips (Theme + Language + Notifications)
-            Row(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(horizontal = 14.dp, vertical = 20.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                HubQuickChip(
-                    icon = if (darkTheme) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
-                    label = if (darkTheme) {
-                        if (isEnglish) "Light" else "روشن"
-                    } else {
-                        if (isEnglish) "Dark" else "تاریک"
-                    },
-                    onClick = onToggleTheme,
-                    tag = "hub_theme_toggle"
-                )
-                HubQuickChip(
-                    icon = Icons.Rounded.Translate,
-                    label = if (isEnglish) "فارسی" else "EN",
-                    onClick = onToggleLanguage,
-                    tag = "hub_lang_toggle"
-                )
-                HubQuickChip(
-                    icon = Icons.Rounded.Notifications,
-                    label = if (unreadNotificationsCount > 0) {
-                        if (isEnglish) "Alerts ($unreadNotificationsCount)"
-                        else "اعلان (${unreadNotificationsCount.toString().toPersianDigits()})"
-                    } else {
-                        if (isEnglish) "Alerts" else "اعلان‌ها"
-                    },
-                    onClick = onOpenNotifications,
-                    tag = "hub_notifications_btn"
-                )
+                // Full-width Alerts card inside the menu grid
+                Surface(
+                    color = Color.White.copy(alpha = if (darkTheme) 0.08f else 0.14f),
+                    shape = RoundedCornerShape(22.dp),
+                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.16f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(22.dp))
+                        .clickable(onClick = onOpenNotifications)
+                        .testTag("hub_notifications_btn")
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(14.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(48.dp)
+                                .shadow(elevation = 6.dp, shape = RoundedCornerShape(15.dp), clip = false)
+                                .clip(RoundedCornerShape(15.dp))
+                                .background(
+                                    Brush.linearGradient(listOf(Color(0xFFEC4899), Color(0xFFBE185D)))
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Notifications,
+                                contentDescription = if (isEnglish) "Alerts" else "اعلان‌ها",
+                                tint = Color.White,
+                                modifier = Modifier.size(25.dp)
+                            )
+                        }
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = if (isEnglish) "Notifications" else "اعلان‌ها",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White
+                            )
+                            Text(
+                                text = if (unreadNotificationsCount > 0) {
+                                    if (isEnglish) "$unreadNotificationsCount unread message(s)"
+                                    else "${unreadNotificationsCount.toString().toPersianDigits()} اعلان جدید خوانده‌نشده"
+                                } else {
+                                    if (isEnglish) "All notifications read" else "همه اعلان‌ها خوانده شده‌اند"
+                                },
+                                style = MaterialTheme.typography.labelSmall,
+                                color = Color.White.copy(alpha = 0.78f)
+                            )
+                        }
+                        if (unreadNotificationsCount > 0) {
+                            Box(
+                                modifier = Modifier
+                                    .size(24.dp)
+                                    .clip(CircleShape)
+                                    .background(Color(0xFFFFDE59)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = if (isEnglish) unreadNotificationsCount.toString()
+                                    else unreadNotificationsCount.toString().toPersianDigits(),
+                                    color = Color(0xFF0A1426),
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Black
+                                )
+                            }
+                        }
+                    }
+                }
             }
-        }
-    }
-}
-
-@Composable
-private fun HubQuickChip(
-    icon: ImageVector,
-    label: String,
-    onClick: () -> Unit,
-    tag: String
-) {
-    Surface(
-        color = Color.White.copy(alpha = 0.14f),
-        shape = RoundedCornerShape(50.dp),
-        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.24f)),
-        modifier = Modifier
-            .clip(RoundedCornerShape(50.dp))
-            .clickable(onClick = onClick)
-            .testTag(tag)
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 11.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = label,
-                tint = Color.White,
-                modifier = Modifier.size(18.dp)
-            )
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = Color.White,
-                maxLines = 1
-            )
         }
     }
 }
@@ -322,69 +326,64 @@ private fun HubIconTile(
     modifier: Modifier = Modifier
 ) {
     val activeBg = if (item.isActive) {
-        Color.White.copy(alpha = if (darkTheme) 0.18f else 0.26f)
+        Color.White.copy(alpha = if (darkTheme) 0.18f else 0.28f)
     } else {
-        Color.White.copy(alpha = if (darkTheme) 0.06f else 0.10f)
+        Color.White.copy(alpha = if (darkTheme) 0.07f else 0.12f)
     }
     val activeBorder = if (item.isActive) {
-        BorderStroke(1.4.dp, Color.White.copy(alpha = 0.36f))
+        BorderStroke(1.5.dp, Color.White.copy(alpha = 0.42f))
     } else {
-        BorderStroke(1.dp, Color.White.copy(alpha = 0.10f))
+        BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))
     }
 
     Surface(
         color = activeBg,
-        shape = RoundedCornerShape(26.dp),
+        shape = RoundedCornerShape(24.dp),
         border = activeBorder,
         modifier = modifier
-            .clip(RoundedCornerShape(26.dp))
+            .clip(RoundedCornerShape(24.dp))
             .clickable(onClick = item.onClick)
             .testTag(item.testTag)
     ) {
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 18.dp, horizontal = 10.dp)
+                .padding(vertical = 17.dp, horizontal = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            if (item.showDot) {
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(end = 6.dp)
-                        .size(10.dp)
-                        .clip(CircleShape)
-                        .background(Color(0xFFFFDE59))
-                )
-            }
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(11.dp)
+            Box(
+                modifier = Modifier
+                    .size(56.dp)
+                    .shadow(elevation = 7.dp, shape = RoundedCornerShape(18.dp), clip = false)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(Brush.linearGradient(item.gradient)),
+                contentAlignment = Alignment.Center
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(62.dp)
-                        .shadow(elevation = 8.dp, shape = RoundedCornerShape(20.dp), clip = false)
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(Brush.linearGradient(item.gradient)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = item.icon,
-                        contentDescription = item.title,
-                        tint = Color.White,
-                        modifier = Modifier.size(31.dp)
-                    )
-                }
-                Text(
-                    text = item.title,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White,
-                    textAlign = TextAlign.Center,
-                    maxLines = 1
+                Icon(
+                    imageVector = item.icon,
+                    contentDescription = item.title,
+                    tint = Color.White,
+                    modifier = Modifier.size(28.dp)
                 )
             }
+            Text(
+                text = item.title,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = Color.White,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = item.subtitle,
+                style = MaterialTheme.typography.labelSmall,
+                color = Color.White.copy(alpha = 0.72f),
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }

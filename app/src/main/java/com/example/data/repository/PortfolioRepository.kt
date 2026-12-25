@@ -535,12 +535,12 @@ class PortfolioRepository {
         SiteNotification(
             id = "notif1",
             symbol = "✦",
-            titleFa = "به‌روزرسانی نسخه ۱۲",
-            titleEn = "Version 12 Update",
-            messageFa = "آیکون اصلی برنامه یکپارچه شد و تداخل سربرگ با نوار ساعت و اعلان گوشی به‌طور کامل برطرف گردید.",
-            messageEn = "Adaptive launcher icon unified and top header overlap with status bar fixed.",
-            metaFa = "اعلان محلی · نسخه ۱۲",
-            metaEn = "Local notification · Version 12"
+            titleFa = "به‌روزرسانی نسخه ۱۴",
+            titleEn = "Version 14 Update",
+            messageFa = "زبان و تم به تنظیمات منتقل شدند و تاریخچه چت‌های جمنای بین اپلیکیشن و وب‌سایت کاملاً یکپارچه شد.",
+            messageEn = "Language and Theme moved into Settings, and Gemini chat history is now synced between app and website.",
+            metaFa = "اعلان محلی · نسخه ۱۴",
+            metaEn = "Local notification · Version 14"
         ),
         SiteNotification(
             id = "notif2",
@@ -557,38 +557,38 @@ class PortfolioRepository {
     val guideSections: List<GuideSection> = listOf(
         GuideSection(
             id = "gd1",
-            badgeFa = "نسخه ۱۲ · اصلاح نمایش و آیکون",
-            badgeEn = "Version 12 · Display & Icon Fixes",
-            titleFa = "رفع تداخل نوار ساعت و یکپارچه‌سازی آیکون اصلی",
-            titleEn = "Safe Status-Bar Padding & Unified Adaptive Icon",
-            summaryFa = "در نسخه ۱۲، سربرگ برنامه و تمام صفحات فرعی با فاصله ایمن زیر نوار ساعت، اعلان‌ها و بریدگی دوربین گوشی قرار گرفته‌اند و آیکون تطبیقی لانچر دقیقاً مطابق تصویر اصلی پنل خورشیدی و برج خنک‌کننده تنظیم شده است.",
-            summaryEn = "Version 12 adds proper safe-drawing top and cutout insets so the header sits cleanly below the status bar, and updates the adaptive launcher icon to match the exact solar & cooling tower artwork.",
+            badgeFa = "نسخه ۱۴ · همگام‌سازی چت‌های جمنای",
+            badgeEn = "Version 14 · Shared Gemini History",
+            titleFa = "تاریخچه واحد گفت‌وگو بین اپلیکیشن و وب‌سایت",
+            titleEn = "One Shared Chat History Across App & Website",
+            summaryFa = "در نسخه ۱۴ تمام پیام‌های شما با دستیار هوش مصنوعی جمنای به‌صورت ماندگار ذخیره و از طریق پل ارتباطی دوطرفه با نمای وب سایت همگام‌سازی می‌شوند.",
+            summaryEn = "Version 14 persists your Gemini messages locally and syncs them two-way with the embedded website via a shared history store.",
             stepsFa = listOf(
-                "پس‌زمینه سربرگ تا زیر نوار وضعیت امتداد می‌یابد تا ظاهر مدرن تمام‌صفحه حفظ شود و نوشته‌ها روی ساعت یا باتری نیفتند.",
-                "آیکون صفحه اصلی گوشی و لوگوی داخل سربرگ اکنون از یک منبع تصویر واحد با پس‌زمینه همرنگ (#000329) استفاده می‌کنند.",
-                "شماره‌گذاری نسخه به‌صورت عدد طبیعی (نسخه ۱۲، کد ساخت ۱۲) ثبت شده است."
+                "هر پیامی که در صفحه دستیار جمنای اپلیکیشن بفرستید، بلافاصله در پنجره چت نمای وب نیز نمایش داده می‌شود.",
+                "هر تغییری (یا شروع گفت‌وگوی جدید) در نمای وب فوراً در اپلیکیشن هم اعمال می‌گردد.",
+                "بازنشانی تنظیمات ظاهری، تاریخچه مشترک چت‌های شما را پاک نمی‌کند."
             ),
             stepsEn = listOf(
-                "The header surface extends edge-to-edge while logo, title, and buttons sit cleanly below the status bar.",
-                "Both the home-screen adaptive icon and the in-app header logo use the exact same solar & cooling tower artwork on #000329.",
-                "Natural integer versioning continues at Version 12 (versionCode = 12)."
+                "Messages sent in the Android Gemini screen appear immediately in the embedded website chat.",
+                "Starting a new chat or syncing from the website updates the app history instantly.",
+                "Resetting app preferences preserves your shared Gemini chat history."
             )
         ),
         GuideSection(
             id = "gd2",
-            badgeFa = "صفحه اصلی و منوی ۲×۳",
-            badgeEn = "Unified Home & 2×3 Hub Menu",
-            titleFa = "ناوبری یکپارچه بدون تب با منوی شیشه‌ای ۲×۳",
-            titleEn = "Tab-Free Home & Full-Screen Icon Grid Menu",
-            summaryFa = "تمام ۸ بخش رزومه در یک صفحه اصلی اسکرول‌پذیر قرار دارند و دکمه منو (≡) یک منوی تمام‌صفحه ۲×۳ مشابه زبان اشاره باز می‌کند.",
-            summaryEn = "All 8 portfolio sections live on one scrollable Home screen, paired with a clean 2×3 Hub Menu overlay.",
+            badgeFa = "زبان و تم در تنظیمات",
+            badgeEn = "Language & Theme in Settings",
+            titleFa = "منوی سه‌خطی خلوت و انتقال زبان و تم به تنظیمات",
+            titleEn = "Clean 2×3 Menu with Language & Theme in Settings",
+            summaryFa = "تنظیمات زبان و تم از منوی سه‌خطی و سربرگ برداشته شده و در اولین پوشه تنظیمات (زبان، تم و ظاهر) قرار گرفته‌اند.",
+            summaryEn = "Language and Theme controls now live cleanly inside the first folder of Settings.",
             stepsFa = listOf(
-                "برای دسترسی به نمای وب، دستیار جمنای، راهنما، درباره ما و تنظیمات، دکمه منو (≡) بالا را لمس کنید.",
-                "کلیدهای سریع پایین منو امکان تغییر آنی تم، زبان فارسی/انگلیسی و اعلان‌ها را فراهم می‌کنند."
+                "منوی سه‌خطی (≡) شامل ۶ بخش اصلی (صفحه اصلی، نمای وب، دستیار جمنای، راهنما، درباره ما و تنظیمات) به‌همراه کارت کامل اعلان‌ها است.",
+                "برای تغییر تم روشن/تاریک یا زبان فارسی/انگلیسی، وارد تنظیمات ← زبان، تم و ظاهر شوید."
             ),
             stepsEn = listOf(
-                "Tap the menu icon (≡) to open Web View, Gemini AI, Guide, About, or Settings.",
-                "Use the bottom quick chips to switch Theme, Language, or view Alerts."
+                "The menu (≡) displays the 6 core destinations plus a full-width Alerts tile below.",
+                "Open Settings → Language, Theme & Appearance to switch Theme or Language."
             )
         ),
         GuideSection(
@@ -600,34 +600,34 @@ class PortfolioRepository {
             summaryFa = "تمام گزینه‌های ظاهری و سیستمی در ۵ پوشه بازشونده مرتب شده‌اند.",
             summaryEn = "All preferences are cleanly grouped inside 5 expandable accordion folders.",
             stepsFa = listOf(
-                "پوشه ۱ — ظاهر، قالب و تم: انتخاب قالب فارسی/انگلیسی، تم تاریک/روشن، پیروی از سیستم و کنتراست بالا.",
+                "پوشه ۱ — زبان، تم و ظاهر: انتخاب قالب فارسی/انگلیسی، تم تاریک/روشن، پیروی از سیستم و کنتراست بالا.",
                 "پوشه ۲ — تایپوگرافی و خوانایی: اندازه متن، مقیاس تیترها، فاصله خطوط و کاهش انیمیشن.",
                 "پوشه ۳ — نمای وب و همگام‌سازی: سورس آفلاین داخل برنامه یا نسخه آنلاین GitHub Pages و JavaScript.",
-                "پوشه ۴ — اعلان‌ها و دستیار هوش مصنوعی: مدیریت اعلان‌های محلی و باز کردن جمنای.",
-                "پوشه ۵ — سیستم و به‌روزرسانی: نسخه ۱۲، بررسی آپدیت کم‌حجم گوگل‌پلی و بازنشانی تنظیمات."
+                "پوشه ۴ — اعلان‌ها و دستیار هوش مصنوعی: مدیریت اعلان‌ها و تاریخچه مشترک چت جمنای.",
+                "پوشه ۵ — سیستم و به‌روزرسانی: نسخه ۱۴، بررسی آپدیت کم‌حجم گوگل‌پلی و بازنشانی تنظیمات."
             ),
             stepsEn = listOf(
-                "Folder 1 — Appearance, Template & Theme",
+                "Folder 1 — Language, Theme & Appearance",
                 "Folder 2 — Typography & Readability",
                 "Folder 3 — Web Source & GitHub Sync",
                 "Folder 4 — Notifications & Gemini AI",
-                "Folder 5 — System, Version 12 & Play Updates"
+                "Folder 5 — System, Version 14 & Play Updates"
             )
         ),
         GuideSection(
             id = "gd4",
-            badgeFa = "آپدیت و هوش مصنوعی",
-            badgeEn = "Updates & Gemini AI",
-            titleFa = "دستیار جمنای بدون ورود گوگل و آپدیت کم‌حجم گوگل‌پلی",
-            titleEn = "No-Login Gemini AI & Flexible Play Updates",
-            summaryFa = "دکمه شناور «✦ AI» همیشه روی صفحه اصلی در دسترس است و از طریق Firebase AI Logic بدون نیاز به لاگین گوگل پاسخ می‌دهد. به‌روزرسانی برنامه نیز به‌صورت سبک از گوگل‌پلی انجام می‌شود.",
-            summaryEn = "The floating AI button uses Firebase AI Logic with App Check (no Google Sign-In). Updates use Google Play Flexible In-App Updates.",
+            badgeFa = "آپدیت و نمایش ایمن",
+            badgeEn = "Updates & Safe Insets",
+            titleFa = "آیکون یکپارچه، فاصله ایمن و آپدیت کم‌حجم گوگل‌پلی",
+            titleEn = "Unified Icon, Safe Insets & Flexible Play Updates",
+            summaryFa = "آیکون صفحه اصلی گوشی دقیقاً با لوگوی داخل برنامه یکی است و سربرگ‌ها پایین‌تر از ساعت، اعلان‌ها و دوربین گوشی قرار می‌گیرند.",
+            summaryEn = "The adaptive launcher icon matches the in-app logo on #000329, and all headers clear the status bar and cutouts.",
             stepsFa = listOf(
-                "عبارت‌های فنی مثل 10 MW در حالت فارسی با جهت صحیح چپ‌به‌راست نمایش داده می‌شوند.",
+                "شماره‌گذاری نسخه با اعداد طبیعی (نسخه ۱۴، کد ساخت ۱۴) ادامه دارد.",
                 "سورس مستقل HTML/CSS/JS وب‌سایت در پوشه website/ کاملاً با اپلیکیشن همگام است."
             ),
             stepsEn = listOf(
-                "Technical metrics like 10 MW render left-to-right even inside RTL Persian mode.",
+                "Natural integer versioning continues at Version 14 (versionCode = 14).",
                 "The standalone /website/ source remains synced with the app."
             )
         )

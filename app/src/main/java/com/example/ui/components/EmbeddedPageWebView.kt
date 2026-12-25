@@ -3,6 +3,9 @@ package com.example.ui.components
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.graphics.Bitmap
+import android.os.Handler
+import android.os.Looper
+import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
@@ -16,6 +19,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -55,6 +59,39 @@ fun buildSiteSyncScript(
     """.trimIndent()
 }
 
+fun buildChatHistorySyncScript(chatHistoryJson: String): String {
+    val safeArray = chatHistoryJson.ifBlank { "[]" }
+    return """
+        (function() {
+            try {
+                var history = $safeArray;
+                localStorage.setItem('ali-shared-gemini-history', JSON.stringify(history));
+                if (typeof window.__appSyncChatHistory === 'function') {
+                    window.__appSyncChatHistory(history);
+                }
+            } catch (err) {}
+        })();
+    """.trimIndent()
+}
+
+private class SharedChatJsBridge(
+    private val getHistoryJson: () -> String,
+    private val onHistoryUpdated: (String) -> Unit
+) {
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    @JavascriptInterface
+    fun getSharedChatHistory(): String = getHistoryJson()
+
+    @JavascriptInterface
+    fun saveSharedChatHistory(rawJson: String?) {
+        val payload = rawJson ?: "[]"
+        mainHandler.post {
+            onHistoryUpdated(payload)
+        }
+    }
+}
+
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun EmbeddedPageWebView(
@@ -67,6 +104,8 @@ fun EmbeddedPageWebView(
     headingScalePercent: Int = 100,
     lineHeightRatio: Float = 1.85f,
     highContrast: Boolean = false,
+    chatHistoryJson: String = "[]",
+    onChatHistoryFromWeb: ((String) -> Unit)? = null,
     onProgressChange: (Int) -> Unit,
     onAppTabRedirect: ((WebsitePage) -> Unit)? = null,
     onWebViewReady: ((WebView) -> Unit)? = null,
@@ -74,6 +113,8 @@ fun EmbeddedPageWebView(
 ) {
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
     var canGoBack by remember { mutableStateOf(false) }
+    val latestHistoryJson by rememberUpdatedState(chatHistoryJson)
+    val latestOnChatHistoryFromWeb by rememberUpdatedState(onChatHistoryFromWeb)
 
     BackHandler(enabled = canGoBack) {
         webViewRef?.goBack()
@@ -89,6 +130,13 @@ fun EmbeddedPageWebView(
                 buildSiteSyncScript(themeArg, langArg, fontSizeSp, headingScalePercent, lineHeightRatio, highContrast),
                 null
             )
+        }
+    }
+
+    LaunchedEffect(chatHistoryJson, enableJavaScript) {
+        val view = webViewRef ?: return@LaunchedEffect
+        if (enableJavaScript) {
+            view.evaluateJavascript(buildChatHistorySyncScript(chatHistoryJson), null)
         }
     }
 
@@ -109,6 +157,14 @@ fun EmbeddedPageWebView(
                     settings.loadWithOverviewMode = true
                     settings.useWideViewPort = true
                     settings.cacheMode = WebSettings.LOAD_DEFAULT
+
+                    addJavascriptInterface(
+                        SharedChatJsBridge(
+                            getHistoryJson = { latestHistoryJson },
+                            onHistoryUpdated = { json -> latestOnChatHistoryFromWeb?.invoke(json) }
+                        ),
+                        "AliAppBridge"
+                    )
 
                     webChromeClient = object : WebChromeClient() {
                         override fun onProgressChanged(view: WebView?, newProgress: Int) {
@@ -134,6 +190,10 @@ fun EmbeddedPageWebView(
                                         lineHeightRatio,
                                         highContrast
                                     ),
+                                    null
+                                )
+                                view?.evaluateJavascript(
+                                    buildChatHistorySyncScript(latestHistoryJson),
                                     null
                                 )
                             }

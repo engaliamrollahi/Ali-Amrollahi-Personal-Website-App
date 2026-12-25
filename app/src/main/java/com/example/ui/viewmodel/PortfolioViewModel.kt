@@ -104,6 +104,10 @@ class PortfolioViewModel(
 
     init {
         viewModelScope.launch {
+            val savedChat = preferences.sharedChatHistoryFlow.first()
+            if (savedChat.isNotEmpty() && aiMessages.value.isEmpty()) {
+                aiMessages.value = savedChat
+            }
             val initialSettings = preferences.settingsFlow.first()
             if (initialSettings.autoSyncGitHubRepos) {
                 refreshGitHubRepos()
@@ -259,7 +263,9 @@ class PortfolioViewModel(
             isUser = true,
             text = trimmed
         )
-        aiMessages.value = priorHistory + userMsg
+        val updatedUserList = priorHistory + userMsg
+        aiMessages.value = updatedUserList
+        viewModelScope.launch { preferences.saveSharedChatHistory(updatedUserList) }
         aiUiState.value = AiUiState.Loading
 
         aiJob = viewModelScope.launch {
@@ -279,7 +285,9 @@ class PortfolioViewModel(
                         isUser = false,
                         text = finalReply
                     )
-                    aiMessages.value = aiMessages.value + botMsg
+                    val updatedList = aiMessages.value + botMsg
+                    aiMessages.value = updatedList
+                    preferences.saveSharedChatHistory(updatedList)
                     aiUiState.value = AiUiState.Success(finalReply)
                 } else {
                     aiUiState.value = AiUiState.Error(
@@ -307,6 +315,19 @@ class PortfolioViewModel(
         aiJob?.cancel()
         aiMessages.value = emptyList()
         aiUiState.value = AiUiState.Idle
+        viewModelScope.launch { preferences.saveSharedChatHistory(emptyList()) }
+    }
+
+    fun syncChatHistoryFromWeb(rawJson: String) {
+        val decoded = com.example.data.local.SharedChatHistoryCodec.decode(rawJson)
+        val currentEncoded = com.example.data.local.SharedChatHistoryCodec.encode(aiMessages.value)
+        val incomingEncoded = com.example.data.local.SharedChatHistoryCodec.encode(decoded)
+        if (currentEncoded == incomingEncoded) return
+        aiMessages.value = decoded
+        if (decoded.isEmpty() && aiUiState.value !is AiUiState.Loading && aiUiState.value !is AiUiState.Streaming) {
+            aiUiState.value = AiUiState.Idle
+        }
+        viewModelScope.launch { preferences.saveSharedChatHistory(decoded) }
     }
 
     // Settings & Personalization mutations
